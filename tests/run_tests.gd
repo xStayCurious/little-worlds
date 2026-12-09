@@ -110,7 +110,12 @@ func _run_file(path: String, filter: String) -> void:
 	var script: Resource = load(path)
 	if script == null or not script is GDScript:
 		return
+	_logger.take()
 	var probe: Object = (script as GDScript).new()
+	var init_errors: Array[String] = _logger.take()
+	if not init_errors.is_empty():
+		_fail(path, "error while constructing the test class: " + init_errors[0])
+		return
 	if not probe is TestCase:
 		_fail(path, "does not extend TestCase")
 		return

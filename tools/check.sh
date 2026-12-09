@@ -43,6 +43,10 @@ tools/verify_env.sh --core || step_fail "verify_env --core"
 
 run_godot import --import
 run_godot tests --script res://tests/run_tests.gd -- ${extra_args[@]+"${extra_args[@]}"}
+# A test that calls quit() would end the runner silently; only the runner's own summary counts as completion.
+if ! grep -Eq '^[0-9]+ passed, [0-9]+ failed$' "$log_dir/tests.log"; then
+	step_fail "tests: runner printed no completion summary (a test or script ended the run early)"
+fi
 
 echo "== validator"
 if [[ -f tools/validate_assets.gd ]]; then
