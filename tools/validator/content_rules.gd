@@ -8,6 +8,7 @@ static func check(root: String) -> Array[String]:
 	var findings: Array[String] = []
 	var referenced: Dictionary = {}
 	var backgrounds: Dictionary = {}
+	var loaded_ok: bool = false
 	var index_path: String = root.path_join("content/index.tres")
 	if not FileAccess.file_exists(index_path):
 		findings.append("content/index.tres: missing")
@@ -16,8 +17,8 @@ static func check(root: String) -> Array[String]:
 		_scan(root, index_path, graph, findings)
 		findings.append_array(_pack_layout(root, index_path))
 		if graph["ok"].get(index_path, false):
-			_load_all(root, index_path, graph, findings, referenced, backgrounds)
-	findings.append_array(TextureRules.check(root, referenced, backgrounds))
+			loaded_ok = _load_all(root, index_path, graph, findings, referenced, backgrounds)
+	findings.append_array(TextureRules.check(root, referenced, backgrounds, loaded_ok))
 	return findings
 
 
@@ -34,6 +35,9 @@ static func _scan(root: String, path: String, graph: Dictionary, findings: Array
 		if not FileAccess.file_exists(ref_path):
 			findings.append("%s: references missing file '%s'" % [ValidatorFiles.rel(root, path), ValidatorFiles.rel(root, ref_path)])
 			ok = false
+		elif ValidatorFiles.is_image(ref_path) and not ResourceLoader.exists(ref_path):
+			findings.append(ValidatorFiles.not_imported(root, ref_path))
+			ok = false
 		elif ref_path.get_extension() in ["tres", "tscn"]:
 			ok = _scan(root, ref_path, graph, findings) and ok
 	ok_map[path] = ok
@@ -42,7 +46,7 @@ static func _scan(root: String, path: String, graph: Dictionary, findings: Array
 	return ok
 
 
-static func _load_all(root: String, index_path: String, graph: Dictionary, findings: Array[String], referenced: Dictionary, backgrounds: Dictionary) -> void:
+static func _load_all(root: String, index_path: String, graph: Dictionary, findings: Array[String], referenced: Dictionary, backgrounds: Dictionary) -> bool:
 	var reported: Dictionary = {}
 	var index: ContentIndex = null
 	for path: String in graph["order"]:
@@ -58,7 +62,7 @@ static func _load_all(root: String, index_path: String, graph: Dictionary, findi
 			index = loaded["resource"] as ContentIndex
 	if index == null:
 		findings.append("content/index.tres: did not load as a ContentIndex")
-		return
+		return false
 	var registry := ContentRegistry.new()
 	registry.load_index(index)
 	for message: String in registry.validate():
@@ -75,6 +79,7 @@ static func _load_all(root: String, index_path: String, graph: Dictionary, findi
 					backgrounds[room.background.resource_path] = true
 	for path: String in backgrounds:
 		referenced.erase(path)
+	return true
 
 
 ## Every pack file must be indexed and sit in a folder named after its id; every DefSet file next to it must be listed.

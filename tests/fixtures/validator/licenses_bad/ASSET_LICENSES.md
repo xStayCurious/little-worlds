@@ -12,4 +12,5 @@
 | assets/core/gone.png | CC0-1.0 | A | s | no such file |
 | assets/core/*.png | CC0-1.0 | A | s | glob |
 | /abs/assets/x.png | CC0-1.0 | A | s | absolute |
+| assets/../traversal.txt | CC0-1.0 | A | s | traversal |
 | assets/core/short.png | CC0-1.0 | A |

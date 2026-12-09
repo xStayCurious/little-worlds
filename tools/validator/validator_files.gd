@@ -31,6 +31,14 @@ static func rel(root: String, path: String) -> String:
 	return path.trim_prefix(prefix)
 
 
+static func is_image(path: String) -> bool:
+	return path.get_extension().to_lower() in IMAGE_EXTENSIONS
+
+
+static func not_imported(root: String, path: String) -> String:
+	return "%s: not imported or not loadable as a texture (run godot --import)" % rel(root, path)
+
+
 static func read_text(path: String) -> String:
 	return FileAccess.get_file_as_string(path)
 
@@ -41,8 +49,8 @@ static func ext_resources(text: String) -> Array[Dictionary]:
 	for line: String in text.split("\n"):
 		if not line.begins_with("[ext_resource"):
 			continue
-		var type: String = _attribute(line, "type")
-		var path: String = _attribute(line, "path")
+		var type: String = attribute(line, "type")
+		var path: String = attribute(line, "path")
 		if path != "":
 			out.append({"type": type, "path": path})
 	return out
@@ -61,7 +69,7 @@ static func load_logged(path: String) -> Dictionary:
 	return {"resource": resource, "errors": errors}
 
 
-static func _attribute(line: String, key: String) -> String:
+static func attribute(line: String, key: String) -> String:
 	var needle: String = key + '="'
 	var start: int = line.find(" " + needle)
 	if start < 0:

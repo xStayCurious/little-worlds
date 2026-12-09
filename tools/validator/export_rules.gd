@@ -54,7 +54,7 @@ static func _check_preset(preset_name: String, section: String, config: ConfigFi
 			findings.append("%s: %s must be explicitly false" % [who, key])
 	for key: String in config.get_section_keys(options):
 		var value: Variant = config.get_value(options, key)
-		if key.begins_with("permissions/") and key != "permissions/custom_permissions" and typeof(value) == TYPE_BOOL and value and not key in ALLOWED_PERMISSIONS:
+		if key.begins_with("permissions/") and key != "permissions/custom_permissions" and not (typeof(value) == TYPE_BOOL and value == false) and not key in ALLOWED_PERMISSIONS:
 			findings.append("%s: forbidden permission %s is enabled" % [who, key])
 		if key == "permissions/custom_permissions":
 			for custom: String in _strings(value):

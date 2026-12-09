@@ -9,14 +9,16 @@ const MIN_BACKGROUND := Vector2i(1920, 1440)
 
 
 ## `referenced` and `backgrounds` are {res:// path -> true}; image files under assets/ are checked too.
-static func check(root: String, referenced: Dictionary, backgrounds: Dictionary) -> Array[String]:
+## `limit_sides` is false when the content graph did not load: backgrounds are then unknown and the
+## generic side limit would wrongly judge them, so only loadability is checked.
+static func check(root: String, referenced: Dictionary, backgrounds: Dictionary, limit_sides: bool = true) -> Array[String]:
 	var paths: Dictionary = {}
 	for path: String in referenced:
 		paths[path] = true
 	for path: String in backgrounds:
 		paths[path] = true
 	for file: String in ValidatorFiles.list_files(root.path_join("assets")):
-		if file.get_extension().to_lower() in ValidatorFiles.IMAGE_EXTENSIONS:
+		if ValidatorFiles.is_image(file):
 			paths[file] = true
 	var sorted: Array = paths.keys()
 	sorted.sort()
@@ -25,7 +27,7 @@ static func check(root: String, referenced: Dictionary, backgrounds: Dictionary)
 		var path: String = String(entry)
 		var relative: String = ValidatorFiles.rel(root, path)
 		if not ResourceLoader.exists(path):
-			findings.append("%s: not loadable as a texture (not imported? run godot --import)" % relative)
+			findings.append(ValidatorFiles.not_imported(root, path))
 			continue
 		var loaded: Dictionary = ValidatorFiles.load_logged(path)
 		for message: String in loaded["errors"]:
@@ -41,6 +43,6 @@ static func check(root: String, referenced: Dictionary, backgrounds: Dictionary)
 				findings.append("%s: background is %dx%d, minimum is %dx%d" % [relative, size.x, size.y, MIN_BACKGROUND.x, MIN_BACKGROUND.y])
 			if size.x > MAX_BACKGROUND_SIDE or size.y > MAX_BACKGROUND_SIDE:
 				findings.append("%s: background is %dx%d, no side may exceed %d px" % [relative, size.x, size.y, MAX_BACKGROUND_SIDE])
-		elif size.x > MAX_SIDE or size.y > MAX_SIDE:
+		elif limit_sides and (size.x > MAX_SIDE or size.y > MAX_SIDE):
 			findings.append("%s: texture is %dx%d, no side may exceed %d px" % [relative, size.x, size.y, MAX_SIDE])
 	return findings

@@ -141,3 +141,5 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Every file under `assets/` including `.md`/`.txt` licence texts needs a row; image files must be imported (`--import`) or the texture rule reports them.
 - `permissions/vibrate` is the only permission switch allowed on (haptics); everything else under `permissions/*` must be off.
 - Animation scan covers `.tres` files under `assets/`, `content/`, `animations/` whose text declares an `Animation`/`AnimationLibrary`; animations embedded in `.tscn` scenes are not scanned yet.
+
+**T06 review follow-up:** SVG rule narrowed to `inkscape:export-filename`, `sodipodi:docname`, `<script` and machine paths inside link-like attribute values (`<metadata>` allowed; documented in ART_GUIDE.md and ARCHITECTURE 4.10). Animation scan now includes `.tscn` sub-resources and `global_position`. The generic 2048 px side limit is skipped when the content graph failed to load (no false positive on backgrounds). Any non-false `permissions/*` value counts as enabled. An unimported image referenced by a def is one finding, not an engine-error cascade.

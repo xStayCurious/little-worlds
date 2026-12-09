@@ -38,13 +38,24 @@ func test_rule1_registry_errors_are_reported() -> void:
 
 func test_rule1_engine_error_during_load_fails_end_to_end() -> void:
 	# Provoking the engine error here would fail this test (runner rule 4), so a child Godot process does it.
-	var output: Array = []
-	var args: PackedStringArray = ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", VALIDATOR_SCRIPT, "--", "--root", FIXTURES + "bad_element"]
-	var code: int = OS.execute(OS.get_executable_path(), args, output, true)
-	var text: String = "\n".join(PackedStringArray(output))
-	assert_eq(code, 1, "exit code of the validator on a broken set")
+	var result: Dictionary = _run_child("bad_element")
+	var text: String = result["text"]
+	assert_eq(result["code"], 1, "exit code of the validator on a broken set")
 	assert_true(text.contains("content/core/sets/main.tres: Unable to convert array index 0"), "engine error reported as a finding: " + text)
 	assert_true(text.contains("section 'resource' property 'items': text has 1 elements, loaded 0"), "count mismatch reported: " + text)
+
+
+func test_texture_load_error_is_a_finding_end_to_end() -> void:
+	var result: Dictionary = _run_child("broken_texture")
+	assert_eq(result["code"], 1, "exit code")
+	assert_true(String(result["text"]).contains("assets/core/broken.png: Failed loading resource"), "load error attributed to the texture: " + result["text"])
+
+
+func _run_child(case_name: String) -> Dictionary:
+	var output: Array = []
+	var args: PackedStringArray = ["60", OS.get_executable_path(), "--headless", "--path", ProjectSettings.globalize_path("res://"), "--script", VALIDATOR_SCRIPT, "--", "--root", FIXTURES + case_name]
+	var code: int = OS.execute("timeout", args, output, true)
+	return {"code": code, "text": "\n".join(PackedStringArray(output))}
 
 
 func test_rule1_count_mismatch_is_a_finding() -> void:
@@ -61,6 +72,30 @@ func test_rule2_listed_set_must_exist() -> void:
 	_expect_only(_run("missing_set", [&"content"]), ["content/core/pack.tres: references missing file 'content/core/sets/gone.tres'"])
 
 
+func test_pack_must_be_listed_by_the_index() -> void:
+	_expect_only(_run("pack_unindexed", [&"content"]), ["content/extra/pack.tres: pack is not listed by content/index.tres"])
+
+
+func test_unimported_image_is_one_finding() -> void:
+	var findings: Array[String] = _run("not_imported", [&"content"])
+	_expect(findings, "assets/core/raw.png: not imported or not loadable as a texture")
+	assert_eq(findings.size(), 2, "the image finding plus the missing index only: %s" % [findings])
+
+
+func test_unimported_image_referenced_by_a_def_is_one_finding() -> void:
+	_expect_only(_run("unimported_ref", [&"content"]), ["assets/core/raw.png: not imported or not loadable as a texture (run godot --import)"])
+
+
+func test_failed_content_load_does_not_misjudge_backgrounds() -> void:
+	var path: String = FIXTURES + "texture_size/assets/core/box.tres"
+	var strict: Array[String] = TextureRules.check(FIXTURES + "texture_size", {path: true}, {}, true)
+	var relaxed: Array[String] = TextureRules.check(FIXTURES + "texture_size", {path: true}, {}, false)
+	assert_eq(strict.size(), 1, "side limit applies when content loaded")
+	assert_eq(relaxed.size(), 0, "side limit skipped when content did not load")
+	for finding: String in _run("missing_ref", [&"content"]):
+		assert_false(finding.contains("may exceed"), "no side-limit cascade: " + finding)
+
+
 func test_rule3_referenced_texture_must_exist() -> void:
 	_expect(_run("missing_ref", [&"content"]), "content/core/sets/main.tres: references missing file 'assets/core/box.tres'")
 
@@ -74,6 +109,7 @@ func test_rule4_license_table_rules() -> void:
 	_expect(findings, "row 'assets/core/gone.png'): row has no file")
 	_expect(findings, "row 'assets/core/*.png'): path must not be a glob")
 	_expect(findings, "row '/abs/assets/x.png'): path must be repo-relative under assets/")
+	_expect(findings, "row 'assets/../traversal.txt'): path must be repo-relative under assets/")
 	_expect(findings, "malformed row '| assets/core/short.png | CC0-1.0 | A |'")
 	for finding: String in findings:
 		assert_false(finding.contains("good.png"), "sidecars and the valid row are exempt: " + finding)
@@ -81,6 +117,10 @@ func test_rule4_license_table_rules() -> void:
 
 func test_rule4_table_header_is_checked() -> void:
 	_expect(_run("licenses_header", [&"licenses"]), "table header must be")
+
+
+func test_rule4_registry_must_hold_exactly_one_table() -> void:
+	_expect(_run("licenses_two_tables", [&"licenses"]), "the Registry section must contain exactly one table")
 
 
 func test_rule4_missing_table_file() -> void:
@@ -110,18 +150,20 @@ func test_rule7_svg_hygiene() -> void:
 	# Built at run time: committed SVGs with editor metadata would trip tools/audit_public.sh.
 	var root: String = "user://validator_svg_case"
 	var windows_path: String = "C:" + "\\" + "Users"
-	_write(root + "/assets/core/dirty.svg", '<svg xmlns:inkscape="i" xmlns:sodipodi="s" inkscape:export-filename="/home/<user>/x.png" sodipodi:docname="x.svg"><metadata>m</metadata><script>1</script></svg>')
-	_write(root + "/art-src/dirty.svg", "<svg><!-- /Users/<user>/y.svg %s --></svg>" % windows_path)
-	_write(root + "/art-src/clean.svg", "<svg><rect/></svg>")
+	var paths: Array[String] = ["/assets/core/dirty.svg", "/art-src/dirty.svg", "/art-src/allowed.svg", "/art-src/clean.svg"]
+	_write(root + paths[0], '<svg xmlns:inkscape="i" xmlns:sodipodi="s" inkscape:export-filename="out.png" sodipodi:docname="x.svg"><script>1</script></svg>')
+	_write(root + paths[1], '<svg><image href="/home/<user>/y.png"/><image xlink:href="%s"/><image sodipodi:absref="/Users/<user>/z.png"/></svg>' % windows_path)
+	_write(root + paths[2], '<svg><metadata>Inkscape default</metadata><text>see /home/ and C:\\ in prose</text><image href="data:image/png;base64,AAAA"/></svg>')
+	_write(root + paths[3], "<svg><rect/></svg>")
 	var findings: Array[String] = AssetValidator.run_stage(&"svg", root)
-	for needle: String in ["inkscape:export-filename", "sodipodi:docname", "/home/", "<metadata", "<script"]:
+	for needle: String in ["inkscape:export-filename", "sodipodi:docname", "<script"]:
 		_expect(findings, "assets/core/dirty.svg: SVG contains '%s'" % needle)
-	_expect(findings, "art-src/dirty.svg: SVG contains '/Users/'")
-	_expect(findings, "art-src/dirty.svg: SVG contains 'C:\\'")
+	for needle: String in ["/home/", "C:" + "\\", "/Users/"]:
+		_expect(findings, "art-src/dirty.svg: SVG attribute holds a machine path ('%s')" % needle)
 	for finding: String in findings:
-		assert_false(finding.contains("clean.svg"), "clean SVG: " + finding)
+		assert_false(finding.contains("allowed.svg") or finding.contains("clean.svg"), "metadata blocks and prose are allowed: " + finding)
 	assert_eq(_run("clean", [&"svg"]).size(), 0, "clean fixture SVG")
-	for path: String in ["/assets/core/dirty.svg", "/art-src/dirty.svg", "/art-src/clean.svg"]:
+	for path: String in paths:
 		DirAccess.remove_absolute(root + path)
 
 
@@ -138,6 +180,7 @@ func test_rule8_position_tracks_only_on_hip() -> void:
 		"assets/core/animations/walk.tres: position track 3 on 'Rig/hip/head'",
 	])
 	assert_eq(_run("animation_good", [&"animations"]).size(), 0, "hip position and rotation tracks are fine")
+	_expect_only(_run("animation_scene", [&"animations"]), ["assets/core/rig.tscn [Animation_bad]: position track 1 on 'Rig/hip/torso:global_position'"])
 
 
 func test_rule9_credits_out_of_date() -> void:
@@ -152,6 +195,7 @@ func test_rule10_export_presets() -> void:
 		"permissions/internet must be explicitly false",
 		"user_data_backup/allow must be explicitly false",
 		"forbidden permission permissions/access_network_state is enabled",
+		"forbidden permission permissions/access_wifi_state is enabled",
 		"custom permission 'android.permission.ACCESS_WIFI_STATE' is not allowed",
 		"option keystore/release holds a credential",
 		"option custom/password holds a credential",

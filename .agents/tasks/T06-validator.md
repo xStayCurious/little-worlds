@@ -28,7 +28,7 @@ Every rule in ARCHITECTURE 4.10 that is checkable today, as `tools/validate_asse
 - [x] Validator clean on the real repo; `check.sh` exits 0.
 
 ## Tests
-- `tests/unit/test_validator.gd` (22 tests, 19 fixture dirs; the dirty-SVG case is built at run time in user:// because committed SVG editor metadata fails tools/audit_public.sh).
+- `tests/unit/test_validator.gd` (28 tests, 25 fixture dirs; the dirty-SVG case is built at run time in user:// because committed SVG editor metadata fails tools/audit_public.sh).
 
 ## Notes / findings
 - Fixtures under `tests/fixtures/validator/` are hidden from the editor by `.gdignore`; the real scan only reads `assets/`, `content/`, `art-src/` and the root files, never `tests/`.
