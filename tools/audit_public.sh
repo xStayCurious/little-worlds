@@ -32,7 +32,6 @@ patterns=(
 	'keystore/(release|debug)_(password|user)[[:space:]]*=[[:space:]]*"[^"]+"'
 	'(/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|/root/|[A-Z]:\\Users\\)'
 	'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}'
-	'(inkscape:export-filename|sodipodi:docname)'
 )
 # Allowed matches (post-filter): the public noreply identities and documentation placeholders.
 allow_re='(noreply@anthropic\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com|@example\.(com|org)|/home/<|/Users/<|/home/\$|\$HOME)'
@@ -53,6 +52,12 @@ done
 echo "4. Working tree: untracked files that .gitignore should probably cover"
 git status --porcelain --ignored=no | grep -E '^\?\?' | grep -Ei "$forbidden_re" \
 	&& report "sensitive-looking untracked file present"
+
+echo "   SVG editor metadata (leaks local file paths), .svg files only"
+for ((i = 0; i < ${#revs[@]}; i += 200)); do
+	out="$(git grep -Iil -E 'inkscape:export-filename|sodipodi:docname' "${revs[@]:i:200}" -- '*.svg' 2>&1)"; rc=$?
+	if (( rc > 1 )); then report "git grep failed (rc=$rc) for SVG metadata check"; elif (( rc == 0 )); then report "SVG editor metadata: $out"; fi
+done
 
 echo
 if (( findings == 0 )); then echo "audit clean"; exit 0; fi
