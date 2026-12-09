@@ -1,0 +1,109 @@
+name: check
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: audit and check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Cache Godot editor
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.local/opt/godot
+            !~/.local/opt/godot/*/.download
+          key: godot-editor-${{ runner.os }}-${{ hashFiles('tools/setup_godot.sh') }}
+
+      - name: Install Godot (editor only)
+        run: |
+          tools/setup_godot.sh --no-templates
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Audit for a public repository
+        run: tools/audit_public.sh
+
+      - name: Check
+        run: tools/check.sh
+
+  dev-apk:
+    name: Android Dev APK
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Cache Godot editor
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.local/opt/godot
+            !~/.local/opt/godot/*/.download
+          key: godot-editor-${{ runner.os }}-${{ hashFiles('tools/setup_godot.sh') }}
+
+      - name: Cache Godot export templates
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/share/godot/export_templates/4.7.2.stable
+          key: godot-templates-${{ runner.os }}-${{ hashFiles('tools/setup_godot.sh') }}
+
+      - name: Install Godot and export templates
+        run: |
+          tools/setup_godot.sh
+          rm -rf "$HOME"/.local/opt/godot/*/.download
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK build-tools
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          latest="$(ls -1 "$sdk/build-tools" 2>/dev/null | sort -V | tail -n1)"
+          if [[ -z "$latest" || "${latest%%.*}" -lt 34 || ! -x "$sdk/build-tools/$latest/apksigner" ]]; then
+            yes | "$sdk/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+            "$sdk/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "build-tools;36.0.0"
+          fi
+
+      - name: Build the Android Dev APK
+        run: tools/build_dev_apk.sh
+
+      - name: Verify signature, ABIs and permissions
+        run: |
+          bt="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n1)"
+          apk=build/little-worlds-dev.apk
+          "${bt}apksigner" verify --print-certs "$apk"
+          perms="$("${bt}aapt" dump permissions "$apk")"
+          echo "$perms"
+          if grep -q 'uses-permission' <<< "$perms"; then
+            echo "::error::The APK requests permissions (TM-SAF-01)"
+            exit 1
+          fi
+          unzip -l "$apk" | grep -q 'lib/arm64-v8a/libgodot_android.so'
+          unzip -l "$apk" | grep -q 'lib/armeabi-v7a/libgodot_android.so'
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: little-worlds-dev-apk
+          path: build/little-worlds-dev.apk
+          if-no-files-found: error
+          retention-days: 14
