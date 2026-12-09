@@ -20,7 +20,7 @@ Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** 
 | F-14 | Corrupt-save recovery from backup | Persistence | 1 | T05 | planned |
 | F-15 | Sound, particles and haptics for every interaction | Feedback | 1 | T09 | planned |
 | F-16 | Parent gate with volume, haptics, reset and credits | UI | 1 | T14 | planned |
-| F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | planned |
+| F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | in-review |
 | F-18 | Asset and license validator in the gate | Validation | 1 | T06 | planned |
 | F-19 | Bedroom slice room | Content | 1 | T13 | planned |
 | F-20 | Door exits and room transitions | Navigation | 2 | T16 | planned |

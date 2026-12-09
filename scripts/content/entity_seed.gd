@@ -21,6 +21,8 @@ func validate() -> PackedStringArray:
 		errors.append("EntitySeed '%s' is its own parent" % seed_id)
 	if parent_seed != &"" and slot == &"":
 		errors.append("EntitySeed '%s' has a parent_seed but no slot" % seed_id)
+	if parent_seed == &"" and slot != &"":
+		errors.append("EntitySeed '%s' has slot '%s' but no parent_seed (top-level seeds have no slot)" % [seed_id, slot])
 	if not ContentUtil.is_json_native(props):
 		errors.append("EntitySeed '%s' props are not JSON-native (bool, int, float, String, StringName, Array, Dictionary only)" % seed_id)
 	return errors

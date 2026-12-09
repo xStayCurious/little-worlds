@@ -2,8 +2,11 @@ class_name ContentUtil
 extends RefCounted
 ## Shared validation helpers for content classes.
 
-const ID_PATTERN := "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$"
-const PACK_ID_PATTERN := "^[a-z][a-z0-9_]*$"
+# \z (absolute end) rather than $, which would also accept a trailing newline.
+const ID_PATTERN := "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*\\z"
+const PACK_ID_PATTERN := "^[a-z][a-z0-9_]*\\z"
+## Slot names with a fixed meaning (CONTRACTS C1); anchor ids must not reuse them.
+const RESERVED_SLOTS: Array[StringName] = [&"surface", &"contents", &"hand", &"head", &"top", &"bottom", &"feet", &"face"]
 const MATERIALS: Array[StringName] = [&"wood", &"cloth", &"plastic", &"metal", &"soft", &"paper"]
 const WEAR_SLOTS: Array[StringName] = [&"head", &"top", &"bottom", &"feet", &"face"]
 const POSES: Array[StringName] = [&"sit", &"lie"]
@@ -43,8 +46,11 @@ static func pack_of(id: StringName) -> StringName:
 ## JSON-native: bool, int, float, String, StringName, and Arrays/Dictionaries of those.
 static func is_json_native(value: Variant) -> bool:
 	match typeof(value):
-		TYPE_BOOL, TYPE_INT, TYPE_FLOAT, TYPE_STRING, TYPE_STRING_NAME:
+		TYPE_BOOL, TYPE_INT, TYPE_STRING, TYPE_STRING_NAME:
 			return true
+		TYPE_FLOAT:
+			# NaN and infinity cannot survive a JSON save.
+			return is_finite(value as float)
 		TYPE_ARRAY:
 			for element: Variant in (value as Array):
 				if not is_json_native(element):

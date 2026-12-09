@@ -122,3 +122,5 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - `seed` is a GDScript builtin, so fixture helpers are named `make_seed`.
 - Saved `.tres` files list script ext_resources without UIDs; Godot adds nothing else, so hand edits are safe but prefer regenerating through `ResourceSaver`.
 
+
+**T02+T03 review follow-ups (deferred, for T04/T06/T07):** the registry doesn't check that a seed's slot exists on its parent's def (T04 spawn must), nor that characters aren't parented under containers (T04 `living` rule); `props.state` semantics are defined by T04; `get_cap` must be called with a concrete capability script; T06 must call `LoadLogger.load_capturing` for real and check unlisted DefSets/missing textures; the end-to-end wrong-kind load is covered at text level only (runner rule 4 forbids provoking an engine error inside a test); `core:table` segment y is ~6 px above the art (cosmetic).

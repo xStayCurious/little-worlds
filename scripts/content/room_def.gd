@@ -38,10 +38,30 @@ func validate() -> PackedStringArray:
 	for entry: EntitySeed in seeds:
 		if entry != null and entry.parent_seed != &"" and not ids.has(entry.parent_seed):
 			errors.append("seed '%s' parent_seed '%s' does not exist in this room" % [entry.seed_id, entry.parent_seed])
+	errors.append_array(_seed_cycle_errors())
 	for i: int in exits.size():
 		var exit: RoomExit = exits[i]
 		if exit == null:
 			errors.append("exits[%d] is null" % i)
 		else:
 			errors.append_array(ContentUtil.prefixed(exit.validate(), "exits[%d]" % i))
+	return errors
+
+
+func _seed_cycle_errors() -> PackedStringArray:
+	var errors := PackedStringArray()
+	var parents: Dictionary = {}
+	for entry: EntitySeed in seeds:
+		if entry != null:
+			parents[entry.seed_id] = entry.parent_seed
+	for start: StringName in parents:
+		var seen: Dictionary = {}
+		var current: StringName = start
+		while current != &"" and parents.has(current):
+			if seen.has(current):
+				if current == start and parents[start] != start:
+					errors.append("seed '%s' is part of a parent_seed cycle" % start)
+				break
+			seen[current] = true
+			current = parents[current]
 	return errors

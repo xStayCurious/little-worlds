@@ -17,7 +17,7 @@ func _expect_error(errors: PackedStringArray, fragment: String) -> void:
 func test_id_rules() -> void:
 	for ok: String in ["core:lamp", "a:b", "my_pack:thing_2"]:
 		assert_true(ContentUtil.is_valid_id(StringName(ok)), ok)
-	for bad: String in ["lamp", "Core:lamp", "core:Lamp", "core:", ":lamp", "core:la mp", "1core:lamp", "core:lamp:x", "core:2lamp", ""]:
+	for bad: String in ["lamp", "Core:lamp", "core:Lamp", "core:", ":lamp", "core:la mp", "1core:lamp", "core:lamp:x", "core:2lamp", "", "core:lamp\n", "core:lamp\r\n", "core:lamp\n\n"]:
 		assert_false(ContentUtil.is_valid_id(StringName(bad)), "'%s' must be invalid" % bad)
 
 
@@ -130,7 +130,38 @@ func test_character_def() -> void:
 
 
 func test_rig_part_list_matches_art_guide() -> void:
-	assert_eq(ContentUtil.RIG_PARTS.size(), 20)
+	var expected: Array[StringName] = [
+		&"hip", &"torso", &"neck", &"head", &"hair_back", &"hair_front", &"eyes", &"mouth",
+		&"arm_upper_l", &"arm_lower_l", &"hand_l", &"arm_upper_r", &"arm_lower_r", &"hand_r",
+		&"leg_upper_l", &"leg_lower_l", &"foot_l", &"leg_upper_r", &"leg_lower_r", &"foot_r",
+	]
+	assert_eq(ContentUtil.RIG_PARTS, expected)
+
+
+func test_pack_id_rejects_trailing_newline() -> void:
+	assert_true(ContentUtil.is_valid_pack_id(&"core"))
+	assert_false(ContentUtil.is_valid_pack_id(StringName("core\n")))
+
+
+func test_seed_slot_and_cycle_and_reserved_anchor_rules() -> void:
+	var floaty: EntitySeed = ContentFixtures.make_seed("a", "t:x")
+	floaty.slot = &"surface"
+	_expect_error(floaty.validate(), "no parent_seed")
+	var cyc: RoomDef = ContentFixtures.room()
+	cyc.seeds = [ContentFixtures.make_seed("a", "t:x", "b"), ContentFixtures.make_seed("b", "t:y", "a")] as Array[EntitySeed]
+	_expect_error(cyc.validate(), "parent_seed cycle")
+	var anchors := AnchorCap.new()
+	var spec := AnchorSpec.new()
+	spec.id = &"surface"
+	spec.pose = &"sit"
+	anchors.anchors = [spec] as Array[AnchorSpec]
+	_expect_error(anchors.validate(), "reserved slot name")
+
+
+func test_json_native_rejects_non_finite_floats() -> void:
+	assert_false(ContentUtil.is_json_native({"v": NAN}))
+	assert_false(ContentUtil.is_json_native([INF]))
+	assert_true(ContentUtil.is_json_native({"v": 1.5}))
 
 
 func test_entity_seed_props_json_native() -> void:
@@ -335,3 +366,8 @@ tags = PackedStringArray("a", "b")
 	assert_eq(counts["items"], 0)
 	assert_eq(counts["parts"], 2)
 	assert_false(counts.has("tags"))
+
+
+func test_text_counting_handles_escaped_quotes() -> void:
+	var text: String = '[resource]\nprops = Dictionary[StringName, String]({\n&"a": "he said \\"hi, there\\"",\n&"b": "c"\n})\n'
+	assert_eq(LoadLogger.text_counts(text)["resource"]["props"], 2)

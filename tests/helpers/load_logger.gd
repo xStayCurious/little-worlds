@@ -104,7 +104,14 @@ static func _section_id(header: String) -> String:
 static func _depth(value: String) -> int:
 	var depth: int = 0
 	var in_string: bool = false
+	var escaped: bool = false
 	for c: String in value:
+		if escaped:
+			escaped = false
+			continue
+		if in_string and c == "\\":
+			escaped = true
+			continue
 		if c == '"':
 			in_string = not in_string
 		elif not in_string:
@@ -126,8 +133,15 @@ static func _top_level_elements(value: String) -> int:
 	var in_string: bool = false
 	var commas: int = 0
 	var has_content: bool = false
+	var escaped: bool = false
 	for idx: int in range(open + 2, value.length()):
 		var c: String = value[idx]
+		if escaped:
+			escaped = false
+			continue
+		if in_string and c == "\\":
+			escaped = true
+			continue
 		if c == '"':
 			in_string = not in_string
 			has_content = true
