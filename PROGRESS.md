@@ -11,7 +11,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T01 | Project skeleton, tooling, CI, dev APK | in-review | implementer / Claude | task/T01-skeleton |
 | T02 | Content schema classes | in-review | implementer / Claude | task/T02-T03-content (combined PR with T03) |
 | T03 | Content registry and core pack scaffold | in-review | implementer / Claude | task/T02-T03-content (combined PR with T02) |
-| T04 | World model and commands | waiting | — | — |
+| T04 | World model and commands | in-review | implementer / Claude | task/T04-world (stacked on PR #3) |
 | T05 | Persistence | waiting | — | — |
 | T06 | Asset validator | waiting | — | — |
 | T07 | Room view and entity views | waiting | — | — |
@@ -33,3 +33,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Owner approved and Claude merged PR #1. Phase 1 starts; target milestone T08b (first playable APK). Orchestrator rules: max 2 subagents, no recursion, a worktree per implementer, a fresh read-only reviewer per task, reproduce checks, `tools/audit_public.sh` before every push.
 - 2026-12-09 · Claude (implementer) · T01 complete on `task/T01-skeleton`: project settings, two export presets, `check.sh` and runner (C9 rules 1-7), sandboxed Godot env, CI workflow, signed dev APK built locally. Awaiting a fresh reviewer.
 - 2026-12-09 · Claude (implementer) · T02+T03 complete in one PR on `task/T02-T03-content`: all C2 classes with `validate()`, `ContentRegistry`, `Content` autoload, core pack scaffold (five DefSets, only `placeholder` filled), placeholder SVGs and the Logger-based load helper. Awaiting a fresh reviewer.
+- 2026-12-09 · Claude (implementer) · T04 complete on `task/T04-world`, stacked on the T02+T03 branch: `WorldState`, `WorldCommands` (every C3 command and invariant), `WorldSeeder`, `RoomGeometry`, `WorldInvariants`, `World` autoload, 3 x 1,000-step property tests. Awaiting a fresh reviewer; retarget the PR to main after PR #3 merges.
