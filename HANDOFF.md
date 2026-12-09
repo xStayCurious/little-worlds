@@ -101,3 +101,26 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Any engine error logged while a test runs fails that test. A test that deliberately provokes an engine error needs a runner feature; none exists yet.
 - A synchronous infinite loop in a test can't be interrupted by the 10 s per-test timeout; the `timeout 300` around Godot catches it.
 - Godot prints `cannot connect to daemon at tcp:5037` during import and export (an adb probe). It is harmless and unrelated to the tests.
+
+---
+
+## 2026-12-09 · Claude (implementer) · T02 + T03 content schema, registry and core pack scaffold
+
+**State:** both tasks are implemented in one PR on `task/T02-T03-content` (a deliberate deviation from one-task-per-PR; T03 needs T02's classes and both are small). `tools/check.sh` exits 0 (41 tests pass).
+
+**Done**
+- `scripts/content/`: every C2 class with `validate()`, plus `ContentUtil` (ID regex, JSON-native check, segment check, name lists) and `ContentRegistry`.
+- `autoload/content.gd` wraps one registry in `registry`, loads `res://content/index.tres`, never crashes, and `push_error`s each `validate()` problem.
+- `content/index.tres`, `content/core/pack.tres` (final, never edit again) and five DefSets under `content/core/sets/`. Only `placeholder.tres` has content: `core:box`, `core:ball` (draggable toys), `core:lamp` (non-draggable, on/off StatefulCap), `core:chest` (container, capacity 4, not draggable), `core:table` (SurfaceCap), `core:kid` (all 20 rig parts use one placeholder texture) and `core:placeholder_room` (2560x1440, floor 1060, five seeds, `ball_on_table` has `parent_seed = table`, slot `surface`).
+- `tests/helpers/load_logger.gd` (Logger-based loader plus text-level element counting) and `tests/helpers/content_fixtures.gd` (valid defs built in code).
+
+**Next:** T04 (world) can use `core:*` placeholders and `ContentFixtures`. Later tasks fill their own DefSet file (`feedback`, `characters`, `clothing`, `bedroom`) with `ResourceSaver` or by hand and must not edit `pack.tres`.
+
+**Risks / gotchas for the next agent**
+- A wrongly-typed element in a `.tres` empties the whole typed array and logs `Unable to convert array index 0 from "Object" to "Object"` (verified). The runner fails any test that logs it, so tests cover this at text level (`LoadLogger.check_text`); use `LoadLogger.load_capturing` on files that should load cleanly.
+- The registry does not serve defs that fail `validate()` (they are reported); an id prefix must equal its pack id, which is also what blocks cross-pack overrides.
+- `seed` is a GDScript builtin, so fixture helpers are named `make_seed`.
+- Saved `.tres` files list script ext_resources without UIDs; Godot adds nothing else, so hand edits are safe but prefer regenerating through `ResourceSaver`.
+
+
+**T02+T03 review follow-ups (deferred, for T04/T06/T07):** the registry doesn't check that a seed's slot exists on its parent's def (T04 spawn must), nor that characters aren't parented under containers (T04 `living` rule); `props.state` semantics are defined by T04; `get_cap` must be called with a concrete capability script; T06 must call `LoadLogger.load_capturing` for real and check unlisted DefSets/missing textures; the end-to-end wrong-kind load is covered at text level only (runner rule 4 forbids provoking an engine error inside a test); `core:table` segment y is ~6 px above the art (cosmetic).

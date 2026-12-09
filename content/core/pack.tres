@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PackManifest" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/pack_manifest.gd" id="1_55coo"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="2_ak1b0"]
+[ext_resource type="Resource" path="res://content/core/sets/placeholder.tres" id="3_7ugvi"]
+[ext_resource type="Resource" path="res://content/core/sets/feedback.tres" id="4_rqwvt"]
+[ext_resource type="Resource" path="res://content/core/sets/characters.tres" id="5_06h35"]
+[ext_resource type="Resource" path="res://content/core/sets/clothing.tres" id="6_ups1g"]
+[ext_resource type="Resource" path="res://content/core/sets/bedroom.tres" id="7_tnm02"]
+
+[resource]
+script = ExtResource("1_55coo")
+id = &"core"
+sets = Array[ExtResource("2_ak1b0")]([ExtResource("3_7ugvi"), ExtResource("4_rqwvt"), ExtResource("5_06h35"), ExtResource("6_ups1g"), ExtResource("7_tnm02")])

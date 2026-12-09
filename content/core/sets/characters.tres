@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DefSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="1_tdne4"]
+[ext_resource type="Script" path="res://scripts/content/feedback_cue_def.gd" id="2_qd5c1"]
+[ext_resource type="Script" path="res://scripts/content/item_def.gd" id="3_eeg6e"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="4_q6mcs"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="5_xxohi"]
+
+[resource]
+script = ExtResource("5_xxohi")
