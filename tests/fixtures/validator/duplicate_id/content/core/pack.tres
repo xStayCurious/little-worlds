@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PackManifest" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/pack_manifest.gd" id="1_a"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="2_b"]
+[ext_resource type="Resource" path="res://tests/fixtures/validator/duplicate_id/content/core/sets/main.tres" id="3_c"]
+[ext_resource type="Resource" path="res://tests/fixtures/validator/duplicate_id/content/core/sets/other.tres" id="4_d"]
+
+[resource]
+script = ExtResource("1_a")
+id = &"core"
+sets = Array[ExtResource("2_b")]([ExtResource("3_c"), ExtResource("4_d")])

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ContentIndex" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/pack_manifest.gd" id="1_a"]
+[ext_resource type="Resource" path="res://tests/fixtures/validator/unimported_ref/content/core/pack.tres" id="2_b"]
+[ext_resource type="Script" path="res://scripts/content/content_index.gd" id="3_c"]
+
+[resource]
+script = ExtResource("3_c")
+packs = Array[ExtResource("1_a")]([ExtResource("2_b")])
