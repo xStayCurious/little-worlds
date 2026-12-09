@@ -9,12 +9,23 @@ This is the canonical guide for **every** contributor: Claude, Codex, or a human
 3. `ARCHITECTURE.md` and `CONTRACTS.md`: how it fits together, and the interfaces you must honour.
 4. `ROADMAP.md`: the backlog. Find your task there.
 5. `DECISIONS.md`: why things are the way they are. Don't relitigate an `Accepted` decision without new evidence.
+6. `DEVELOPMENT.md` (toolchain setup and verification) and `RELEASING.md` (signing and distribution) when your task touches tooling or builds.
 
 ## Project facts
 
 - Godot **4.7.2-stable** (pinned; `tools/check.sh` enforces it) and GDScript with static types.
 - Android-first, landscape only, offline only. There is no network code, ever.
+- App: **Little Worlds**, package `com.xstaycurious.littleworlds` (permanent), Android 8.0+ (API 26). Free, sideloaded APKs via GitHub Releases. No monetization.
+- Toolchain check: `tools/verify_env.sh`. Install: `tools/setup_godot.sh` (see `DEVELOPMENT.md`).
 - Gate: `tools/check.sh` must exit 0 before any PR is opened.
+
+## Public repository rules (D-014)
+
+This repository and its history are **public**.
+- Never commit keystores, passwords, tokens, `.env`, `export_credentials.cfg`, editor settings, built APKs, absolute home paths, or personal email addresses.
+- Commit with the GitHub no-reply identity configured in the repo-local git config. Don't override it.
+- Run `tools/audit_public.sh` before every push. It must exit 0.
+- Signing credentials come only from environment variables (`RELEASING.md`). Agents never create, move or read the release keystore, and never publish a GitHub Release, without explicit owner approval.
 
 ## Working a task
 

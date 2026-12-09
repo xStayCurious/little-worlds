@@ -47,7 +47,9 @@ Parallel lanes once T03 is done (two lanes keep file ownership disjoint; T10 als
 - **Acceptance:**
   - Godot 4.7.2 opens the project with zero errors or warnings. Renderer, stretch, orientation and warnings are set per D-001–D-003.
   - Four autoloads are registered (`Content`, `World`, `Save`, `Feedback`) in that order.
-  - The Android preset has no `INTERNET` permission and no credentials stored in the repo.
+  - Two Android presets per D-016 and D-018: `Android Release` (`com.xstaycurious.littleworlds`, name "Little Worlds") and `Android Dev` (`com.xstaycurious.littleworlds.dev`, name "Little Worlds Dev"). Min SDK 26, target SDK recorded, version 0.0.1 / code 1, `INTERNET` off, user-data backup off, landscape.
+  - No keystore paths, aliases or passwords in `export_presets.cfg`. Release signing comes only from `GODOT_ANDROID_KEYSTORE_RELEASE_*` env vars.
+  - `check.sh` calls `tools/verify_env.sh` (without `--release`) before anything else.
   - `tools/check.sh` verifies the Godot version, imports, runs the tests and the validator (or skips cleanly if the validator is absent), and exits non-zero on failure.
   - The runner discovers `tests/**/test_*.gd`, supports `--filter`, prints a summary, and exits with the failure count.
 - **Tests:** `test_smoke.gd` (passes), plus a deliberately failing test checked locally to confirm a non-zero exit (not committed).
@@ -178,12 +180,12 @@ Parallel lanes once T03 is done (two lanes keep file ownership disjoint; T10 als
 
 ### T15: Slice integration and Android build
 - **Depends:** T05, T08, T09, T11, T12, T13, T14. **Role:** implementer, then `codex-reviewer` for the PR review.
-- **Owns:** `scenes/main.tscn`, `scenes/rooms/bedroom.tscn`, `export_presets.cfg` (transferred from T01), `TEST_MATRIX.md` result columns
+- **Owns:** `scenes/main.tscn`, `scenes/rooms/bedroom.tscn`, `export_presets.cfg` (transferred from T01), `TEST_MATRIX.md` result columns, `RELEASING.md` (corrections only)
 - **Acceptance:**
   - Boots into the bedroom with the save restored. Every `PRODUCT.md` slice row is playable.
-  - A debug APK installs on the minimum device and a tablet.
+  - An `Android Dev` APK installs on the minimum device and a tablet. A release-signed `Android Release` APK builds via `RELEASING.md` and passes TM-SAF-01 and TM-SAF-03. Publishing a GitHub Release is a separate owner-approved step.
   - Every slice-gate row in `TEST_MATRIX.md` passes, and the results are recorded.
-- **Deliverables:** APK build instructions in `HANDOFF.md`, a filled `TEST_MATRIX.md` results table, and a short screen recording or screenshots linked in the PR.
+- **Deliverables:** any corrections to `RELEASING.md` found while building, a filled `TEST_MATRIX.md` results table, and a short screen recording or screenshots linked in the PR.
 
 ## Phase 2: Navigation and growth (outline; tasks get detailed when Phase 1 closes)
 

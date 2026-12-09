@@ -6,7 +6,7 @@ Status values: `Proposed` (awaiting review), `Accepted`, `Superseded by D-NNN`, 
 
 | ID | Title | Status |
 |---|---|---|
-| D-001 | Pin Godot 4.7.2-stable, statically typed GDScript | Proposed |
+| D-001 | Pin Godot 4.7.2-stable, statically typed GDScript | Accepted |
 | D-002 | Compatibility renderer | Proposed |
 | D-003 | Landscape 1920×1080, canvas_items / expand | Proposed |
 | D-004 | Content as typed Resources in explicit pack manifests | Proposed |
@@ -19,12 +19,17 @@ Status values: `Proposed` (awaiting review), `Accepted`, `Superseded by D-NNN`, 
 | D-011 | One drag per finger (multi-touch) | Proposed |
 | D-012 | Geometric "gravity" to surfaces, no physics engine | Proposed |
 | D-013 | Agent workflow: review gate, ownership, delegation limits | Accepted |
-| D-014 | Repository visibility | Open |
+| D-014 | Repository visibility: public | Accepted |
 | D-015 | No CI until slice; `tools/check.sh` is the gate | Proposed |
+| D-016 | App identity: "Little Worlds", `com.xstaycurious.littleworlds`, min API 26 | Accepted |
+| D-017 | Distribution: sideloaded APKs on GitHub Releases; no monetization | Accepted |
+| D-018 | Android release signing: one permanent key; separate dev package | Accepted |
+| D-019 | Reproducible user-local toolchain with checksum verification | Accepted |
 
 ---
 
 ### D-001: Pin Godot 4.7.2-stable, statically typed GDScript
+- **Status:** Accepted 2026-12-09 by the owner. Availability was verified on the official `godotengine/godot` GitHub release `4.7.2-stable` (published 2026-08-18, not a prerelease; build `4.7.2.stable.official.ed1daf0bf`).
 - **Context:** The engine must be reproducible across agents and machines. 4.7.2 is the latest stable maintenance release as of 2026-12 (4.8 is in beta).
 - **Decision:** Use 4.7.2-stable exactly, with matching export templates. Upgrade only in a dedicated task after a 4.x.y maintenance release, re-running the full test matrix. `untyped_declaration` is treated as an error.
 - **Consequences:** `tools/check.sh` refuses other versions. Contributors install the official binary rather than a rolling distro package.
@@ -80,9 +85,39 @@ Status values: `Proposed` (awaiting review), `Accepted`, `Superseded by D-NNN`, 
 ### D-013: Agent workflow (Accepted)
 - **Decision:** See `AGENTS.md`. Architecture changes need independent review by a different provider than the author. Each task declares owned files, and two concurrent tasks never own the same file. An agent may delegate to at most two subagents at once, and subagents may not delegate further.
 
-### D-014: Repository visibility (Open)
-- **Context:** The brief specifies a private GitHub repository. `xStayCurious/little-worlds` is currently **public**.
-- **Needs:** The owner either makes it private, or accepts public and records why. Nothing should be pushed until this is resolved.
+### D-014: Repository visibility: public (Accepted 2026-12-09, owner decision)
+- **Context:** The original brief said private. The owner chose to keep `xStayCurious/little-worlds` public.
+- **Decision:** The repository and its full history are public.
+- **Consequences:**
+  - Nothing secret or personal is ever committed: no keystores, passwords, tokens, personal email addresses, absolute home paths, or machine-specific editor settings.
+  - Commits use the owner's GitHub no-reply address (`107499201+xStayCurious@users.noreply.github.com`), set in the repo-local git config.
+  - Before any push that adds new kinds of files, run the audit in `RELEASING.md` § Never and check `git log --format='%ae %ce'`.
+  - Because the code is public, anyone can build it. Only the release key (D-018) makes an APK official.
 
 ### D-015: No CI until slice; `tools/check.sh` is the gate
 - **Decision:** No GitHub Actions in Phase 0–1. Agents run `tools/check.sh` locally and paste the summary into the PR. Add a headless CI workflow in Phase 2 (task T16).
+
+### D-016: App identity (Accepted 2026-12-09, owner decision)
+- **Decision:** The display name is **Little Worlds**. The Android package ID is **`com.xstaycurious.littleworlds`**, permanent and never changed (changing it orphans every installed save). The minimum SDK is **API 26 (Android 8.0)**. The target SDK is the Godot 4.7.2 template default, which T01 confirms and records in `export_presets.cfg`.
+- **Consequences:** The dev build uses the distinct ID `com.xstaycurious.littleworlds.dev` (D-018). TEST_MATRIX DV-1 covers Android 8–10.
+
+### D-017: Distribution and monetization (Accepted 2026-12-09, owner decision)
+- **Decision:** Ship release-signed, sideloadable **APKs attached to GitHub Releases**. No app store for now. **No monetization** of any kind (no price, IAP, ads, donations prompt in the child UI, or subscriptions). **No network dependencies, accounts or analytics** (reaffirms D-010).
+- **Consequences:** There's no in-app update mechanism (the app has no network). Updates are manual install-over. Release notes must warn never to uninstall first. APK only; no AAB is produced. Process: `RELEASING.md`.
+
+### D-018: Android release signing (Accepted 2026-12-09)
+- **Context:** Android preserves app data on update only with the same package ID, the same signing certificate and a higher versionCode. A key change or ID change forces uninstalling, which deletes the child's world.
+- **Decision:**
+  - **One permanent release key** (PKCS12, RSA-4096, 50-year validity, alias `littleworlds`), created once with `tools/make_release_keystore.sh` and stored outside the repo at `~/.local/share/little-worlds/signing/`. Two offline backups plus the password in a password manager.
+  - Credentials are supplied only through Godot's `GODOT_ANDROID_KEYSTORE_RELEASE_{PATH,USER,PASSWORD}` environment variables, never in `export_presets.cfg`.
+  - The `Android Dev` preset uses package `com.xstaycurious.littleworlds.dev` and the per-machine debug key, so it can never collide with or overwrite release installs.
+  - `versionCode = MAJOR*10000 + MINOR*100 + PATCH`, strictly increasing.
+  - Android auto-backup stays off (privacy).
+  - The compromise plan is v3 key rotation with a lineage.
+  - The certificate SHA-256 is published in `RELEASING.md` and in every release's notes.
+- **Alternatives:** Play App Signing (requires the Play Store, which D-017 rules out). Per-machine or CI-held keys (risk of divergent keys; CI isn't in place yet, D-015). When CI arrives, it must use this same key via encrypted secrets, or releases must stay local.
+- **Consequences:** Losing the key ends save-preserving updates for existing players. The backups are mandatory before v0.1.0. A new test, TM-PER-04 (upgrade over the previous release keeps the world), is part of every release.
+
+### D-019: Reproducible user-local toolchain (Accepted 2026-12-09)
+- **Decision:** `tools/setup_godot.sh` installs the official 4.7.2-stable editor and export templates into `~/.local/opt/godot/`, `~/.local/bin/` and `~/.local/share/godot/export_templates/`. It downloads only from the official GitHub release and verifies against its `SHA512-SUMS.txt`. `tools/verify_env.sh` checks the editor, templates, Java 17 and the Android SDK (and signing env vars with `--release`). See `DEVELOPMENT.md`.
+- **Consequences:** No root and no distro Godot package. Upgrading the pin is a dedicated task touching the three scripts and `DEVELOPMENT.md`.

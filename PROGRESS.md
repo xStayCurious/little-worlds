@@ -26,3 +26,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 ## Log (append-only, newest last)
 
 - 2026-12-09 · Claude (architect) · Created the architecture and harness docs on branch `architecture`. T00 is ready for Codex.
+- 2026-12-09 · Claude (architect) · Recorded the owner decisions (D-014 public, D-016 to D-019). Installed and verified Godot 4.7.2. Added the setup, verify, audit and keystore scripts plus DEVELOPMENT.md and RELEASING.md. Pushed, opened the architecture PR, and created the T00 review worktree.

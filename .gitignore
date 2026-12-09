@@ -19,3 +19,8 @@ export_credentials.cfg
 .DS_Store
 *.swp
 .vscode/
+local.properties
+*.p12
+*.pem
+*.key
+editor_settings-*.tres

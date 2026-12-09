@@ -27,6 +27,12 @@ A calm, open-ended digital dollhouse. Children pick up anything, put it anywhere
 - All assets are original or carry a license recorded in `ASSET_LICENSES.md`.
 - No user-generated text, voice recording or camera use.
 
+## Identity and distribution (owner decisions, 2026-12-09)
+
+- Name **Little Worlds**. Android package `com.xstaycurious.littleworlds` (permanent).
+- Distributed as free, release-signed, sideloadable APKs on the public GitHub repository's Releases page. There's no store listing for now. See `RELEASING.md`.
+- **No monetization.** No accounts, analytics or network dependencies. The source repository is public.
+
 ## Platform targets
 
 - Android 8.0+ (API 26+) phones and tablets, **landscape only** (sensor landscape).

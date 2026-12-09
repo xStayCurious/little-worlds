@@ -43,9 +43,11 @@ Automated tests run in `tools/check.sh`. This file defines **manual and device**
 | TM-PER-01 | Arrange the room, force-stop the app, relaunch | DV-1, DV-3 | Identical arrangement, outfits and states |
 | TM-PER-02 | Kill the app *during* a drag | DV-2 | Item restored to its pre-drag position |
 | TM-PER-03 | Corrupt `world.json` via adb, relaunch | DV-5/DV-2 | Restores from `.bak` |
+| TM-PER-04 | Install the previous release, build a world, install the new release APK over it (`adb install -r`) | DV-1, DV-3 | Installs without uninstalling; world, outfits and settings intact |
 | TM-UI-01 | Child taps the parent-gate button briefly | DV-3 | Nothing opens |
 | TM-UI-02 | Parent completes the gate; changes volume; relaunch | DV-3 | Setting persists |
 | TM-SAF-01 | Inspect the merged manifest from the APK (`aapt dump permissions`) | build | No INTERNET or other network permission |
+| TM-SAF-03 | `apksigner verify --print-certs` on the release APK | build | Certificate SHA-256 equals the fingerprint in RELEASING.md |
 | TM-SAF-02 | Airplane mode on, full play session | DV-2 | Identical behaviour; no errors logged |
 | TM-PRF-01 | 10 min of play in the slice room with the profiler | DV-1 | ≥ 58 fps avg, no frame over 50 ms after warm-up, RAM ≤ 200 MB |
 | TM-PRF-02 | Cold start to interactive | DV-1 | < 5 s |
@@ -55,6 +57,7 @@ Automated tests run in `tools/check.sh`. This file defines **manual and device**
 ## Phase gates
 
 - **Slice gate (T15):** all automated tests green; validator clean; TM-INT-01..05, TM-CHR-01..03, TM-CLO-01, TM-CON-01..02, TM-PER-01..03, TM-UI-01..02, TM-SAF-01..02, TM-PRF-01..02 and TM-MNK-01 pass on the listed devices.
+- **Every release:** TM-PER-04 (from the second release on), TM-SAF-01, TM-SAF-03.
 - **Phase 2 gate:** slice gate plus navigation checks (to be added with T17).
 
 ## Results (filled by T15)

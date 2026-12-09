@@ -1,7 +1,7 @@
 # Architecture
 
 Status: **Draft v0.1. Awaiting independent Codex review** (gate T00 in `ROADMAP.md`).
-Exact signatures and schemas are in `CONTRACTS.md`. Rationale is in `DECISIONS.md`.
+Exact signatures and schemas are in `CONTRACTS.md`. Rationale is in `DECISIONS.md`. Toolchain: `DEVELOPMENT.md`. Build, signing and distribution: `RELEASING.md`.
 
 ## 1. Shape of the system
 
@@ -174,7 +174,12 @@ A headless script, run by `tools/check.sh` and before every merge, that fails on
 `main.tscn` → (first launch: brief wordless splash) → `Save.load()` → `World` hydrated → `RoomView` built for `active_room` → play.
 A parent-gate button sits in a top corner and needs a 2 s hold, then shows a non-reading challenge (drag the shape that matches).
 
-## 6. Performance budgets (minimum device)
+## 6. Build and distribution
+
+- Two Android export presets: `Android Release` (`com.xstaycurious.littleworlds`, release key from environment variables) and `Android Dev` (`com.xstaycurious.littleworlds.dev`, debug key). Min SDK 26. `INTERNET` off. Auto-backup off. Details and rationale: `RELEASING.md`, D-016 to D-018.
+- Saves survive app updates because the package ID and signing certificate never change. Saves survive *format* changes because of schema migrations (§4.9). Both are required.
+
+## 6a. Performance budgets (minimum device)
 
 60 fps in the slice room, at most 150 draw calls, at most 200 MB RAM, cold start under 5 s, save under 50 ms for 500 entities, APK under 150 MB. All textures pass through import compression (ETC2/ASTC via VRAM compression on Android).
 

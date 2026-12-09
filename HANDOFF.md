@@ -31,3 +31,27 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - SVG import fidelity (ThorVG) for complex character art. T10 should spike one character early.
 - Palette-swap shader on Mali GLES3 drivers. Verify on DV-1 during T10, not at T15.
 - Agent-generated art quality and consistency. `ART_GUIDE.md` and the character template are the mitigation, and a human visual review should be part of T13 and T10 sign-off.
+
+---
+
+## 2026-12-09 · Claude (architect) · Owner decisions, toolchain, signing, publish
+
+**State:** Owner decisions recorded (D-001 and D-014 Accepted; D-016 to D-019 added). Toolchain installed and verified. Pushed. Architecture PR open (not merged). Codex T00 worktree created. **T01 has not started**, and nothing is implemented.
+
+**Done**
+- Decisions: public repo, the app name and package ID `com.xstaycurious.littleworlds`, min API 26, GitHub Releases APK distribution, no monetization, no network, accounts or analytics.
+- Verified Godot 4.7.2-stable on the official GitHub release, then installed the editor and export templates user-local with SHA-512 verification (`tools/setup_godot.sh`). The editor reports `4.7.2.stable.official.ed1daf0bf`.
+- `DEVELOPMENT.md` and `tools/verify_env.sh` for reproducible setup. `RELEASING.md`, D-018 and `tools/make_release_keystore.sh` for the signing strategy.
+- `tools/audit_public.sh`: history and tree scan for secrets, keys, personal data and machine paths. Unpushed commits were rewritten to use the GitHub no-reply identity before the first push.
+
+**Next (in order)**
+1. **Codex:** T00 review in the `review/t00-architecture` worktree (commands in the PR description). Write `.agents/reviews/0001-architecture.md`.
+2. **Claude (architect):** respond to the findings on the `architecture` branch and update the docs and decisions. The owner merges the PR when T00 closes.
+3. Then T01 becomes `ready`.
+
+**Owner actions (not blocking T00)**
+- Before the first release: run `tools/make_release_keystore.sh`, make two offline backups plus a password-manager entry, and paste the SHA-256 fingerprint into `RELEASING.md`.
+- Before T15: install the full JDK 17 (`jdk17-openjdk`). Only the Java 17 runtime is present now, and `verify_env.sh` warns about it.
+
+**Risks**
+- If the release key is lost, no update can keep existing players' worlds (see D-018).
