@@ -1,0 +1,48 @@
+class_name ItemView
+extends EntityView
+## Draws ItemDef.texture, or the texture of the current StatefulCap state (null = the default texture),
+## anchored by the def's pivot and mirrored by `flip`. A def without a texture (a CharacterDef until T10)
+## gets a placeholder box in its skin colour, so it is still visible and has a hit area.
+
+const FALLBACK_COLOR := Color(0.85, 0.55, 0.45, 1.0)
+
+var _texture: Texture2D
+
+
+## The texture being drawn right now (null for the placeholder box).
+func current_texture() -> Texture2D:
+	return _texture
+
+
+func _refresh_visual(e: EntityState) -> void:
+	_texture = _pick_texture(e)
+
+
+func _pick_texture(e: EntityState) -> Texture2D:
+	var item: ItemDef = _def as ItemDef
+	var stateful: StatefulCap = commands.content.get_cap(_def, StatefulCap) as StatefulCap if _def != null else null
+	if stateful != null:
+		var wanted: String = String(e.props.get("state", ""))
+		for spec: StateSpec in stateful.states:
+			if String(spec.id) == wanted:
+				if spec.texture != null:
+					return spec.texture
+				break
+	return item.texture if item != null else null
+
+
+func _visual_size() -> Vector2:
+	if _texture != null:
+		return _texture.get_size()
+	return Vector2(maxf(_def.pivot.x * 2.0, 48.0), maxf(_def.pivot.y, 48.0))
+
+
+func _draw_body() -> void:
+	if _texture != null:
+		draw_texture(_texture, -_def.pivot)
+		return
+	var color: Color = FALLBACK_COLOR
+	var character: CharacterDef = _def as CharacterDef
+	if character != null:
+		color = character.palette.get(&"skin", FALLBACK_COLOR)
+	draw_rect(Rect2(-_def.pivot, _visual_size()), color)
