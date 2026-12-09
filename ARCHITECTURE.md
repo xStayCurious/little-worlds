@@ -128,6 +128,7 @@ Moving a parent moves its whole subtree, including across rooms. Dragging a bed 
 
 ### 4.10 Asset validation (`tools/validate_assets.gd`)
 Fails on: missing textures/audio/scenes referenced by defs; files under `assets/` without a license row, or rows without files (sidecars exempt); disallowed licenses; texture size/naming violations; duplicate IDs; DefSet files not listed, or entries missing; typed-array element-count mismatches and engine errors during load; character parts missing required rig names; animation position tracks other than on `hip`; backgrounds smaller than 1920×1440; SVGs containing editor metadata paths (`inkscape:export-filename`, `sodipodi:docname`); credits data out of date; forbidden permissions in `export_presets.cfg` (D-010).
+The validator also fails on a pack not listed by `content/index.tres`, an image that is not imported, and path-like `href` attribute values in SVGs (only `inkscape:export-filename`, `sodipodi:docname`, `<script` and machine paths in link attributes are rejected; `<metadata>` is allowed). Animations in `.tres` and in `.tscn` sub-resources are both scanned.
 
 ## 5. Scene flow
 `main.tscn` → `Save.load_world()` + `repair` → `World` hydrated → `RoomView` for `active_room` → play. A parent-gate button sits in a top corner: **a single, 2 s hold with no other touches**, then an adult-skill challenge (arithmetic with the numbers written as words and three numeric choices, re-randomized each time). Text is allowed behind the gate.

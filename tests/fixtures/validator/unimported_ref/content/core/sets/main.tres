@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DefSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/item_def.gd" id="1_a"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="2_b"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="3_c"]
+[ext_resource type="Texture2D" path="res://tests/fixtures/validator/unimported_ref/assets/core/raw.png" id="4_d"]
+[ext_resource type="Texture2D" path="res://tests/fixtures/validator/unimported_ref/assets/core/room_bg.tres" id="5_e"]
+[ext_resource type="Script" path="res://scripts/content/entity_seed.gd" id="6_f"]
+
+[sub_resource type="Resource" id="Resource_item"]
+script = ExtResource("1_a")
+id = &"core:box"
+material = &"wood"
+texture = ExtResource("4_d")
+
+[sub_resource type="Resource" id="Resource_seed"]
+script = ExtResource("6_f")
+seed_id = &"box"
+def = &"core:box"
+pos = Vector2(500, 1060)
+
+[sub_resource type="Resource" id="Resource_room"]
+script = ExtResource("2_b")
+id = &"core:room"
+size = Vector2(2560, 1440)
+background = ExtResource("5_e")
+floor_y = 1060.0
+seeds = Array[ExtResource("6_f")]([SubResource("Resource_seed")])
+
+[resource]
+script = ExtResource("3_c")
+items = Array[ExtResource("1_a")]([SubResource("Resource_item")])
+rooms = Array[ExtResource("2_b")]([SubResource("Resource_room")])

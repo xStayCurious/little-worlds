@@ -12,6 +12,7 @@ Flat, rounded vector shapes with soft warm colours, a single darker outline tone
 - Godot imports SVG to a texture at an import `scale` chosen so on-screen size matches base resolution 1:1 (usually 1.0). Don't use SVG filters, masks or text. Use plain paths, fills and gradients (no blur), because Godot's SVG importer (ThorVG) supports these reliably.
 - Raster is allowed only where vector can't work (rare textures). Use PNG, at most 2048 px, at base resolution.
 - One object per file. The canvas is cropped tightly with 8 px padding.
+- The validator rejects SVGs under `assets/` and `art-src/` that contain `inkscape:export-filename`, `sodipodi:docname` or `<script`, or whose `href`, `xlink:href`, `sodipodi:absref` or `inkscape:export-filename` attribute values hold a machine path (`/home/`, `/Users/`, `C:\`, `file://`). `<metadata>` blocks and plain text are fine. Animations must live in `.tres` files under `assets/`, `content/` or `animations/`, or inside scenes (`.tscn` under those folders or `scenes/`); both are scanned, and only the `hip` node may key `position` or `global_position`.
 
 ## Pivot and geometry conventions
 
