@@ -23,7 +23,8 @@ A calm, open-ended digital dollhouse. Children pick up anything, put it anywhere
 - No ads, analytics, crash reporters, attribution SDKs, accounts, or third-party SDKs of any kind.
 - No in-app purchases, subscriptions, loot mechanics, energy or timers, streaks, or notifications.
 - No external links or social features in the child-facing UI.
-- Settings, reset and credits sit behind a **parent gate** (press and hold, then do a simple non-reading task).
+- Settings, reset and credits sit behind a **parent gate**: a single 2 s hold with no other touches, then an adult-skill challenge (arithmetic with numbers in words; text is allowed behind the gate). "Reset world" never deletes: it moves the save aside for one generation of undo.
+- A child must never be able to quit the app with the Android back gesture, and the app is full-screen (immersive).
 - All assets are original or carry a license recorded in `ASSET_LICENSES.md`.
 - No user-generated text, voice recording or camera use.
 
@@ -35,7 +36,7 @@ A calm, open-ended digital dollhouse. Children pick up anything, put it anywhere
 
 ## Platform targets
 
-- Android 8.0+ (API 26+) phones and tablets, **landscape only** (sensor landscape).
+- Android 8.0+ (API 26+) phones and tablets, **landscape only** (sensor landscape). The APK declares minSdk 24 (template default, no Gradle build) and is supported and tested from API 26. 64-bit and 32-bit ARM.
 - Minimum target device: 2 GB RAM, Mali-G52-class GPU, 720p screen.
 - Desktop (Linux/Windows/macOS) builds are for development only and are not shipped.
 

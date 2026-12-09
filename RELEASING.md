@@ -28,6 +28,8 @@ If any of these breaks, Android refuses the update. The only way forward is unin
   export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="…"   # from your password manager; don't put it in shell history or dotfiles
   ```
 - **Backups (mandatory before the first release):** two offline copies of the keystore, for example an encrypted USB drive plus an encrypted cloud or offline archive, and the password in a password manager. A lost key means no future update can preserve existing players' saves.
+- **Process arguments:** Godot passes the keystore password to `apksigner` as a command-line argument (redacted in its log), so it's briefly visible to other local users. Export releases only on a single-user machine.
+- **ABIs:** release builds include `arm64-v8a` and `armeabi-v7a`.
 - **Signature schemes:** v2 and v3 (Godot defaults). If the key is ever compromised, rotate using APK Signature Scheme v3 key rotation (`apksigner rotate` to build a lineage, then sign with `--lineage`). That keeps updates installable on Android 9+. On Android 8.x devices, rotation forces a reinstall, which is one more reason to protect the key.
 - **Published fingerprint:** after creating the key, record its certificate SHA-256 below. Every release is checked against it, and parents can verify downloads with it.
 

@@ -38,7 +38,7 @@ export GODOT="$HOME/.local/bin/godot-4.7.2"
 
 ## 2. Android export prerequisites (needed from T15; optional before)
 
-1. **JDK 17.** Install your distro's OpenJDK 17 package. You don't need to change the system default Java. Set it in Godot instead, under Editor Settings → Export → Android → Java SDK Path, e.g. `/usr/lib/jvm/java-17-openjdk`.
+1. **Java 17.** A JRE 17 is sufficient for the non-Gradle export and signing used here (verified at T00); a full JDK is only needed if Gradle is ever adopted. Don't change the system default Java. Point Godot at it: either `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk` (which seeds the editor setting) or Editor Settings → Export → Android → Java SDK Path. **If this is empty, export fails** with "A valid Java SDK path is required".
 2. **Android SDK.** Install command-line tools, then `sdkmanager "platform-tools" "build-tools;<≥34>" "platforms;android-<target>"`. Set Editor Settings → Export → Android → Android SDK Path (e.g. `~/Android/Sdk`).
 3. **Debug keystore.** The Godot editor generates one automatically (`~/.local/share/godot/keystores/debug.keystore`). It's used only by the `Android Dev` preset (see `RELEASING.md`).
 
@@ -47,11 +47,13 @@ Editor settings live in `~/.config/godot/editor_settings-4.7.tres`. That's machi
 ## 3. Verify
 
 ```bash
-tools/verify_env.sh            # editor, templates, JDK 17, SDK
-tools/verify_env.sh --release  # also checks release-signing env vars
+tools/verify_env.sh --core     # Godot editor + exact version only (used by tools/check.sh and CI)
+tools/verify_env.sh --android  # core + templates, Java 17, Android SDK
+tools/verify_env.sh --release  # android + release-signing env vars
+# no flag = --android
 ```
 
-The exit code is the number of failed checks. Paste the output into a PR when it touches tooling.
+Exit code is 0 on success, 1 on any failure (the count is printed). Paste the output into a PR when it touches tooling.
 
 ## 4. Daily commands
 

@@ -23,7 +23,7 @@ Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** 
 | F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | planned |
 | F-18 | Asset and license validator in the gate | Validation | 1 | T06 | planned |
 | F-19 | Bedroom slice room | Content | 1 | T13 | planned |
-| F-20 | Door exits and room transitions | Navigation | 2 | T17 | planned |
+| F-20 | Door exits and room transitions | Navigation | 2 | T16 | planned |
 | F-21 | Carry items between rooms | Navigation | 2 | T18 | planned |
 | F-22 | Kitchen room | Content | 2 | T17 | planned |
 | F-23 | Wordless map screen | Navigation | 3 | — | planned |

@@ -17,7 +17,7 @@ Flat, rounded vector shapes with soft warm colours, a single darker outline tone
 
 - **Pivot is bottom-centre** of the object's contact with the ground. The def's `pivot` is in texture pixels.
 - Surfaces (`SurfaceCap.segments`) are horizontal lines at the visual top of the object's resting area, relative to the pivot.
-- Room backgrounds: 2560×1080 base (pan width), with the floor line at y ≈ 880. The 1920×1080 safe area is centred.
+- Room backgrounds: **2560×1440** (pan width × height), with **180 px of bleed** above and below the 1080-tall safe band, because `expand` shows extra height on 16:10 and 4:3 tablets. The floor line is at y = 1060; the 1920×1080 safe area is centred horizontally and sits at y 180–1260. Nothing critical goes in the bleed.
 
 ## Proportions and sizes (base resolution, 1080 px tall)
 
@@ -41,8 +41,9 @@ The minimum interactable hit area is **96×96 px** at base resolution, which is 
 
 ## Clothing
 
-- Each piece has up to three layers: `back` (behind the body), `main`, and `front` (e.g. over arms). It's drawn on the character template in `art-src/characters/template.svg` so it fits every body preset.
-- The loose version (lying on the floor) is the `ItemDef.texture`. The worn layers live in `WearableCap.layers`.
+- A worn piece is a set of `WearPiece`s, each attached to a **named rig part** (a shirt: `torso`, both upper arms and lower arms), so sleeves rotate with the limbs. `z_rel` places a piece behind (-1) or in front (+1) of its part. Draw against `art-src/characters/template.svg`. The slice has **one body shape**; clothing is authored for it.
+- The loose version (on the floor) is `ItemDef.texture`. Worn pieces live in `WearableCap.pieces`.
+- Import characters, clothing and toys as **Lossless** (no VRAM compression): the recolour ramp and flat vector edges break under block compression.
 
 ## Palette
 

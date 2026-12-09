@@ -6,8 +6,9 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 
 | Task | Title | Status | Assignee (role/provider) | Branch/PR |
 |---|---|---|---|---|
-| T00 | Independent architecture review | ready | codex-reviewer / Codex | — |
-| T01 | Project skeleton and tooling | waiting | — | — |
+| T00 | Architecture review (Claude auditors; D-020) | done (awaiting owner approval of PR #1) | claude-architect + 2 fresh auditors | PR #1 |
+| T00b | Codex re-review (non-blocking) | waiting (Codex unavailable) | codex-reviewer / Codex | — |
+| T01 | Project skeleton, tooling, CI, dev APK | waiting (needs PR #1 approval) | — | — |
 | T02 | Content schema classes | waiting | — | — |
 | T03 | Content registry and core pack scaffold | waiting | — | — |
 | T04 | World model and commands | waiting | — | — |
@@ -15,6 +16,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T06 | Asset validator | waiting | — | — |
 | T07 | Room view and entity views | waiting | — | — |
 | T08 | Touch, drag and drop | waiting | — | — |
+| T08b | Walking skeleton (first playable APK) | waiting | — | — |
 | T09 | Feedback service and SFX | waiting | — | — |
 | T10 | Character rig and animation | waiting | — | — |
 | T11 | Clothing and equipment | waiting | — | — |
@@ -27,3 +29,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 
 - 2026-12-09 · Claude (architect) · Created the architecture and harness docs on branch `architecture`. T00 is ready for Codex.
 - 2026-12-09 · Claude (architect) · Recorded the owner decisions (D-014 public, D-016 to D-019). Installed and verified Godot 4.7.2. Added the setup, verify, audit and keystore scripts plus DEVELOPMENT.md and RELEASING.md. Pushed, opened the architecture PR, and created the T00 review worktree.
+- 2026-12-09 · Claude (architect) · T00 performed by two fresh read-only Claude auditors (Codex unavailable, D-020). 7 blockers and 20 majors resolved; contracts v0.2; D-020 to D-023 added; CI moved into T01; T08b walking skeleton added. Tooling hardened (pinned checksums, split verify_env, stronger audit). Awaiting owner approval of PR #1.

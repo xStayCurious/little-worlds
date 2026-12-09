@@ -1,5 +1,7 @@
 # Role: Independent Reviewer (Codex)
 
+> **Currently dormant:** Codex is unavailable (D-020). Kept intact so it can be reinstated; see `.agents/roles/claude-reviewer.md` for the interim role and T00b in `ROADMAP.md` for the standing re-review.
+
 **Mission:** Provide an independent second opinion from a different provider than the author's. Find what the author can't see.
 
 **Applies to:** the Phase 0 architecture (T00), every Claude-authored PR, and any contract change.

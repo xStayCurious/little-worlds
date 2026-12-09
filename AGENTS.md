@@ -35,13 +35,13 @@ This repository and its history are **public**.
 4. Touch **only** the files the task **Owns**, plus the shared append-only files below.
 5. Write the tests listed in the task first, or alongside the code. Run `tools/check.sh`.
 6. Update `PROGRESS.md`, add a `HANDOFF.md` entry (template: `.agents/templates/handoff.md`), and open a PR using `.github/pull_request_template.md`.
-7. A different provider reviews the PR (`.agents/templates/review.md`). Authors never approve their own work.
+7. A **fresh reviewer** verifies the PR (`.agents/templates/review.md`). Authors never approve their own work. While Codex is unavailable (D-020) the reviewer is a fresh-context Claude subagent (`.claude/agents/reviewer.md`, read-only tools) that receives only the diff, the task file and the docs, and **re-runs `tools/check.sh` itself**. Never trust a reported "tests pass"; reproduce it.
 
 ### Shared append-only files
 
 These may be edited by any task, **only by appending** within their designated section:
-`PROGRESS.md` (log section), `HANDOFF.md` (entries), `ASSET_LICENSES.md` (registry rows), `content/core/pack.tres` (the `defs` array), `FEATURES.md` (status column only).
-If a rebase conflicts in one of these, keep both sides.
+`PROGRESS.md` (log section, and your own task's row only), `HANDOFF.md` (entries), `ASSET_LICENSES.md` (registry rows), `FEATURES.md` (status column only), and the registration block in `scripts/main.gd` (one line per registered kind or handler).
+If a rebase conflicts in one of these, keep both sides. **Content is not shared:** each task owns its own `content/core/sets/<owner>.tres` DefSet; `content/core/pack.tres` is written once by T03. Ownership of `X` includes `X.uid` and `X.import`. `project.godot` and `export_presets.cfg` are owned by one task at a time and the section is named in the task's Owns.
 
 ### Contract changes
 
@@ -77,12 +77,13 @@ stop, write a `Proposed` entry in `DECISIONS.md` (template `.agents/templates/de
 
 - An agent may run **at most two subagents at the same time**.
 - Subagents **must not** delegate further. Recursive delegation is prohibited.
-- Subagents get focused, read-mostly investigations or a single owned-file task. Their results are summarized by the parent into the task file.
+- A subagent may do a read-only investigation, or implement a whole task whose Owns set is disjoint from every other running subagent, in its own git worktree. Reviewers are always read-only. The parent summarizes results into the task file.
 
 ## Review gate
 
-- Architecture docs (`ARCHITECTURE.md`, `CONTRACTS.md`, `DECISIONS.md` Proposed entries) require an **independent review by Codex** before Phase 1 begins (task T00).
-- After T00, every PR is reviewed by a provider other than the author's.
+- T00 (architecture review) is complete: two fresh read-only Claude auditors, consolidated by the architect (`.agents/reviews/0001-architecture.md`). Codex was unavailable; same-provider limits and mitigations are in D-020. **Phase 1 starts only after the owner approves PR #1.**
+- Every task PR is verified by a fresh reviewer (Claude subagent now; Codex or a human preferred when available). Architecture and contract changes and phase gates also need owner approval. CI (D-022) must be green.
+- Codex roles, templates and the T00b re-review task remain in place and can be reactivated at any time.
 
 ## Commands
 

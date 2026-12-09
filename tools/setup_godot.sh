@@ -11,6 +11,11 @@ EDITOR_ZIP="Godot_v${TAG}_linux.x86_64.zip"
 EDITOR_BIN="Godot_v${TAG}_linux.x86_64"
 TEMPLATES_TPZ="Godot_v${TAG}_export_templates.tpz"
 
+# Pinned SHA-512 values (recorded from the official release's SHA512-SUMS.txt at T00). A compromised
+# release page can't change these: the downloaded files must match what is committed here.
+SHA512_EDITOR="9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65"
+SHA512_TEMPLATES="ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079"
+
 PREFIX="${GODOT_PREFIX:-$HOME/.local/opt/godot/$TAG}"
 BIN_DIR="${GODOT_BIN_DIR:-$HOME/.local/bin}"
 TEMPLATES_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/${VERSION}.stable"
@@ -35,13 +40,16 @@ fetch() {
 	fi
 }
 
-fetch SHA512-SUMS.txt
 files=("$EDITOR_ZIP")
 (( want_templates )) && files+=("$TEMPLATES_TPZ")
 for f in "${files[@]}"; do fetch "$f"; done
 
-echo "verifying SHA-512"
-(cd "$download_dir" && for f in "${files[@]}"; do grep -E "  ${f}\$" SHA512-SUMS.txt; done | sha512sum -c -)
+echo "verifying SHA-512 against the pinned values"
+{
+	echo "${SHA512_EDITOR}  ${EDITOR_ZIP}"
+	(( want_templates )) && echo "${SHA512_TEMPLATES}  ${TEMPLATES_TPZ}"
+} > "$download_dir/pinned.sha512"
+(cd "$download_dir" && sha512sum -c pinned.sha512)
 
 if [[ ! -x "$PREFIX/$EDITOR_BIN" ]]; then
 	unzip -oq "$download_dir/$EDITOR_ZIP" -d "$PREFIX"
@@ -49,7 +57,7 @@ if [[ ! -x "$PREFIX/$EDITOR_BIN" ]]; then
 fi
 
 reported="$("$PREFIX/$EDITOR_BIN" --headless --version 2>/dev/null | tail -n1)"
-[[ "$reported" == "${VERSION}.stable."* ]] || { echo "unexpected editor version: $reported" >&2; exit 1; }
+[[ "$reported" == "${VERSION}.stable.official."* ]] || { echo "unexpected editor version: $reported" >&2; exit 1; }
 
 ln -sfn "$PREFIX/$EDITOR_BIN" "$BIN_DIR/godot-${VERSION}"
 if [[ ! -e "$BIN_DIR/godot" || -L "$BIN_DIR/godot" ]]; then

@@ -55,3 +55,23 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 
 **Risks**
 - If the release key is lost, no update can keep existing players' worlds (see D-018).
+
+---
+
+## 2026-12-09 · Claude (architect) · T00 review complete (Claude-only), architecture v0.2
+
+**State:** Revised architecture on branch `architecture` (PR #1). T01 has **not** started and won't until the owner approves the PR.
+
+**Done**
+- T00 by two fresh read-only auditors; consolidated in `.agents/reviews/0001-architecture.md` (verdict approve-with-changes; 7 blockers, 20 majors, all resolved). Same-provider limits recorded in D-020.
+- Biggest corrections: min SDK is 24 in the APK (26+ supported, no Gradle); drags never touch the model; `&"surface"` slot; per-task DefSets instead of one shared `pack.tres`; hardened save write and quarantine; a test runner spec that can't be falsely green; stronger parent gate; CI and a dev APK in T01; a T08b walking skeleton.
+- Tooling: `verify_env.sh` modes, pinned SHA-512 in `setup_godot.sh`, stronger `audit_public.sh`.
+
+**Next:** owner reviews PR #1 → on approval merge → T01 (`ROADMAP.md`). Recommended first assignments are in the PR description.
+
+**Open / owner**
+- Release key creation and backups before the first release (RELEASING.md).
+- Auditor leftovers: `~/.local/share/godot/app_userdata/{p1,AuditTech,[unnamed project]}` (throwaway logs) could be deleted by you; my removal was blocked by a safety check.
+- T00b Codex re-review when Codex returns.
+
+**Risks:** same-provider review blind spots; palette shader on Mali and ThorVG fidelity are unverified until T10's device spike; Android `rename` semantics verified on Linux only.

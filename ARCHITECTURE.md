@@ -1,7 +1,7 @@
 # Architecture
 
-Status: **Draft v0.1. Awaiting independent Codex review** (gate T00 in `ROADMAP.md`).
-Exact signatures and schemas are in `CONTRACTS.md`. Rationale is in `DECISIONS.md`. Toolchain: `DEVELOPMENT.md`. Build, signing and distribution: `RELEASING.md`.
+Status: **v0.2. T00 review complete (Claude-only, see `.agents/reviews/0001-architecture.md`); pending owner approval of PR #1.**
+Exact signatures and schemas: `CONTRACTS.md`. Rationale: `DECISIONS.md`. Toolchain: `DEVELOPMENT.md`. Build, signing, distribution: `RELEASING.md`.
 
 ## 1. Shape of the system
 
@@ -10,189 +10,143 @@ Exact signatures and schemas are in `CONTRACTS.md`. Rationale is in `DECISIONS.m
           │   Content    │──────────────────▶│     World     │  pure model (RefCounted)
           │ (Resources)  │                   │  state + cmds │──┐ emits WorldEvent
           └──────────────┘                   └───────▲───────┘  │
-                                                     │ commands │
-┌────────────┐  touch  ┌──────────────┐   intents    │          ▼
+                                                     │ one command per COMMITTED action
+┌────────────┐  touch  ┌──────────────┐  drop/tap    │          ▼
 │ Input (OS) │────────▶│ Interaction  │──────────────┘   ┌──────────────┐
-└────────────┘         │ drag/tap/drop│                  │     View     │  Nodes mirror model
-                       └──────┬───────┘                  │ room/entity/ │
-                              │ events                   │  character   │
-                              ▼                          └──────────────┘
-                       ┌──────────────┐                  ┌──────────────┐
-                       │   Feedback   │◀── WorldEvent ── │     Save     │◀── WorldEvent (debounced)
-                       │ audio/vfx/hap│                  │ JSON on disk │
-                       └──────────────┘                  └──────────────┘
+└────────────┘         │ (view-only   │                  │     View     │  Nodes mirror model
+                       │  drag state) │                  │ room/entity/ │
+                       └──────┬───────┘                  │  character   │
+                              │ signals                  └──────────────┘
+                              ▼                          ┌──────────────┐
+                       ┌──────────────┐                  │     Save     │◀── WorldEvent (debounced)
+                       │   Feedback   │◀── WorldEvent ── └──────────────┘
+                       └──────────────┘
 ```
 
-**The one rule:** `WorldState` changes only through `WorldCommands`. Views and interaction code never write state directly. They call a command and then react to the resulting `WorldEvent`. This keeps the model unit-testable headlessly, makes persistence trivial (serialize the model), and stops "view drift" bugs.
+**Two rules.**
+1. `WorldState` changes only through `WorldCommands`. Views and interaction never write state directly.
+2. **A drag never touches the model.** While a finger holds an item, only its view moves (D-021). The model always holds the last committed state, so a save at any instant, including mid-drag, writes the pre-drag position, and several fingers can't interfere.
 
 ## 2. Repository layout
 
 ```
 project.godot
-autoload/              # exactly four singletons; adding a fifth needs a DECISIONS entry
-  content.gd           # ContentRegistry
-  world.gd             # owns the WorldState and WorldCommands instances
-  save.gd              # SaveService
-  feedback.gd          # Feedback
+autoload/              # exactly four singletons; a fifth needs a DECISIONS entry
+  content.gd world.gd save.gd feedback.gd
 scripts/
-  content/             # Def and capability Resource classes (no logic beyond validation)
-  world/               # world_state.gd, entity_state.gd, world_commands.gd, world_event.gd
+  content/             # Def, DefSet and Capability Resource classes, ContentRegistry
+  world/               # world_state, entity_state, world_commands, world_event, room_geometry
   save/                # save_codec.gd, migrations.gd
-  interaction/         # drag_controller.gd, drop_resolver.gd, touch_config.gd
-  view/                # room_view.gd, entity_view.gd, entity_factory.gd, container_peek.gd
-  character/           # character_rig.gd, outfit_layerer.gd
+  interaction/         # drag_controller, drop_resolver, touch_config
+  view/                # room_view, entity_view, item_view, entity_factory, container_peek
+  character/           # character_rig, character_view, outfit_layerer
   navigation/          # navigator.gd (Phase 2)
-  ui/                  # parent_gate.gd
-scenes/                # main.tscn, rooms/, character/, ui/
+  ui/                  # parent_gate, parent_settings
+scenes/ ; shaders/ ; animations/
 content/
   index.tres           # ContentIndex: explicit list of packs
-  core/                # pack.tres + items/, characters/, rooms/, feedback/
-assets/core/           # imported sprites (svg/png) and audio (wav/ogg), mirrored by pack
-art-src/               # editable sources and generator scripts (not loaded at runtime)
-tools/                 # check.sh, validate_assets.gd, gen_sfx.py
-tests/                 # run_tests.gd, test_case.gd, unit/, scene/
-.agents/               # roles, templates, reviews (agent harness)
+  core/pack.tres       # PackManifest: lists DefSet files, written once by T03
+  core/sets/<owner>.tres   # one DefSet per owning task (placeholder, feedback, characters, clothing, bedroom)
+  core/touch_config.tres
+assets/core/           # imported sprites and audio
+art-src/               # editable sources and generators (has .gdignore; not shipped)
+tools/                 # check.sh, setup_godot.sh, verify_env.sh, audit_public.sh, validate_assets.gd, gen_sfx.py
+tests/                 # run_tests.gd, test_case.gd, unit/, scene/, fixtures/
+.agents/ ; .claude/agents/ ; .github/
 ```
 
 ## 3. Engine configuration
 
-- Godot **4.7.2-stable**, pinned (D-001). GDScript with **static typing everywhere** (`untyped_declaration` warning set to error).
-- Renderer: **Compatibility** (OpenGL ES 3 / WebGL2 class) for the widest Android coverage (D-002).
-- Viewport 1920×1080, stretch `canvas_items`, aspect `expand`, orientation `sensor_landscape` (D-003). Rooms are designed to a 1920×1080 safe area. Extra width and height reveal more background, never critical interactables.
-- Physics engine: **not used** for gameplay. Hit-testing and "gravity" are simple geometry (D-012). This avoids jitter, tunnelling and per-frame cost.
+- Godot **4.7.2-stable** (`4.7.2.stable.official.ed1daf0bf`), standard build, GDScript with static typing. `untyped_declaration` is an error.
+- Renderer **Compatibility** (D-002). Viewport 1920×1080, `canvas_items`, aspect `expand`, `sensor_landscape`, **immersive mode on**. With `expand`, 16:10 and 4:3 screens see more vertical space, so backgrounds carry bleed (see §7 and `ART_GUIDE.md`).
+- `application/config/quit_on_go_back = false` (the Android back gesture must not quit the app); `NOTIFICATION_WM_GO_BACK_REQUEST` is ignored, and saving happens on `FOCUS_OUT`, `PAUSED` and `CLOSE_REQUEST`.
+- `rendering/textures/vram_compression/import_etc2_astc = true` (Android export fails without it). Character parts, clothing and toys import **Lossless** (greyscale ramps and flat vector edges break under block compression); only room backgrounds may use VRAM compression.
+- No physics engine for gameplay (D-012).
 
 ## 4. Systems
 
-### 4.1 Content and data-driven packs  (`scripts/content/`, `autoload/content.gd`)
+### 4.1 Content and data-driven packs
+- Typed Resources (D-004), **no untyped nested dictionaries**. Defs derive from `EntityDef`; behaviour is composed from `Capability` resources (`DraggableCap`, `SurfaceCap`, `ContainerCap`, `StatefulCap`, `AnchorCap`, `WearableCap`, `HoldableCap`). There is no item-type inheritance tree.
+- `ContentIndex` → `PackManifest` → **`DefSet` files**. Each owning task has its own DefSet file, so concurrent tasks never edit the same file (a Godot-serialized `defs` array is one line and can't be merged by hand). Per-kind typed arrays inside a DefSet.
+- Nothing scans directories at runtime (Godot converts text resources to binary on export by default). The validator checks DefSets for kinds, element counts, duplicates and unlisted files, and runs with an error-capturing Logger, because a wrongly-typed element silently empties a typed array.
+- Aliases are reserved in the manifest; resolution is Phase 2. Packs add IDs, never override.
+- `ContentRegistry` is a plain RefCounted that the `Content` autoload wraps. `WorldCommands` takes one in its constructor, so unit tests build a registry from fixtures and never touch shipped content.
+- Cold-start note: defs hard-reference textures, so the registry loads every texture of every pack. Fine for the slice. Before Phase 3, move to per-room loading (tracked by TM-PRF-02).
 
-- Content is **typed Godot Resources** (`.tres`) authored in the editor or by agents as text (D-004).
-- `ContentIndex` (`res://content/index.tres`) lists `PackManifest`s explicitly. Each manifest lists its defs explicitly. Nothing scans directories at runtime, because export remapping makes that unreliable on Android. The validator catches defs that exist on disk but aren't listed.
-- IDs are namespaced: `<pack>:<name>`, e.g. `core:lamp`. They never change once shipped. To rename an ID, add an alias in the manifest.
-- Def kinds: `ItemDef` (props, furniture, toys, clothing), `CharacterDef`, `RoomDef`, `FeedbackCueDef`.
-- Behaviour is **composed from capability resources** attached to an `ItemDef`. There's no inheritance tree of item types:
-  - `DraggableCap`: can be picked up (furniture can set `false`, or `heavy` for slow drag)
-  - `SurfaceCap`: other things can rest on its top segment(s)
-  - `ContainerCap`: capacity, accepted tags, peek layout
-  - `StatefulCap`: named states, tap cycles them, per-state sprite and cue
-  - `AnchorCap`: named anchor points with pose (`sit`, `lie`) and occupancy 1
-  - `WearableCap`: wear slot (`head`, `top`, `bottom`, `feet`, `face`) and rig layer offsets
-  - `HoldableCap`: can be held in a character's hand
-- Pack loading order is index order. A later pack may **add** defs, never override another pack's ID (D-004). This avoids load-order bugs while the game is single-developer.
+### 4.2 Persistent world state
+One entity model for everything placeable (D-005). `EntityState` is in C3. The **parent + slot relation** expresses every attachment:
 
-### 4.2 Persistent world state  (`scripts/world/`, `autoload/world.gd`)
+| Situation | parent_uid | slot | `pos` |
+|---|---|---|---|
+| On the floor, top-level | 0 | `&""` | room coordinates |
+| **Resting on a surface** (teddy on the bed, book on the shelf) | furniture uid | `&"surface"` | offset from the parent's pivot |
+| Inside a container | container uid | `&"contents"` | ignored (order by `z`) |
+| Worn by a character | character uid | wear slot | ignored |
+| Held by a character | character uid | `&"hand"` | ignored |
+| Seated or lying on furniture | furniture uid | anchor id | ignored |
 
-A single entity model covers everything placeable: furniture, toys, clothing and characters (D-005).
+Moving a parent moves its whole subtree, including across rooms. Dragging a bed carries the sleeping child **and** the teddy resting on it. Invariants are listed in C3 and checked after every step of the property test. In short: no cycles; capacity; **no character inside a container**; one per wear/hand/anchor slot; surface children stay within a segment of their parent. Peek shows one container level; an inner container appears as an item and must be dragged out to open.
 
-`EntityState`: `uid:int`, `def_id:StringName`, `room_id:StringName`, `parent_uid:int` (0 = none), `slot:StringName`, `pos:Vector2`, `z:int`, `flip:bool`, `props:Dictionary`.
+**Seeding** is per seed ID, not per room. Each `RoomDef` seed has a stable `seed_id`; the world records which `room/seed_id` pairs have been spawned. Items added to a room in a later release therefore appear for existing players. `reset_room` re-creates only that room's seeded entities and leaves visitors alone.
 
-The **parent + slot relation** expresses every attachment:
+### 4.3 Touch interaction and drag and drop
+- `DragController` handles screen touch/drag events only and **ignores mouse events** (emulation is a touch source on desktop; Godot also emulates mouse from touch 0).
+- **Gestures (tuned for ages 3–4):** a *tap* is a release with movement under the slop, **at any duration**. A *drag* is movement past the slop. The slop is 5 mm using the screen DPI (min 24 px). Follow smoothing is frame-rate independent. All values live in `touch_config.tres` for playtest tuning.
+- **Multi-touch:** each finger owns at most one drag (up to 5). The first background touch pans; panning is suppressed when more than 2 fingers are down, so a palm doesn't jitter the camera. Holding a dragged item within 80 px of a screen edge auto-scrolls, so a one-handed child can carry an item across a wide room.
+- **During a drag:** the `EntityView` moves to a `DragLayer`, is lifted (shadow, squash) and follows the finger; the resolver highlights the candidate target. Nothing is written to the model.
+- **Cancel:** `canceled` touches, focus loss, pause, and lost fingers return every held item to its pre-drag place with no command issued.
+- **On drop**, `DropResolver.resolve` uses the item's **pivot**, not the finger, excludes items currently held by other fingers (and their subtrees), and picks the **visually topmost eligible target**; type order (wear → hold → anchor → container → surface) breaks ties only. WEAR needs the pivot over the target's socket region. A surface accepts a drop up to 48 px below its top. Otherwise the floor. Items then ease down to the landing point. A swapped-out item is re-seated on a surface via pure `RoomGeometry` in the same frame.
+- **Tap** routes to the entity's primary action through handlers registered on `RoomView` (cycle state, toggle container peek, character reaction).
 
-| Situation | parent_uid | slot |
-|---|---|---|
-| On the floor or a surface in a room | 0 | `&""` |
-| Inside a container | container uid | `&"contents"` (order kept by `pos.x` index) |
-| Worn by a character | character uid | wear slot, e.g. `&"head"` |
-| Held by a character | character uid | `&"hand"` |
-| Character sitting or lying on furniture | furniture uid | anchor id, e.g. `&"sit_left"` |
+### 4.4 Character composition and animation
+- One shared cutout rig scene: pivoted parts (`hip > torso > neck > head`, arms, legs) plus sockets for each wear slot and `hand`. Skeleton2D is not used, because there is no mesh deformation.
+- `CharacterDef` supplies part textures, **joint offsets** (so different head/torso sizes fit one rig), and palette colours. **One shared palette `ShaderMaterial`** serves all characters; the target colour comes in through each part's `self_modulate` (read as `COLOR` in the shader), so batching depends only on the texture and stays within the draw-call budget.
+- One shared `AnimationLibrary` (`idle`, `held_dangle`, `sit`, `lie`, `wave`, `happy`, `walk_in_place`). Tracks key **rotation and scale only** (plus position on `hip`); per-body offsets come from data. The slice has **one body shape**; variation comes from heads, hair, palette and clothing. Per-body-shape clothing variants are a later extension.
+- Expressions swap eye and mouth textures. Pose is derived, never stored: anchor pose if seated, `held` if `DragController.is_dragging(uid)`, else `idle`.
 
-Moving a parent moves its children, so dragging the bed carries the sleeping character. `WorldCommands` enforces the invariants: no cycles, capacity limits, one occupant per anchor, one item per wear slot, and accepted tags. An invalid request returns a typed `Result` and emits `WorldEvent.REJECTED` so feedback can play a gentle "nope" wobble. It never throws.
+### 4.5 Clothing and equipment
+- `WearableCap.pieces` attach each texture to a **specific rig part** (e.g. a shirt has pieces on `torso`, `arm_upper_l/r`, `arm_lower_l/r`), so sleeves rotate with the arms. `z_rel` puts a piece behind or in front of its part. A hood behind the head and a sleeve in front of an arm are both expressible.
+- Equipping is `attach(item, character, slot)`. `OutfitLayerer` rebuilds only the affected parts on ATTACHED/DETACHED events. A swap detaches the old piece to the floor and the resolver seats it on a surface.
 
-Rooms are **seeded lazily**: the first time a room is visited, its `RoomDef.initial_entities` are spawned and the room ID goes into `seeded_rooms`.
+### 4.6 Containers
+- No separate inventory. "Inventory" means containers plus character hands (D-005).
+- Tapping a container opens a **peek tray built from Node2D** (not UI Controls) and picked by the same `DragController`, so multi-touch and drag-out work identically. The tray clamps to the visible rect and scales items to a grid cell. Dropping onto an open tray counts as dropping into its container.
 
-### 4.3 Touch interaction and drag and drop  (`scripts/interaction/`)
+### 4.7 Room transitions (Phase 2)
+`RoomDef.exits`; only the active room is instantiated; `Navigator.go_to(room, carried_uids)` fades, frees the old `RoomView`, spawns unseen seeds, builds the new one. `RoomGeometry` is pure, so carrying a laden table to a room needs no view of that room. Exit dwell uses `DragController.clock`.
 
-- One `DragController` per room view handles `InputEventScreenTouch` and `InputEventScreenDrag`. Mouse is emulated for the desktop editor via the project's "emulate touch from mouse" setting.
-- **Multi-touch:** each finger index owns at most one drag. Two children, or two hands, can move two things at once (D-011).
-- **Picking:** hit-test entity hitboxes (def-supplied rect or polygon, padded by `TouchConfig.hit_padding` for small fingers) in descending `z`. Picked entities jump to top `z`.
-- **Gestures:** tap is a release within 250 ms and less than 16 px of movement at base resolution. Drag is anything past the slop. Long-press (500 ms) is reserved and unused in the slice. Pressing on empty background **pans the camera** (rooms can be wider than the viewport).
-- **During a drag**, the entity view follows the finger with a soft lag (lerp), shows a "lifted" shadow, and the `DropResolver` highlights the current candidate target.
-- **On drop**, `DropResolver.resolve(entity, point) -> DropTarget` checks in priority order:
-  1. A character under the point that can **wear** or **hold** the item
-  2. An **anchor** within snap radius (characters only)
-  3. A **container** under the point that accepts the item
-  4. Otherwise a **surface**: the highest surface segment below the point whose x-span covers it, else the floor. The item falls there with an eased tween.
-- Then it calls the matching `WorldCommands` method. Displaced items (an old hat replaced by a new one) drop to the nearest surface.
-- **Tap** routes to the entity's primary action: cycle `StatefulCap`, open/close the `ContainerCap` peek, or character "react" (wave or giggle).
+### 4.8 Audio and visual feedback
+`Feedback.play(event, at, def_id)` resolves a material cue, else the default for the event. Cues carry sound variants (±8% pitch jitter), optional particles, optional haptics and squash. Bus layout `Master > SFX, Ambience, Music`, a polyphony cap per event, no loud transients. `Feedback.bind(world, drag)` subscribes to events; gameplay never calls audio players directly. Def-level overrides are deferred.
 
-### 4.4 Character composition and animation  (`scripts/character/`, `scenes/character/`)
+### 4.9 Persistence
+- One slot, `user://saves/world.json`; versioned JSON; sequential migrations; orphans preserved (D-007).
+- **Write:** tmp file → check every write result → re-open and parse the tmp → rename primary to `.bak` → rename tmp to primary. GDScript has **no fsync**; renames (not copies) avoid fresh unsynced data blocks for the backup, and the load order (primary, `.bak`, `.tmp`) recovers from a torn write.
+- **Quarantine:** if nothing parses, or the schema is newer than supported, existing files are renamed `world.json.corrupt-<unix>` before a fresh world starts. They're never overwritten.
+- **Repair** after decode (`SaveCodec.repair`) re-seats children whose slot, capacity or parent became invalid (content drift between releases) and fixes `next_uid`.
+- **When:** debounced 2 s after any WorldEvent, and synchronously on `PAUSED`, `FOCUS_OUT`, `GO_BACK_REQUEST` and `CLOSE_REQUEST`. Because drags never touch the model, no "mid-drag" state exists to save. The loss window is at most the debounce interval.
+- Parent-gate "Reset world" moves the save to `world.reset.json` (one-generation undo); it never deletes.
 
-- One shared **cutout rig scene** (`character_rig.tscn`): a Node2D hierarchy of pivoted parts (`hip > torso > neck > head`, arms with upper/lower/hand, legs with upper/lower/foot) and named **sockets** for each wear slot plus `hand`.
-- `CharacterDef` picks part sprites (body shape, head, hair front/back, eyes and mouth frame sets) and **palette colours** (skin, hair, eyes), applied through a small palette-swap shader. One white-ish greyscale sprite therefore serves every skin tone.
-- Because every character shares part names, **one `AnimationLibrary`** (`idle`, `held_dangle`, `sit`, `lie`, `wave`, `happy`, `walk_in_place`) drives all characters. A new character is data only.
-- Expressions (`neutral`, `happy`, `surprised`, `sleepy`) swap eye and mouth frames. They're triggered by events: being picked up means surprised, then happy; lying down means sleepy.
-- Pose is derived from world state, never stored separately: parent anchor pose, else `held` if being dragged, else `idle`.
-
-### 4.5 Clothing and equipment  (`scripts/character/outfit_layerer.gd`)
-
-- An item with `WearableCap` attaches to the socket for its slot. A wearable can have up to three layers (`back`, `main`, `front`; for example a hood behind the head, a sleeve over the arm) with a z offset relative to the rig part.
-- Equipping is just `WorldCommands.attach(item, character, slot)`. The outfit layerer listens for attach and detach events and rebuilds only the affected socket.
-- Dragging a worn item off the character detaches it. Equipping into an occupied slot swaps, and the old item falls nearby.
-
-### 4.6 Inventory and containers  (`scripts/view/container_peek.gd`)
-
-- There's no separate inventory system. "Inventory" means containers (toy box, wardrobe, fridge later) plus character hands (D-005).
-- Tapping a container opens a **peek tray** anchored to it: contents laid out in a grid at full size, still draggable straight out into the room. Tapping again, or tapping elsewhere, closes it.
-- Contents are not rendered in the room while closed. Their state still lives in the world model.
-
-### 4.7 Room transitions and navigation  (`scripts/navigation/`, Phase 2)
-
-Defined now so the slice doesn't paint itself into a corner. Implementation comes after the slice.
-- `RoomDef.exits`: rect, target room ID, arrival point.
-- Only the **active room** is instantiated. Other rooms exist purely as world data.
-- `Navigator.go_to(room_id, carried_uids)`: fade out, free the old `RoomView`, seed the target if needed, set `active_room`, build the new `RoomView`, fade in. Entities being dragged into an exit (600 ms dwell) are moved to the target room and stay under the finger.
-- Phase 3 adds a wordless map screen made of room thumbnails.
-
-### 4.8 Audio and visual feedback  (`autoload/feedback.gd`)
-
-- `Feedback.play(event: StringName, at: Vector2, def_id: StringName)` resolves a `FeedbackCueDef` in this order: def-specific override, then the def's material (`wood`, `cloth`, `plastic`, `metal`, `soft`, `paper`), then the global default for that event.
-- A cue holds sound variants with random pick and ±8% pitch jitter, an optional particle preset, an optional haptic pulse (ms), and an optional squash-and-stretch tween on the entity view.
-- Mixer buses: `Master > SFX, Ambience, Music`. There's a polyphony cap per event (e.g. 4 pickups at once) so mashing doesn't produce noise. Volume is capped so it never startles.
-- Feedback subscribes to `WorldEvent`s and `DragController` signals. Gameplay code never calls audio players directly.
-
-### 4.9 Persistence  (`autoload/save.gd`, `scripts/save/`)
-
-- One slot: `user://saves/world.json`. JSON is diffable, debuggable and easy to migrate (D-007).
-- **Atomic write:** write `world.json.tmp`, copy the current file to `world.json.bak`, then rename tmp over the real file. On load, fall back to `.bak` if the primary fails to parse or validate.
-- **Autosave:** debounced 2 s after any non-transient `WorldEvent`, and immediately on `NOTIFICATION_APPLICATION_PAUSED` and `NOTIFICATION_WM_CLOSE_REQUEST`. Transient drags are never saved mid-flight. The pre-drag position counts.
-- **Schema versioning:** an integer `schema`. `migrations.gd` has one `_migrate_N_to_N1(data)` function per bump, applied in sequence. Newer-than-known saves are refused read-only, with the file preserved.
-- **Orphans:** entities whose `def_id` no longer resolves are **kept in the save** and hidden, never deleted. Reinstalling or fixing a pack brings them back.
-- Parent-gate "Reset room" re-seeds one room. "Reset world" deletes the save after a second confirmation.
-
-### 4.10 Asset validation  (`tools/validate_assets.gd`)
-
-A headless script, run by `tools/check.sh` and before every merge, that fails on:
-- A def referencing a missing texture, audio file or scene.
-- A file under `assets/` with no row in `ASSET_LICENSES.md` (the table is machine-parsed), or a row pointing to a missing file.
-- A disallowed license value.
-- Texture size limits: over 2048 px on any side, or not a power of two when marked for atlas.
-- Naming: lowercase snake_case files, and a pack prefix folder matching the def namespace.
-- Duplicate IDs across packs, defs on disk but not listed in a manifest, and manifest entries missing on disk.
-- Character part sprites missing a required rig part name.
+### 4.10 Asset validation (`tools/validate_assets.gd`)
+Fails on: missing textures/audio/scenes referenced by defs; files under `assets/` without a license row, or rows without files (sidecars exempt); disallowed licenses; texture size/naming violations; duplicate IDs; DefSet files not listed, or entries missing; typed-array element-count mismatches and engine errors during load; character parts missing required rig names; animation position tracks other than on `hip`; backgrounds smaller than 1920×1440; SVGs containing editor metadata paths (`inkscape:export-filename`, `sodipodi:docname`); credits data out of date; forbidden permissions in `export_presets.cfg` (D-010).
 
 ## 5. Scene flow
-
-`main.tscn` → (first launch: brief wordless splash) → `Save.load()` → `World` hydrated → `RoomView` built for `active_room` → play.
-A parent-gate button sits in a top corner and needs a 2 s hold, then shows a non-reading challenge (drag the shape that matches).
+`main.tscn` → `Save.load_world()` + `repair` → `World` hydrated → `RoomView` for `active_room` → play. A parent-gate button sits in a top corner: **a single, 2 s hold with no other touches**, then an adult-skill challenge (arithmetic with the numbers written as words and three numeric choices, re-randomized each time). Text is allowed behind the gate.
 
 ## 6. Build and distribution
-
-- Two Android export presets: `Android Release` (`com.xstaycurious.littleworlds`, release key from environment variables) and `Android Dev` (`com.xstaycurious.littleworlds.dev`, debug key). Min SDK 26. `INTERNET` off. Auto-backup off. Details and rationale: `RELEASING.md`, D-016 to D-018.
-- Saves survive app updates because the package ID and signing certificate never change. Saves survive *format* changes because of schema migrations (§4.9). Both are required.
+- Two Android presets: `Android Release` (`com.xstaycurious.littleworlds`, release key from env vars) and `Android Dev` (`….littleworlds.dev`, debug key). Non-Gradle export: the APK declares the **template minSdk 24** and targets 36 (D-016 amended; supported and tested from API 26). `INTERNET` off, auto-backup off, **arm64-v8a and armeabi-v7a** (budget Android Go phones are often 32-bit userspace), immersive mode.
+- Packaging: `exclude_filter` for `tests/*`, `tools/*`; `art-src/` has `.gdignore`. Credits come from `content/core/credits.tres`, generated from `ASSET_LICENSES.md` and checked by the validator (a `.md` file isn't exported).
+- A signed `Android Dev` debug APK of the stub is produced **in T01**, proving the export pipeline on day 1. JRE 17 is sufficient for this non-Gradle export (verified); Godot also needs `export/android/java_sdk_path` or `JAVA_HOME`.
+- **CI from T01** (D-015 superseded by D-022): GitHub Actions (free hosted runners, no secrets) run `tools/audit_public.sh` and `tools/check.sh`; a dev-APK build job runs on `main`.
+- Saves survive updates because package ID and signing certificate never change, and survive format changes through schema migrations.
 
 ## 6a. Performance budgets (minimum device)
+60 fps in the slice room, at most 150 draw calls, at most 200 MB PSS (`dumpsys meminfo`), cold start under 5 s, save under 50 ms for 500 entities, APK under 150 MB.
 
-60 fps in the slice room, at most 150 draw calls, at most 200 MB RAM, cold start under 5 s, save under 50 ms for 500 entities, APK under 150 MB. All textures pass through import compression (ETC2/ASTC via VRAM compression on Android).
+## 7. Art geometry
+Rooms pan horizontally only. Backgrounds are **2560×1440** (180 px bleed above and below the 1080 safe band), so 16:10 and 4:3 tablets don't show void. The floor line is at y = 1060 in background pixels. Camera limits are the room rect. `size_changed` re-clamps the camera (split-screen).
 
-## 7. Deliberately not built (avoid premature abstraction)
+## 8. Deliberately not built
+No ECS, DI container, generic event bus, mod loader, runtime pack download, undo stack, networking, localisation pipeline, long-press, def-level feedback overrides, pack versions, alias resolution (field reserved), per-body-shape clothing, Gradle build. No more than four autoloads.
 
-- No ECS framework, dependency-injection container, generic event bus, or plugin and mod loader.
-- No runtime download of packs. Packs ship inside the APK.
-- No undo stack. Dragging back *is* the undo. Revisit after playtests.
-- No networking layer of any kind.
-- No localisation pipeline beyond Godot `tr()` for parent-gate text.
-- No CI until the slice exists (D-015). `tools/check.sh` is the gate.
-- No more than four autoloads.
-
-## 8. Extension path (how the world "grows forever")
-
-A new room, character or item is **data plus art only**: add defs and assets to a pack, list them in `pack.tres`, add license rows, and run `tools/check.sh`. Code changes are needed only for a **new capability**, which is a deliberate, reviewed decision recorded in `DECISIONS.md`.
+## 9. Extension path
+A new room, character or item is **data plus art**: add defs to your own DefSet, list it in the pack, add license rows, run `tools/check.sh`. Code changes are needed only for a **new capability**, recorded in `DECISIONS.md`.
