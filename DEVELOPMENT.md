@@ -40,9 +40,21 @@ export GODOT="$HOME/.local/bin/godot-4.7.2"
 
 1. **Java 17.** A JRE 17 is sufficient for the non-Gradle export and signing used here (verified at T00); a full JDK is only needed if Gradle is ever adopted. Don't change the system default Java. Point Godot at it: either `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk` (which seeds the editor setting) or Editor Settings → Export → Android → Java SDK Path. **If this is empty, export fails** with "A valid Java SDK path is required".
 2. **Android SDK.** Install command-line tools, then `sdkmanager "platform-tools" "build-tools;<≥34>" "platforms;android-<target>"`. Set Editor Settings → Export → Android → Android SDK Path (e.g. `~/Android/Sdk`).
-3. **Debug keystore.** The Godot editor generates one automatically (`~/.local/share/godot/keystores/debug.keystore`). It's used only by the `Android Dev` preset (see `RELEASING.md`).
+3. **Debug keystore.** `tools/build_dev_apk.sh` generates a throwaway one in `.sandbox/keystores/`; opening the editor outside the sandbox generates its own (`~/.local/share/godot/keystores/debug.keystore`). It's used only by the `Android Dev` preset (see `RELEASING.md`).
 
-Editor settings live in `~/.config/godot/editor_settings-4.7.tres`. That's machine-specific and never committed.
+Your own editor settings live in `~/.config/godot/editor_settings-4.7.tres`; scripts here use the sandbox copy instead (§2a). Neither is ever committed.
+
+## 2a. Sandboxed Godot environment (`tools/godot_env.sh`)
+
+Every script that runs Godot (`check.sh`, `verify_env.sh`, `build_dev_apk.sh`) sources `tools/godot_env.sh`. It points `XDG_CONFIG_HOME`, `XDG_DATA_HOME` and `XDG_CACHE_HOME` at `.sandbox/` (gitignored), so editor settings, `user://` data and caches never touch `~/.config/godot`, `~/.local/share/godot/app_userdata` or `~/.cache/godot`. Only the pinned export templates are shared, as a symlink to `~/.local/share/godot/export_templates/4.7.2.stable`. It also sets `JAVA_HOME` (default `/usr/lib/jvm/java-17-openjdk` unless yours is already Java 17) and `ANDROID_HOME` (default `~/Android/Sdk`), which Godot reads at export time, so no editor settings need to exist. Running `godot --path .` by hand uses your normal settings; `source tools/godot_env.sh` first to use the sandbox.
+
+## 2b. Build the dev APK
+
+```bash
+tools/build_dev_apk.sh      # writes build/little-worlds-dev.apk (package ...littleworlds.dev)
+```
+
+It generates a throwaway debug keystore under `.sandbox/keystores/` on first use and passes it to Godot through `GODOT_ANDROID_KEYSTORE_DEBUG_{PATH,USER,PASSWORD}`. The release key is never involved. Check the result with the SDK tools: `apksigner verify --print-certs build/little-worlds-dev.apk` and `aapt dump permissions build/little-worlds-dev.apk` (must list no `uses-permission`).
 
 ## 3. Verify
 

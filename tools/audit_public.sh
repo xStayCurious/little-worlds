@@ -33,8 +33,9 @@ patterns=(
 	'(/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|/root/|[A-Z]:\\Users\\)'
 	'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}'
 )
-# Allowed matches (post-filter): the public noreply identities and documentation placeholders.
-allow_re='(noreply@anthropic\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com|@example\.(com|org)|/home/<|/Users/<|/home/\$|\$HOME)'
+# Allowed matches (post-filter): the public noreply identities, documentation placeholders, and keytool's
+# -storepass:file / -keypass:file forms, which name a password source rather than contain one.
+allow_re='((store|key)pass:(file|env)|noreply@anthropic\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com|@example\.(com|org)|/home/<|/Users/<|/home/\$|\$HOME)'
 mapfile -t revs < <(git rev-list --all)
 for pat in "${patterns[@]}"; do
 	all_hits=""

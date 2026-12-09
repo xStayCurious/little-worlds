@@ -6,6 +6,9 @@
 #   --release  android + release-signing environment variables
 # Exit code: 0 if every check passed, else 1 (the failure count is printed).
 set -uo pipefail
+# Check the environment exactly as Godot will see it: sandboxed XDG dirs, seeded Java and Android SDK.
+# shellcheck source=tools/godot_env.sh
+source "$(dirname "${BASH_SOURCE[0]}")/godot_env.sh"
 
 GODOT_VERSION="4.7.2.stable"
 GODOT_BUILD="4.7.2.stable.official.ed1daf0bf"
@@ -21,7 +24,7 @@ bad()  { printf '  FAIL  %s\n' "$1"; failures=$((failures + 1)); }
 warn() { printf '  warn  %s\n' "$1"; }
 
 echo "Godot"
-godot_bin="${GODOT:-godot}"
+godot_bin="$GODOT"
 if command -v "$godot_bin" >/dev/null; then
 	v="$(timeout 60 "$godot_bin" --headless --version 2>/dev/null | tail -n1)"
 	[[ "$v" == "$GODOT_BUILD" ]] && ok "editor $v ($godot_bin)" || bad "editor reports '$v', need exactly ${GODOT_BUILD} (set \$GODOT or run tools/setup_godot.sh)"

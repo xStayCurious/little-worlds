@@ -8,7 +8,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 |---|---|---|---|---|
 | T00 | Architecture review (Claude auditors; D-020) | done (PR #1 merged) | claude-architect + 2 fresh auditors | PR #1 |
 | T00b | Codex re-review (non-blocking) | waiting (Codex unavailable) | codex-reviewer / Codex | — |
-| T01 | Project skeleton, tooling, CI, dev APK | ready | — | — |
+| T01 | Project skeleton, tooling, CI, dev APK | in-review | implementer / Claude | task/T01-skeleton |
 | T02 | Content schema classes | waiting | — | — |
 | T03 | Content registry and core pack scaffold | waiting | — | — |
 | T04 | World model and commands | waiting | — | — |
@@ -31,3 +31,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (architect) · Recorded the owner decisions (D-014 public, D-016 to D-019). Installed and verified Godot 4.7.2. Added the setup, verify, audit and keystore scripts plus DEVELOPMENT.md and RELEASING.md. Pushed, opened the architecture PR, and created the T00 review worktree.
 - 2026-12-09 · Claude (architect) · T00 performed by two fresh read-only Claude auditors (Codex unavailable, D-020). 7 blockers and 20 majors resolved; contracts v0.2; D-020 to D-023 added; CI moved into T01; T08b walking skeleton added. Tooling hardened (pinned checksums, split verify_env, stronger audit). Awaiting owner approval of PR #1.
 - 2026-12-09 · Owner approved and Claude merged PR #1. Phase 1 starts; target milestone T08b (first playable APK). Orchestrator rules: max 2 subagents, no recursion, a worktree per implementer, a fresh read-only reviewer per task, reproduce checks, `tools/audit_public.sh` before every push.
+- 2026-12-09 · Claude (implementer) · T01 complete on `task/T01-skeleton`: project settings, two export presets, `check.sh` and runner (C9 rules 1-7), sandboxed Godot env, CI workflow, signed dev APK built locally. Awaiting a fresh reviewer.

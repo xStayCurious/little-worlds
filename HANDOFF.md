@@ -75,3 +75,29 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - T00b Codex re-review when Codex returns.
 
 **Risks:** same-provider review blind spots; palette shader on Mali and ThorVG fidelity are unverified until T10's device spike; Android `rename` semantics verified on Linux only.
+
+---
+
+## 2026-12-09 · Claude (implementer) · T01 project skeleton, tooling, CI, dev APK
+
+**State:** T01 is implemented on `task/T01-skeleton` and in review. `tools/check.sh` exits 0; a signed `Android Dev` APK builds locally.
+
+**Done**
+- `project.godot` (Compatibility, 1920x1080 canvas_items expand, sensor landscape, `quit_on_go_back=false`, ETC2/ASTC, untyped_declaration as error, four autoloads in order), `export_presets.cfg` (two presets, no credentials), stub scene, autoload stubs, icon.
+- `tools/check.sh` and `tests/run_tests.gd` implement C9 rules 1-7. `check.sh` also fails on any `ERROR:` line, not only `SCRIPT ERROR` and `WARNING:`.
+- `tools/godot_env.sh` sandboxes Godot's config, data and cache under `.sandbox/`; `verify_env.sh`, `check.sh` and `build_dev_apk.sh` source it. `tools/build_dev_apk.sh` builds the dev APK with a throwaway keystore.
+- `.github/workflows/check.yml` (audit + check on PRs and pushes; APK job on `main`). `setup_godot.sh` now skips work already installed, so a cached CI run does no downloads.
+
+**Next (in order)**
+1. Fresh reviewer re-runs `tools/check.sh` and the negative checks listed in the PR.
+2. T02 (content schema classes).
+
+**Manual checks still needed**
+- Install `build/little-worlds-dev.apk` on a device and confirm it launches (TM-DV-1 area); not possible headless.
+- First CI run on `main` after merge: confirms the APK job (it only runs on pushes to `main`).
+
+**Risks / gotchas for the next agent**
+- Run `tools/check.sh` from any directory; it sources `tools/godot_env.sh`, so Godot never reads your real `~/.config/godot`. Source that file yourself to reproduce results by hand.
+- Any engine error logged while a test runs fails that test. A test that deliberately provokes an engine error needs a runner feature; none exists yet.
+- A synchronous infinite loop in a test can't be interrupted by the 10 s per-test timeout; the `timeout 300` around Godot catches it.
+- Godot prints `cannot connect to daemon at tcp:5037` during import and export (an adb probe). It is harmless and unrelated to the tests.

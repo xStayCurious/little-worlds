@@ -40,18 +40,31 @@ fetch() {
 	fi
 }
 
-files=("$EDITOR_ZIP")
-(( want_templates )) && files+=("$TEMPLATES_TPZ")
-for f in "${files[@]}"; do fetch "$f"; done
+# Work already done (a restored CI cache, or a previous run) is verified by version and skipped,
+# so the large archives are only downloaded and checksummed when something is missing.
+need_editor=1
+if [[ -x "$PREFIX/$EDITOR_BIN" ]] && [[ "$("$PREFIX/$EDITOR_BIN" --headless --version 2>/dev/null | tail -n1)" == "${VERSION}.stable.official."* ]]; then
+	need_editor=0
+fi
+need_templates=0
+if (( want_templates )) && [[ "$(cat "$TEMPLATES_DIR/version.txt" 2>/dev/null)" != "${VERSION}.stable" ]]; then
+	need_templates=1
+fi
 
-echo "verifying SHA-512 against the pinned values"
-{
-	echo "${SHA512_EDITOR}  ${EDITOR_ZIP}"
-	(( want_templates )) && echo "${SHA512_TEMPLATES}  ${TEMPLATES_TPZ}"
-} > "$download_dir/pinned.sha512"
-(cd "$download_dir" && sha512sum -c pinned.sha512)
+files=()
+if (( need_editor )); then files+=("$EDITOR_ZIP"); fi
+if (( need_templates )); then files+=("$TEMPLATES_TPZ"); fi
+for f in ${files[@]+"${files[@]}"}; do fetch "$f"; done
 
-if [[ ! -x "$PREFIX/$EDITOR_BIN" ]]; then
+if (( ${#files[@]} > 0 )); then
+	echo "verifying SHA-512 against the pinned values"
+	: > "$download_dir/pinned.sha512"
+	if (( need_editor )); then echo "${SHA512_EDITOR}  ${EDITOR_ZIP}" >> "$download_dir/pinned.sha512"; fi
+	if (( need_templates )); then echo "${SHA512_TEMPLATES}  ${TEMPLATES_TPZ}" >> "$download_dir/pinned.sha512"; fi
+	(cd "$download_dir" && sha512sum -c pinned.sha512)
+fi
+
+if (( need_editor )); then
 	unzip -oq "$download_dir/$EDITOR_ZIP" -d "$PREFIX"
 	chmod +x "$PREFIX/$EDITOR_BIN"
 fi
@@ -67,7 +80,7 @@ else
 fi
 
 if (( want_templates )); then
-	if [[ "$(cat "$TEMPLATES_DIR/version.txt" 2>/dev/null)" != "${VERSION}.stable" ]]; then
+	if (( need_templates )); then
 		staging="$download_dir/templates-extract"
 		rm -rf "$staging" && mkdir -p "$staging"
 		unzip -q "$download_dir/$TEMPLATES_TPZ" -d "$staging"
