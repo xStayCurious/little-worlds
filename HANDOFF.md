@@ -124,3 +124,20 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 
 
 **T02+T03 review follow-ups (deferred, for T04/T06/T07):** the registry doesn't check that a seed's slot exists on its parent's def (T04 spawn must), nor that characters aren't parented under containers (T04 `living` rule); `props.state` semantics are defined by T04; `get_cap` must be called with a concrete capability script; T06 must call `LoadLogger.load_capturing` for real and check unlisted DefSets/missing textures; the end-to-end wrong-kind load is covered at text level only (runner rule 4 forbids provoking an engine error inside a test); `core:table` segment y is ~6 px above the art (cosmetic).
+
+## 2026-12-09 · Claude (implementer) · T06 asset validator
+
+**State:** implemented on `task/T06-validator`; `tools/check.sh` runs the validator step and it is clean on the real repo (0 findings, about 50 ms).
+
+**Done**
+- `tools/validate_assets.gd` (thin SceneTree script, `-- --root <dir>`, default `res://`, exit `min(n,1)`) over `AssetValidator` in `tools/validator/`. Stages: `content`, `licenses`, `naming`, `svg`, `animations`, `credits`, `export`; `AssetValidator.run(root, only)` runs all or some.
+- Content stage: scans text references first and never loads anything with a missing dependency (so a missing file is one finding, not engine noise), then loads leaf-first with `LoadLogger.load_capturing`, runs `ContentRegistry.validate()`, checks DefSet listing, pack folder = pack id, texture limits and background minimum.
+- Fixtures are mini-projects in `tests/fixtures/validator/<case>/`. The folder has `.gdignore`, so the editor never imports them; textures there are `PlaceholderTexture2D` `.tres` files because `png`/`svg` would need import.
+- The engine-error rule is tested end to end by running a child Godot process on `bad_element/` (runner rule 4 forbids provoking the error in-process).
+
+**Next:** T13/T10/T14 etc. just add content; run `tools/check.sh`. T14 defines `content/core/credits.tres`; until then the credits rule only requires each non-`Original-Project` row's path and author to appear in its text.
+
+**Risks / gotchas**
+- Every file under `assets/` including `.md`/`.txt` licence texts needs a row; image files must be imported (`--import`) or the texture rule reports them.
+- `permissions/vibrate` is the only permission switch allowed on (haptics); everything else under `permissions/*` must be off.
+- Animation scan covers `.tres` files under `assets/`, `content/`, `animations/` whose text declares an `Animation`/`AnimationLibrary`; animations embedded in `.tscn` scenes are not scanned yet.
