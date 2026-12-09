@@ -108,3 +108,15 @@ func test_surface_below_ignores_excluded_owners_but_not_the_room() -> void:
 	var skipped: Surface = RoomGeometry.surface_below(list, Vector2(100, 400), 48.0, PackedInt64Array([1]))
 	assert_eq(skipped.owner_uid, 0)
 	assert_eq(skipped.a.y, 900.0)
+
+
+func test_surface_below_pins_the_documented_choice() -> void:
+	var list: Array[Surface] = [Surface.make(1, Vector2(0, 500), Vector2(200, 500)), Surface.make(2, Vector2(0, 530), Vector2(200, 530)), Surface.make(3, Vector2(0, 800), Vector2(200, 800))]
+	assert_eq(RoomGeometry.surface_below(list, Vector2(100, 540), 48.0).owner_uid, 1, "two surfaces within tolerance: the topmost wins")
+	assert_eq(RoomGeometry.surface_below(list, Vector2(100, 548), 48.0).owner_uid, 1, "48 px under the top still hits")
+	assert_eq(RoomGeometry.surface_below(list, Vector2(100, 549), 48.0).owner_uid, 2, "49 px under misses it and takes the next")
+	assert_eq(RoomGeometry.surface_below(list, Vector2(100, 579), 48.0).owner_uid, 3, "past both")
+	var carried: Array[Surface] = [Surface.make(7, Vector2(0, 500), Vector2(200, 500)), Surface.make(8, Vector2(0, 700), Vector2(200, 700))]
+	assert_eq(RoomGeometry.surface_below(carried, Vector2(100, 400), 48.0, PackedInt64Array([7])).owner_uid, 8, "excluded must list every uid of the dragged subtree")
+	assert_eq(RoomGeometry.surface_below(carried, Vector2(100, 400), 48.0).owner_uid, 7, "a subtree member left out would be hit")
+

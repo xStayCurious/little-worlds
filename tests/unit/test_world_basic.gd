@@ -273,3 +273,50 @@ func test_events_carry_no_transient_or_drag_state() -> void:
 	for info: Dictionary in EntityState.new().get_property_list():
 		assert_ne(info["name"], "transient")
 		assert_ne(info["name"], "dragging")
+
+
+func test_non_finite_positions_are_rejected_by_every_command_that_takes_one() -> void:
+	var rig := WorldRig.new()
+	var table: int = rig.spawn("t:table")
+	var ball: int = rig.spawn("t:ball")
+	var chest: int = rig.spawn("t:chest")
+	rig.commands.attach(rig.spawn("t:block"), chest, &"contents")
+	var bad: Array[Vector2] = [Vector2(NAN, 0), Vector2(0, INF), Vector2(-INF, NAN)]
+	for pos: Vector2 in bad:
+		var before: String = rig.mark()
+		assert_eq(rig.commands.spawn(&"t:ball", WorldRig.DEN, pos), 0)
+		assert_rejection_event(rig, before, &"bad_value", "spawn %s" % pos)
+		before = rig.mark()
+		assert_eq(rig.commands.spawn_seeded(&"t:ball", WorldRig.DEN, pos, {}, &"x"), 0)
+		assert_rejection_event(rig, before, &"bad_value", "spawn_seeded %s" % pos)
+		before = rig.mark()
+		assert_rejected(rig, before, rig.commands.move(ball, pos), &"bad_value", "move %s" % pos)
+		before = rig.mark()
+		assert_rejected(rig, before, rig.commands.attach(ball, table, &"surface", pos), &"bad_value", "attach %s" % pos)
+		before = rig.mark()
+		assert_rejected(rig, before, rig.commands.move_to_room(ball, WorldRig.ATTIC, pos), &"bad_value", "move_to_room %s" % pos)
+		before = rig.mark()
+		assert_rejected(rig, before, rig.commands.detach(rig.state.children_of(chest)[0].uid, pos), &"bad_value", "detach %s" % pos)
+		before = rig.mark()
+		assert_rejected(rig, before, rig.commands.detach_authored(ball, pos), &"bad_value", "detach_authored %s" % pos)
+	assert_healthy(rig)
+
+
+func test_unknown_rooms_are_rejected_by_spawn_and_move_to_room() -> void:
+	var rig := WorldRig.new()
+	var ball: int = rig.spawn("t:ball")
+	var before: String = rig.mark()
+	assert_eq(rig.commands.spawn(&"t:ball", &"t:nowhere", Vector2.ZERO), 0)
+	assert_rejection_event(rig, before, &"unknown_room", "spawn")
+	before = rig.mark()
+	assert_eq(rig.commands.spawn_seeded(&"t:ball", &"t:nowhere", Vector2.ZERO, {}, &"s"), 0)
+	assert_rejection_event(rig, before, &"unknown_room", "spawn_seeded")
+	before = rig.mark()
+	assert_rejected(rig, before, rig.commands.move_to_room(ball, &"t:nowhere", Vector2.ZERO), &"unknown_room", "move_to_room")
+
+
+func test_the_checker_tolerates_an_entity_in_a_room_that_content_no_longer_has() -> void:
+	var rig := WorldRig.new()
+	var ball: int = rig.spawn("t:ball")
+	rig.get_e(ball).room_id = &"t:removed_room"
+	assert_healthy(rig, "orphan rooms from old saves stay tolerated")

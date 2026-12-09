@@ -3,9 +3,10 @@ extends RefCounted
 ## Room seeding for WorldCommands (set_active_room and reset_room). Short-lived: WorldCommands creates
 ## one per call, so there is no reference cycle. It only mutates through WorldCommands' public methods.
 ##
-## An entity remembers its `seed_id` but not the room it came from, so a seeded entity is recognised by
-## (seed_id, def_id). One that lives in another room counts as a visitor of that room, not as a seed
-## of it, unless that room has no seed with the same id and def (then it is "away from home").
+## A seeded entity carries (seed_room, seed_id), so it is recognised wherever it currently lives. Only
+## entities whose seed_room is the room being reset are touched: visitors, including seeds of other
+## rooms that were carried in, are left alone. Characters are the exception to "one entity per seed":
+## they are unique per def_id, so an existing character is reused whichever seed created it.
 
 var _c: WorldCommands
 
@@ -33,7 +34,7 @@ func reset(room_id: StringName) -> void:
 	var victims: Array[EntityState] = []
 	for e: EntityState in _c.state.entities.values():
 		var s: EntitySeed = by_id.get(e.seed_id) as EntitySeed
-		if e.room_id == room_id and s != null and s.def == e.def_id and not WorldRules.is_character(_c.content, e.def_id):
+		if e.room_id == room_id and e.seed_room == room_id and s != null and not WorldRules.is_character(_c.content, e.def_id):
 			victims.append(e)
 	victims.sort_custom(func(a: EntityState, b: EntityState) -> bool: return _depth(a) > _depth(b))
 	for e: EntityState in victims:
@@ -87,29 +88,20 @@ func _recall(e: EntityState, room_id: StringName, s: EntitySeed) -> void:
 	_c.restore_props(e.uid, s.props)
 
 
-## The existing entity for a seed: any entity of the def for a character (unique per def_id),
-## otherwise one with the same (seed_id, def_id), preferring this room.
+## The existing entity for a seed: any entity of the def for a character, otherwise the one with the
+## same (seed_room, seed_id), wherever it is.
 func _find(room_id: StringName, s: EntitySeed) -> EntityState:
 	var away: EntityState = null
 	var is_char: bool = WorldRules.is_character(_c.content, s.def)
 	for e: EntityState in _c.state.entities.values():
-		if e.def_id != s.def or (not is_char and e.seed_id != s.seed_id):
+		var match_seed: bool = e.seed_room == room_id and e.seed_id == s.seed_id
+		if (is_char and e.def_id != s.def) or (not is_char and not match_seed):
 			continue
 		if e.room_id == room_id:
 			return e
-		if away == null and (is_char or not _is_home_elsewhere(e)):
+		if away == null:
 			away = e
 	return away
-
-
-func _is_home_elsewhere(e: EntityState) -> bool:
-	var room: RoomDef = _c.content.get_room(e.room_id)
-	if room == null:
-		return false
-	for s: EntitySeed in room.seeds:
-		if s != null and s.seed_id == e.seed_id and s.def == e.def_id:
-			return true
-	return false
 
 
 func _by_id(room_id: StringName) -> Dictionary:

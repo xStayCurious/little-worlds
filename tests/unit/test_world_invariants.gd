@@ -177,3 +177,9 @@ func test_orphans_are_skipped_for_definition_based_checks() -> void:
 	rig.state.entities[ghost.uid] = ghost
 	ghost.z = 50
 	assert_eq(_violations(rig, false), "")
+
+
+func test_detects_non_finite_positions() -> void:
+	var rig := _healthy()
+	rig.get_e(rig.seeded_uid(&"bed")).pos = Vector2(NAN, 0)
+	_expect(rig, "non-finite pos", "NaN pos")

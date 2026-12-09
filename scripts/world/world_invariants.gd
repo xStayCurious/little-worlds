@@ -30,6 +30,8 @@ static func check(state: WorldState, content: ContentRegistry, strict_compact: b
 
 static func _check_entity(state: WorldState, content: ContentRegistry, e: EntityState, out: PackedStringArray) -> void:
 	var tag: String = "uid %d (%s)" % [e.uid, e.def_id]
+	if not WorldRules.finite(e.pos):
+		out.append("%s has a non-finite pos" % tag)
 	if not WorldRules.is_json_safe(e.props):
 		out.append("%s props are not JSON-safe" % tag)
 	if _has_cycle(state, e):
@@ -86,7 +88,7 @@ static func _check_slot(state: WorldState, content: ContentRegistry, e: EntitySt
 	else:
 		out.append("%s has unknown slot '%s' for its parent" % [tag, slot])
 	if WorldRules.in_contents_chain(state, e.uid) and WorldRules.subtree_has_character(state, content, e.uid):
-		out.append("%s has a character in a contents subtree (living)" % tag)
+		out.append("%s has a character below a contents or hand edge (living)" % tag)
 
 
 static func _check_state_prop(content: ContentRegistry, e: EntityState, def: EntityDef, tag: String, out: PackedStringArray) -> void:

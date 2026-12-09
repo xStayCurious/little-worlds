@@ -15,6 +15,10 @@ static func cap_of(content: ContentRegistry, def_id: StringName, cap_type: Scrip
 	return content.get_cap(content.get_def(def_id), cap_type)
 
 
+static func finite(v: Vector2) -> bool:
+	return is_finite(v.x) and is_finite(v.y)
+
+
 static func is_wear_slot(slot: StringName) -> bool:
 	return slot in ContentUtil.WEAR_SLOTS
 
@@ -66,12 +70,13 @@ static func subtree_has_character(state: WorldState, content: ContentRegistry, u
 	return false
 
 
-## True when `uid` or any ancestor sits in a `contents` slot.
+## True when `uid` or any ancestor sits in a `contents` or `hand` slot: no character may live below
+## such an edge (a held tent with a kid inside is as impossible as a kid in a chest).
 static func in_contents_chain(state: WorldState, uid: int) -> bool:
 	var cur: EntityState = state.get_entity(uid)
 	var guard: int = state.entities.size() + 1
 	while cur != null and guard > 0:
-		if cur.slot == CONTENTS:
+		if cur.slot == CONTENTS or cur.slot == HAND:
 			return true
 		cur = state.get_entity(cur.parent_uid)
 		guard -= 1
@@ -97,7 +102,8 @@ static func anchor_ids(content: ContentRegistry, def_id: StringName) -> Array[St
 
 ## Can `uid` be attached to `parent_uid` in `slot`? ok=false carries the reason. On success `displaced`
 ## holds the occupant a wear slot or hand swap would push out (anchors reject with `occupied` instead).
-## `enforce_draggable` is false only for authored placement (seeds), see WorldCommands.attach_authored.
+## `enforce_draggable` is false only for authored placement (seeds): it skips the DraggableCap and
+## HoldableCap checks, never the character rules.
 static func check_attach(state: WorldState, content: ContentRegistry, uid: int, parent_uid: int, slot: StringName, pos: Vector2, enforce_draggable: bool) -> Result:
 	var e: EntityState = state.get_entity(uid)
 	var p: EntityState = state.get_entity(parent_uid)
@@ -111,7 +117,7 @@ static func check_attach(state: WorldState, content: ContentRegistry, uid: int, 
 		return Result.fail(&"not_draggable")
 	if uid == parent_uid or is_descendant(state, parent_uid, uid):
 		return Result.fail(&"cycle")
-	if (slot == CONTENTS or in_contents_chain(state, parent_uid)) and subtree_has_character(state, content, uid):
+	if (slot == CONTENTS or slot == HAND or in_contents_chain(state, parent_uid)) and subtree_has_character(state, content, uid):
 		return Result.fail(&"living")
 	var plan := Result.success()
 	if slot == SURFACE:
@@ -142,6 +148,8 @@ static func check_attach(state: WorldState, content: ContentRegistry, uid: int, 
 	elif slot == HAND:
 		if not pdef is CharacterDef:
 			return Result.fail(&"not_character")
+		if enforce_draggable and content.get_cap(def, HoldableCap) == null:
+			return Result.fail(&"bad_slot")
 		_plan_swap(state, plan, parent_uid, slot, uid)
 	else:
 		if not slot in anchor_ids(content, p.def_id):

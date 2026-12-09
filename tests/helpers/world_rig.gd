@@ -3,7 +3,7 @@ extends RefCounted
 ## A WorldState, WorldCommands and a registry built entirely in code, plus an event recorder.
 ## Types (ids all in pack "t"): characters kid, kid2; furniture bed (anchors seat/pillow, surface),
 ## table (two surface segments with a gap at x 0), lamp (3 states), chest (container 2, any non-furniture),
-## shelf (draggable surface); toys ball, block; book; bag (container 3, toys only); tent (draggable toy with anchors seat/pillow); clothing hat, cap
+## shelf (draggable surface); toys ball, block (holdable); book (not holdable); bag (container 3, toys only); tent (draggable, holdable toy with anchors seat/pillow); clothing hat, cap
 ## (head), shirt (top), shoes (feet).
 
 const DEN: StringName = &"t:den"
@@ -27,8 +27,8 @@ func _init() -> void:
 	items.append(_item("t:chest", ["furniture"], [ContentFixtures.container(2)]))
 	items.append(_item("t:shelf", ["furniture"], [DraggableCap.new(), _surface([-60.0, -80.0, 60.0, -80.0])]))
 	items.append(_item("t:ball", ["toy"], [DraggableCap.new(), HoldableCap.new()]))
-	items.append(_item("t:block", ["toy"], [DraggableCap.new()]))
-	items.append(_item("t:tent", ["toy"], [DraggableCap.new(), _anchors()]))
+	items.append(_item("t:block", ["toy"], [DraggableCap.new(), HoldableCap.new()]))
+	items.append(_item("t:tent", ["toy"], [DraggableCap.new(), HoldableCap.new(), _anchors()]))
 	items.append(_item("t:book", ["paper"], [DraggableCap.new()]))
 	var bag_cap: ContainerCap = ContentFixtures.container(3)
 	bag_cap.accepts_tags = PackedStringArray(["toy"])

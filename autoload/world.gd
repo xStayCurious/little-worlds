@@ -1,9 +1,11 @@
 extends Node
 ## Holds the one WorldState and the commands that mutate it (D-006). The logic lives in pure classes
 ## under scripts/world/; this node only wires them to the Content registry.
+## `commands` is null until this node's _ready: connect to `World.commands.event` only after that (any
+## scene's _ready qualifies), and never cache `World.state`, which `replace_state` swaps on a save load.
 
 var state: WorldState = WorldState.new()
-var commands: WorldCommands = WorldCommands.new(state, ContentRegistry.new())
+var commands: WorldCommands = null
 
 
 func _ready() -> void:

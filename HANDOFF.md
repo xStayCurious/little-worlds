@@ -139,9 +139,12 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Extra commands: `attach_authored` / `detach_authored` (skip the draggable check; used for seeds and resets), `restore_props`, `spawn_seeded`, `rebind(state)`. `WorldState.top_z` gained an optional `exclude_uid`.
 - `props["state"]` is stored as a String. Surface children's `pos` is an offset in the parent's local (unflipped) frame; a flipped parent mirrors the x of its surface children and of its own `SurfaceCap` segments.
 - `move` always emits MOVED, even for the same position, so a view that was showing a drag settles. `move_to_room` only accepts top-level entities (`bad_slot` for children); ROOM_CHANGED lists the carried descendants in `moved`.
-- A seeded entity is matched by `(seed_id, def_id)` because `EntityState` stores no origin room; if one seed id and def exist in two rooms, the entity in a room that seeds it counts as home there.
+- Seeded entities carry `seed_room` (D-024) and are matched on `(seed_room, seed_id)`; `reset_room` touches only its own room's seeds. Save must write the `seed_room` key (C4).
 - `reset_room` never evicts visitors. A seed that cannot be seated (a recalled chest already full) is rolled back with a REJECTED event.
-- Hand slot does not require `HoldableCap` in the command; the drop resolver decides what is holdable.
+- The hand slot needs `HoldableCap` (`bad_slot`) and no character anywhere below a held item (`living`); `attach_authored` skips only the HoldableCap/draggable checks. Non-finite positions are rejected (`bad_value`); `spawn`/`spawn_seeded`/`move_to_room` reject unknown rooms (`unknown_room`), but the invariant checker tolerates orphan rooms.
+- Attaching or moving into another room rewrites the whole subtree's `room_id`: T07 must derive a child's room from its parent chain. `ROOM_CHANGED` (with `moved`) is emitted before `ATTACHED` in that case. `RoomGeometry.surface_below`'s `excluded` must list every uid of the dragged subtree.
+- `World.commands` is null until `World._ready`; connect after that and never cache `World.state`.
+- CONTRACTS C3/C4 now record these additions (architect-authorised edit).
 
 **Next (in order)**
 1. T05 can reuse `WorldFuzzer` for the "encode/decode every 100 steps" round trip the ROADMAP asks for (Save does not exist yet) and `WorldInvariants.check(state, content, false)` after `Save.repair`.
