@@ -14,9 +14,12 @@
 
 **Delegation:** at most 2 concurrent subagents, with no recursion.
 
-**Suggested invocation (owner runs this; read-only sandbox):**
+**Invocation for T00 (owner runs this).** The review happens in an isolated worktree on branch `review/t00-architecture`, created from `architecture`:
 ```
-codex exec -s read-only -C ~/Projects/little-worlds \
-  "Act as the reviewer defined in .agents/roles/codex-reviewer.md. Perform the review requested in .agents/reviews/0001-architecture-request.md and print the full review markdown."
+cd ~/Projects/little-worlds-t00-review
+git pull --ff-only origin architecture        # make sure the review covers the latest architecture
+codex -s workspace-write -a on-request \
+  "Act as the reviewer defined in .agents/roles/codex-reviewer.md. Perform the review requested in .agents/reviews/0001-architecture-request.md. Write it to .agents/reviews/0001-architecture.md using .agents/templates/review.md. Modify no other file. Do not start T01 or write any game code."
 ```
-Save the printed review to `.agents/reviews/0001-architecture.md`. Alternatively, run Codex with `-s workspace-write` and allow writing only that file.
+Non-interactive alternative: `codex exec -s workspace-write -C ~/Projects/little-worlds-t00-review "<same prompt>"`.
+Afterwards: `git add .agents/reviews/0001-architecture.md && git commit -m "T00: Codex architecture review" && git push -u origin review/t00-architecture`. The architect merges that branch into `architecture` and responds there.
