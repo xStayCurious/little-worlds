@@ -1,7 +1,7 @@
 # Roadmap and Backlog
 
 Phases: **0 Architecture** → **1 Vertical slice (one room)** → **2 Navigation and growth** → **3 Content expansion**.
-No Phase 1 work starts until T00 is closed **and the owner has approved PR #1**.
+T00 closed; PR #1 approved and merged 2026-12-09. Phase 1 is underway; the active milestone is **T08b**.
 
 ## Rules
 

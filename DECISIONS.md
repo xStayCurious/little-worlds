@@ -2,21 +2,21 @@
 
 Lightweight ADRs. Append only. To change a decision, add a new entry that supersedes the old one. Use the template in `.agents/templates/decision.md`.
 
-Status values: `Proposed` (awaiting review), `Reviewed` (passed T00 review; becomes final when the owner approves PR #1), `Accepted`, `Superseded by D-NNN`, `Open` (needs owner input).
+Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 review), `Accepted`, `Superseded by D-NNN`, `Open` (needs owner input).
 
 | ID | Title | Status |
 |---|---|---|
 | D-001 | Pin Godot 4.7.2-stable, statically typed GDScript | Accepted |
-| D-002 | Compatibility renderer | Reviewed |
-| D-003 | Landscape 1920×1080, canvas_items / expand | Reviewed |
-| D-004 | Content as typed Resources in explicit pack manifests | Reviewed |
-| D-005 | One entity model with a parent+slot relation | Reviewed |
-| D-006 | Model/view separation; commands are the only mutation path | Reviewed |
-| D-007 | Versioned JSON saves, atomic write, orphan preservation | Reviewed |
-| D-008 | In-house headless test runner | Reviewed |
-| D-009 | Vector (SVG) art sources and procedurally synthesized SFX | Reviewed |
+| D-002 | Compatibility renderer | Accepted |
+| D-003 | Landscape 1920×1080, canvas_items / expand | Accepted |
+| D-004 | Content as typed Resources in explicit pack manifests | Accepted |
+| D-005 | One entity model with a parent+slot relation | Accepted |
+| D-006 | Model/view separation; commands are the only mutation path | Accepted |
+| D-007 | Versioned JSON saves, atomic write, orphan preservation | Accepted |
+| D-008 | In-house headless test runner | Accepted |
+| D-009 | Vector (SVG) art sources and procedurally synthesized SFX | Accepted |
 | D-010 | Zero network, zero third-party SDKs | Accepted |
-| D-011 | One drag per finger (multi-touch) | Reviewed |
+| D-011 | One drag per finger (multi-touch) | Accepted |
 | D-012 | Geometric "gravity" to surfaces, no physics engine | Proposed |
 | D-013 | Agent workflow: review gate, ownership, delegation limits | Accepted (review gate amended by D-020) |
 | D-014 | Repository visibility: public | Accepted |
@@ -25,10 +25,10 @@ Status values: `Proposed` (awaiting review), `Reviewed` (passed T00 review; beco
 | D-017 | Distribution: sideloaded APKs on GitHub Releases; no monetization | Accepted |
 | D-018 | Android release signing: one permanent key; separate dev package | Accepted |
 | D-019 | Reproducible user-local toolchain with checksum verification | Accepted |
-| D-020 | Same-provider review while Codex is unavailable | Reviewed |
-| D-021 | Drags never touch the model | Reviewed |
-| D-022 | CI from T01 | Reviewed |
-| D-023 | Parent gate requires adult skills; reset never deletes | Reviewed |
+| D-020 | Same-provider review while Codex is unavailable | Accepted |
+| D-021 | Drags never touch the model | Accepted |
+| D-022 | CI from T01 | Accepted |
+| D-023 | Parent gate requires adult skills; reset never deletes | Accepted |
 
 ---
 
@@ -126,22 +126,22 @@ Status values: `Proposed` (awaiting review), `Reviewed` (passed T00 review; beco
 - **Decision:** `tools/setup_godot.sh` installs the official 4.7.2-stable editor and export templates into `~/.local/opt/godot/`, `~/.local/bin/` and `~/.local/share/godot/export_templates/`. It downloads only from the official GitHub release and verifies against its `SHA512-SUMS.txt`. `tools/verify_env.sh` checks the editor, templates, Java 17 and the Android SDK (and signing env vars with `--release`). See `DEVELOPMENT.md`.
 - **Consequences:** No root and no distro Godot package. Upgrading the pin is a dedicated task touching the three scripts and `DEVELOPMENT.md`.
 
-### D-020: Same-provider review while Codex is unavailable (Reviewed)
+### D-020: Same-provider review while Codex is unavailable (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** D-013 required a different provider to review all work, and T00 required Codex. Codex is temporarily unavailable, which would deadlock every PR.
 - **Decision:** Until Codex returns, review is done by **fresh-context Claude reviewer subagents** (`.claude/agents/reviewer.md`: `Read, Grep, Glob, Bash` only, no Edit or Write). A reviewer receives the diff, the task file and the docs, never the author's transcript, **re-runs `tools/check.sh` itself** and writes findings under `.agents/reviews/`. CI (D-022) is the independent mechanical gate. Architecture and contract changes, and every phase gate, additionally need **owner approval**. PRs record `Reviewer: Claude (fresh context)`. Codex roles and templates stay in place; **T00b** is a standing task to re-review the architecture with Codex when available, non-blocking.
 - **Limits of same-provider review (recorded honestly):** reviewers share the author's model family, training biases and blind spots, so they tend to agree on the same wrong assumptions and may under-challenge shared framing. They were also briefed by the author. Mitigations: fresh contexts with no cross-visibility, instructions to challenge, requiring **empirical verification** (reviewers ran Godot experiments and the coordinator re-verified key claims), CI, and owner approval. Treat a same-provider "approve" as weaker evidence than a cross-provider one.
 - **Consequences:** Delegation limits unchanged: at most 2 concurrent subagents, no recursion. Implementers and their reviewers never share a context.
 
-### D-021: Drags never touch the model (Reviewed)
+### D-021: Drags never touch the model (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** Both T00 auditors found that mid-drag model writes (flagged `transient`) get persisted by any save triggered by another finger, a debounce, or a pause, contradicting "never save mid-drag" and TM-PER-02.
 - **Decision:** `DragController` holds per-finger drag state and moves only the view (in a `DragLayer`). One command is issued at drop. `WorldEvent.transient` is removed. The "held" pose reads `DragController.is_dragging`.
 - **Consequences:** Saves at any time are consistent by construction. Cancelled drags need no model rollback.
 
-### D-022: CI from T01 (Reviewed)
+### D-022: CI from T01 (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** CI is free for a public repo, and with Codex absent it is the only independent gate that doesn't run in the agent's own environment (`.godot/` cache and path assumptions hide real failures).
 - **Decision:** T01 adds `.github/workflows/check.yml` on GitHub-hosted runners with no secrets or paid services: checkout with full history, pinned Godot via `tools/setup_godot.sh` (editor only, SHA-512 pinned in the script), `tools/audit_public.sh`, `tools/check.sh`. Actions are pinned by commit SHA. A `main`-only job builds the `Android Dev` debug APK and mechanizes TM-SAF-01. Release signing never runs in CI (D-018).
 - **Consequences:** Supersedes D-015. PRs need a green check before merge.
 
-### D-023: Parent gate requires adult skills; reset never deletes (Reviewed)
+### D-023: Parent gate requires adult skills; reset never deletes (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** A shape-matching challenge is a toddler skill and a resting palm satisfies a 2 s hold. "Delete the save" contradicts "no wrong answers; everything is reversible".
 - **Decision:** One touch held 2 s with no other touches, then arithmetic with the numbers spelled as words and three numeric choices, re-randomized each time (text is permitted behind the gate). "Reset world" renames the save to `world.reset.json` (one generation of undo). New check TM-UI-03: a child of 4 tries the gate for 2 minutes and must fail.
