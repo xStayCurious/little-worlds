@@ -171,3 +171,24 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Animation scan covers `.tres` files under `assets/`, `content/`, `animations/` whose text declares an `Animation`/`AnimationLibrary`; animations embedded in `.tscn` scenes are not scanned yet.
 
 **T06 review follow-up:** SVG rule narrowed to `inkscape:export-filename`, `sodipodi:docname`, `<script` and machine paths inside link-like attribute values (`<metadata>` allowed; documented in ART_GUIDE.md and ARCHITECTURE 4.10). Animation scan now includes `.tscn` sub-resources and `global_position`. The generic 2048 px side limit is skipped when the content graph failed to load (no false positive on backgrounds). Any non-false `permissions/*` value counts as enabled. An unimported image referenced by a def is one finding, not an engine-error cascade.
+
+## 2026-12-09 · Claude (implementer) · T05 persistence
+
+**State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
+
+**Done**
+- `scripts/save/`: `SaveCodec` (encode/decode/to_text/parse_text/repair), `SaveRepair`, `SaveMigrations` (`_migrate_N_to_N1` chain, none shipped), `SaveStore` (file seam), `SaveFiles` (write sequence, load, quarantine, set-aside). `autoload/save.gd` is the timing and World wiring.
+- `WorldState.extra` added (T04 file, one field) for unknown top-level keys. C4 got an "Additions made by T05" paragraph.
+- Tests: codec, repair (each case ends in a clean `WorldInvariants.check`), files (corruption matrix, fault injection), autoload (debounce, notifications, reset), fuzz (3 seeds x 1,000 steps, round trip every 100) and 500-entity timing.
+
+**Next (for T08b / T14)**
+1. Boot: `Save.load_into_world()` (or `World.replace_state(Save.load_world())`), then `World.commands.set_active_room(...)` to seed. After `reset_world()` do the same.
+2. T14 calls `Save.reset_world()` behind the gate.
+3. FEATURES F-13/F-14 status is still `planned` (not in T05's Owns).
+
+**Risks / gotchas**
+- Never call `JSON.parse_string` on untrusted text (it logs an engine error); use `SaveCodec.parse_text`.
+- `Save.save_now()` refuses until `load_world()` ran, so a boot-time empty world cannot replace a real save.
+- Lifecycle notifications only save when something changed; `quit()` does not trigger a save by itself (the 2 s window applies).
+- Tests build their own `Save`/`World` nodes (`SaveTestCase.harness`); the real autoload writes to `user://saves`.
+

@@ -1,0 +1,41 @@
+# T05: Persistence
+
+| Field | Value |
+|---|---|
+| Status | in-review |
+| Role / provider | implementer / Claude |
+| Branch | task/T05-save |
+| Depends | T04 (done on main) |
+| Reviewer (different provider) | Claude (fresh context, D-020) |
+
+## Goal
+C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine, repair, migrations chain, debounced autosave and lifecycle saves, reset to `world.reset.json`.
+
+## Owns (exclusive write)
+- `autoload/save.gd`, `scripts/save/*.gd`, `tests/unit/test_save_*.gd`
+- Added: `tests/helpers/save_*.gd`. Minimal edits outside: `WorldState.extra` (T04 file), CONTRACTS §C4 additions paragraph.
+
+## Shared append-only files touched
+- [x] PROGRESS.md  - [x] HANDOFF.md  - [ ] FEATURES.md (F-13/F-14 left `planned`: not in this task's Owns)
+
+## Interfaces
+- **Provides:** CONTRACTS.md §C4 (`SaveCodec`, `SaveMigrations`, `SaveStore`, `SaveFiles`, `SaveRepair`, `Save` autoload).
+- **Consumes:** C1, C3 (`WorldInvariants`, `WorldRules.check_attach`, `RoomGeometry.room_position`, `World.replace_state`).
+- **Contract changes needed:** none blocking; clarifications are in the C4 "Additions made by T05" paragraph.
+
+## Acceptance criteria
+- [x] Write sequence with every store result checked and the tmp re-parsed; failure injection (write fails, disk full, short write, rename failures) never damages existing good files.
+- [x] Load order primary/.bak/.tmp (newest valid), quarantine as `.corrupt-<unix>` (also newer schema), never overwritten.
+- [x] `repair` cases, typed conversion, orphan and unknown-key preservation, fake 0 -> 1 migration (test only).
+- [x] Debounce, sync save on pause/focus-out/go-back/close, `reset_world`.
+
+## Tests
+`tests/unit/test_save_codec.gd`, `test_save_repair.gd`, `test_save_files.gd`, `test_save_autoload.gd`, `test_save_fuzz.gd` (3 seeds x 1,000 steps, round trip every 100; 500-entity timing).
+
+## Notes / findings
+- `JSON.parse_string` logs an engine error on bad input and `JSON.stringify` warns on NaN (writes null) and writes INF as `1e99999`; the codec parses through a `JSON` instance and refuses to stringify non-finite data.
+- Mutation-proved: 13 mutations of the save logic each fail at least one test.
+
+## Completion
+- `tools/check.sh`: see PR.
+- Manual checks for a human: TM persistence checks on a device (kill the app mid-play, reopen); none run here.
