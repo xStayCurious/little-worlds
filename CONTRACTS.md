@@ -146,6 +146,7 @@ class_name EntityState extends RefCounted
 var uid: int
 var def_id: StringName
 var seed_id: StringName = &""    # set for entities spawned from a RoomDef seed
+var seed_room: StringName = &""  # the room whose RoomDef seeded it; (seed_room, seed_id) identifies the seed (D-024)
 var room_id: StringName
 var parent_uid: int = 0
 var slot: StringName = &""
@@ -162,18 +163,21 @@ var entities: Dictionary         # uid -> EntityState
 func get_entity(uid: int) -> EntityState
 func children_of(uid: int, slot: StringName = &"") -> Array[EntityState]   # &"" = all slots, in z order
 func in_room(room_id: StringName) -> Array[EntityState]                    # top-level only, in z order
-func top_z(room_id: StringName, parent_uid: int = 0) -> int
+func top_z(room_id: StringName, parent_uid: int = 0, exclude_uid: int = 0) -> int   # -1 when no siblings
 
 class_name WorldEvent extends RefCounted
 enum Kind { SPAWNED, DESPAWNED, MOVED, ATTACHED, DETACHED, STATE_CHANGED, ROOM_CHANGED, REJECTED, RESET }
 var kind: Kind
 var uid: int
-var data: Dictionary            # {from_parent, to_parent, slot, reason, ...}
+var data: Dictionary            # {from_parent, to_parent, slot, reason, ...}; per kind (see world_event.gd):
+                                # MOVED {room_id, from_pos/to_pos | z | flip}, STATE_CHANGED {key, from, value} (key "*" = all props),
+                                # ROOM_CHANGED {from_room, to_room, moved}, REJECTED {command, reason}
 
 class_name Result extends RefCounted
 var ok: bool
 var reason: StringName          # &"capacity" &"tag" &"occupied" &"cycle" &"unknown_def" &"not_draggable"
                                 # &"living" &"span" &"bad_slot" &"not_character"
+                                # + &"unknown_entity" &"unknown_room" &"bad_value" &"not_stateful" (T04)
 var displaced: Array[int]       # uids pushed out by a swap; already detached to the floor
 ```
 
@@ -199,18 +203,22 @@ func reset_room(room_id: StringName) -> void
 
 **Dragging never touches the model** (D-021). Nothing a finger holds is in `WorldState` as "in flight". The model always holds the last committed state, so saving at any moment, including mid-drag, writes the pre-drag position.
 
-**Seeding:** `set_active_room` spawns every seed of the room whose key `room/seed_id` is not in `seeded`, then records it. A later release that adds a seed therefore appears for existing players. `reset_room(room)` removes entities whose `seed_id` belongs to that room and re-spawns those seeds. Visitors from other rooms are untouched. If a seeded entity is currently in another room, it's moved back instead of duplicated. Characters are unique per `def_id`.
+**Seeding:** `set_active_room` spawns every seed of the room whose key `room/seed_id` is not in `seeded`, then records it. A later release that adds a seed therefore appears for existing players. `reset_room(room)` touches only entities whose `seed_room == room`: those in the room are removed and re-spawned, those living elsewhere are moved back instead of duplicated, missing ones are created. Visitors, including seeds of other rooms that were carried in, are untouched, though visitors resting on a removed seeded entity fall to the floor. Characters are unique per `def_id`. A seed that cannot be seated (for example a full container) is rolled back with a `REJECTED` event; visitors are never evicted. Seed placement uses `attach_authored`, which skips the draggable and holdable checks only.
+
+**Additions made by T04:** extra `Result` reasons `unknown_entity`, `unknown_room`, `bad_value`, `not_stateful`; extra commands `attach_authored(uid, parent, slot, pos)`, `detach_authored(uid, pos)`, `restore_props(uid, props)`, `spawn_seeded(def, room, pos, props, seed_id)` and `WorldCommands.rebind(state)` (used by `World.replace_state`). Every command taking a position rejects a non-finite `Vector2` with `bad_value`; `spawn`, `spawn_seeded` and `move_to_room` reject a room id the registry does not know with `unknown_room` (the invariant checker does NOT, so orphan rooms from old saves stay tolerated). Attaching or moving into a parent in another room rewrites the room of the whole subtree; views derive a child's room from its parent chain, and `ROOM_CHANGED` (`moved` = carried descendants) precedes `ATTACHED`. A flipped parent mirrors the x of its surface children's offsets and of its own `SurfaceCap` segments.
 
 **Displaced items:** `attach` detaches any displaced item to the parent's room position (floor). `DropResolver.apply` then re-attaches each to a surface in the same frame (`RoomGeometry`).
 
 **Invariants (tested after *every* step of the property test):**
 - no parent cycles, and children share their parent's `room_id`;
 - `children_of(container, &"contents").size() <= capacity`, and a `contents` child's subtree contains **no character** (reason `&"living"`);
-- one entity per (parent, wear slot), per (parent, `hand`), per (parent, anchor id);
+- one entity per (parent, wear slot), per (parent, `hand`), per (parent, anchor id); a hand child needs `HoldableCap` (else `&"bad_slot"`);
+- no character in the subtree of any `contents` or `hand` child (reason `&"living"`);
 - only characters have wear/hand slots or occupy anchors;
 - a `surface` child's `pos.x` lies within one of its parent's `SurfaceCap` segments (reason `&"span"`);
 - uids unique and below `next_uid`; sibling `z` values are unique.
-- Invariant checks skip orphans (unknown defs).
+- positions are finite.
+- Invariant checks skip orphans (unknown defs). `WorldInvariants.check(state, content, strict_compact = true) -> PackedStringArray` implements them; `strict_compact` also requires children's `z` to be exactly `0..n-1` (commands guarantee it, a decoded save need not).
 
 ```gdscript
 # World autoload
@@ -252,7 +260,7 @@ Save file JSON (schema 1):
   "active_room": "core:bedroom",
   "seeded": ["core:bedroom/bed", "core:bedroom/lamp"],
   "entities": [
-    { "uid": 7, "def": "core:lamp", "seed": "lamp", "room": "core:bedroom", "parent": 0, "slot": "",
+    { "uid": 7, "def": "core:lamp", "seed": "lamp", "seed_room": "core:bedroom", "room": "core:bedroom", "parent": 0, "slot": "",
       "pos": [812.0, 640.0], "z": 3, "flip": false, "props": { "state": "on" } }
   ]
 }

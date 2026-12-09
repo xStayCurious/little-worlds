@@ -29,6 +29,7 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 | D-021 | Drags never touch the model | Accepted |
 | D-022 | CI from T01 | Accepted |
 | D-023 | Parent gate requires adult skills; reset never deletes | Accepted |
+| D-024 | Seeded entities carry `seed_room` | Accepted |
 
 ---
 
@@ -145,3 +146,6 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 ### D-023: Parent gate requires adult skills; reset never deletes (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** A shape-matching challenge is a toddler skill and a resting palm satisfies a 2 s hold. "Delete the save" contradicts "no wrong answers; everything is reversible".
 - **Decision:** One touch held 2 s with no other touches, then arithmetic with the numbers spelled as words and three numeric choices, re-randomized each time (text is permitted behind the gate). "Reset world" renames the save to `world.reset.json` (one generation of undo). New check TM-UI-03: a child of 4 tries the gate for 2 minutes and must fail.
+
+### D-024: Seeded entities carry `seed_room` (Accepted 2026-12-09, architect, T04 review)
+- **Decision:** `EntityState.seed_room` (save key `seed_room`) is set with `seed_id` when a seed spawns; seeds are matched on `(seed_room, seed_id)` only, so `reset_room` touches exactly its own room's seeded entities and never an other room's seed that was carried in. Replaces the `(seed_id, def_id)` heuristic.

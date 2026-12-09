@@ -125,6 +125,34 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 
 **T02+T03 review follow-ups (deferred, for T04/T06/T07):** the registry doesn't check that a seed's slot exists on its parent's def (T04 spawn must), nor that characters aren't parented under containers (T04 `living` rule); `props.state` semantics are defined by T04; `get_cap` must be called with a concrete capability script; T06 must call `LoadLogger.load_capturing` for real and check unlisted DefSets/missing textures; the end-to-end wrong-kind load is covered at text level only (runner rule 4 forbids provoking an engine error inside a test); `core:table` segment y is ~6 px above the art (cosmetic).
 
+## 2026-12-09 · Claude (implementer) · T04 world model and commands
+
+**State:** implemented on `task/T04-world`, stacked on `task/T02-T03-content` (PR #3); retarget the PR to `main` after PR #3 merges. `tools/check.sh` exits 0.
+
+**Done**
+- `scripts/world/`: `EntityState`, `WorldState`, `WorldEvent`, `Result`, `Surface`, `WorldCommands` (all C3 commands), `WorldSeeder` (`set_active_room` and `reset_room`), `WorldRules` (pure placement rules), `RoomGeometry` (`surfaces`, `room_position`, `surface_below`), `WorldInvariants.check(state, content, strict_compact = true)`.
+- `autoload/world.gd`: `state`, `commands`, `setup(registry, state = null)` for tests, `replace_state(s)` (keeps the same `commands`, emits RESET).
+- Tests in `tests/unit/test_world_*.gd`; fixtures `tests/helpers/world_rig.gd` (registry and events built in code), `world_test_case.gd`, `world_fuzzer.gd` (reusable by T05).
+
+**Additions beyond CONTRACTS C3 (architect to fold in)**
+- Result reasons: `unknown_entity` (uid not found), `unknown_room` (set_active_room/reset_room), `bad_value` (non-JSON or non-finite prop, bad state id, empty room id), `not_stateful`.
+- Extra commands: `attach_authored` / `detach_authored` (skip the draggable check; used for seeds and resets), `restore_props`, `spawn_seeded`, `rebind(state)`. `WorldState.top_z` gained an optional `exclude_uid`.
+- `props["state"]` is stored as a String. Surface children's `pos` is an offset in the parent's local (unflipped) frame; a flipped parent mirrors the x of its surface children and of its own `SurfaceCap` segments.
+- `move` always emits MOVED, even for the same position, so a view that was showing a drag settles. `move_to_room` only accepts top-level entities (`bad_slot` for children); ROOM_CHANGED lists the carried descendants in `moved`.
+- Seeded entities carry `seed_room` (D-024) and are matched on `(seed_room, seed_id)`; `reset_room` touches only its own room's seeds. Save must write the `seed_room` key (C4).
+- `reset_room` never evicts visitors. A seed that cannot be seated (a recalled chest already full) is rolled back with a REJECTED event.
+- The hand slot needs `HoldableCap` (`bad_slot`) and no character anywhere below a held item (`living`); `attach_authored` skips only the HoldableCap/draggable checks. Non-finite positions are rejected (`bad_value`); `spawn`/`spawn_seeded`/`move_to_room` reject unknown rooms (`unknown_room`), but the invariant checker tolerates orphan rooms.
+- Attaching or moving into another room rewrites the whole subtree's `room_id`: T07 must derive a child's room from its parent chain. `ROOM_CHANGED` (with `moved`) is emitted before `ATTACHED` in that case. `RoomGeometry.surface_below`'s `excluded` must list every uid of the dragged subtree.
+- `World.commands` is null until `World._ready`; connect after that and never cache `World.state`.
+- CONTRACTS C3/C4 now record these additions (architect-authorised edit).
+
+**Next (in order)**
+1. T05 can reuse `WorldFuzzer` for the "encode/decode every 100 steps" round trip the ROADMAP asks for (Save does not exist yet) and `WorldInvariants.check(state, content, false)` after `Save.repair`.
+2. T07/T08 read `RoomGeometry.surfaces`, `surface_below` and `room_position`; they never mutate `EntityState`.
+
+**Risks / gotchas for the next agent**
+- Never connect a lambda that captures the test object to `commands.event` in tests: it forms a reference cycle and the runner's exit reports leaked objects (use `WorldRig.EventLog`).
+- `World._ready` builds `commands` from `Content.registry`; code that subscribes to `World.commands.event` must do so after autoloads are ready (any scene or `_ready` is fine).
 ## 2026-12-09 · Claude (implementer) · T06 asset validator
 
 **State:** implemented on `task/T06-validator`; `tools/check.sh` runs the validator step and it is clean on the real repo (0 findings, about 50 ms).
