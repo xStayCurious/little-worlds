@@ -1,0 +1,218 @@
+[gd_resource type="Resource" script_class="DefSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="1_v2hj0"]
+[ext_resource type="Script" path="res://scripts/content/capability.gd" id="2_41n77"]
+[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="3_f12t1"]
+[ext_resource type="Script" path="res://scripts/content/expression_set.gd" id="4_bwj2s"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_eyes.svg" id="5_5tavs"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_mouth.svg" id="6_ye8ss"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_part.svg" id="7_a5hhe"]
+[ext_resource type="Script" path="res://scripts/content/feedback_cue_def.gd" id="8_y1800"]
+[ext_resource type="Script" path="res://scripts/content/item_def.gd" id="9_wgewx"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/box.svg" id="10_3iwun"]
+[ext_resource type="Script" path="res://scripts/content/stateful_cap.gd" id="11_p7ulk"]
+[ext_resource type="Script" path="res://scripts/content/state_spec.gd" id="12_gyhhh"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/lamp_off.svg" id="13_8cnoj"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/lamp_on.svg" id="14_2t13j"]
+[ext_resource type="Script" path="res://scripts/content/container_cap.gd" id="15_mbnlw"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/chest.svg" id="16_d1ky5"]
+[ext_resource type="Script" path="res://scripts/content/surface_cap.gd" id="17_bk5et"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/table.svg" id="18_gp1c3"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/ball.svg" id="19_r3ksa"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="20_qn657"]
+[ext_resource type="Texture2D" path="res://assets/core/_placeholder/room_bg.svg" id="21_f7qbd"]
+[ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="22_44soa"]
+[ext_resource type="Script" path="res://scripts/content/entity_seed.gd" id="23_nny5c"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="24_isicj"]
+
+[sub_resource type="Resource" id="Resource_7lcgs"]
+script = ExtResource("3_f12t1")
+
+[sub_resource type="Resource" id="Resource_kf3ep"]
+script = ExtResource("4_bwj2s")
+eyes = ExtResource("5_5tavs")
+mouth = ExtResource("6_ye8ss")
+
+[sub_resource type="Resource" id="Resource_n44bu"]
+script = ExtResource("1_v2hj0")
+body_shape = &"child"
+parts = Dictionary[StringName, Texture2D]({
+&"arm_lower_l": ExtResource("7_a5hhe"),
+&"arm_lower_r": ExtResource("7_a5hhe"),
+&"arm_upper_l": ExtResource("7_a5hhe"),
+&"arm_upper_r": ExtResource("7_a5hhe"),
+&"eyes": ExtResource("7_a5hhe"),
+&"foot_l": ExtResource("7_a5hhe"),
+&"foot_r": ExtResource("7_a5hhe"),
+&"hair_back": ExtResource("7_a5hhe"),
+&"hair_front": ExtResource("7_a5hhe"),
+&"hand_l": ExtResource("7_a5hhe"),
+&"hand_r": ExtResource("7_a5hhe"),
+&"head": ExtResource("7_a5hhe"),
+&"hip": ExtResource("7_a5hhe"),
+&"leg_lower_l": ExtResource("7_a5hhe"),
+&"leg_lower_r": ExtResource("7_a5hhe"),
+&"leg_upper_l": ExtResource("7_a5hhe"),
+&"leg_upper_r": ExtResource("7_a5hhe"),
+&"mouth": ExtResource("7_a5hhe"),
+&"neck": ExtResource("7_a5hhe"),
+&"torso": ExtResource("7_a5hhe")
+})
+joints = Dictionary[StringName, Vector2]({
+&"arm_lower_l": Vector2(0, 0),
+&"arm_lower_r": Vector2(0, 0),
+&"arm_upper_l": Vector2(0, 0),
+&"arm_upper_r": Vector2(0, 0),
+&"eyes": Vector2(0, 0),
+&"foot_l": Vector2(0, 0),
+&"foot_r": Vector2(0, 0),
+&"hair_back": Vector2(0, 0),
+&"hair_front": Vector2(0, 0),
+&"hand_l": Vector2(0, 0),
+&"hand_r": Vector2(0, 0),
+&"head": Vector2(0, 0),
+&"hip": Vector2(0, 0),
+&"leg_lower_l": Vector2(0, 0),
+&"leg_lower_r": Vector2(0, 0),
+&"leg_upper_l": Vector2(0, 0),
+&"leg_upper_r": Vector2(0, 0),
+&"mouth": Vector2(0, 0),
+&"neck": Vector2(0, 0),
+&"torso": Vector2(0, 0)
+})
+palette = Dictionary[StringName, Color]({
+&"eyes": Color(0.4862745, 0.7647059, 0.9411765, 1),
+&"hair": Color(0.35686275, 0.23137255, 0.18039216, 1),
+&"skin": Color(1, 0.7882353, 0.65882355, 1)
+})
+expressions = Dictionary[StringName, ExtResource("4_bwj2s")]({
+&"neutral": SubResource("Resource_kf3ep")
+})
+id = &"core:kid"
+tags = PackedStringArray("character")
+material = &"soft"
+pivot = Vector2(24, 48)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_7lcgs")])
+
+[sub_resource type="Resource" id="Resource_nc0us"]
+script = ExtResource("3_f12t1")
+
+[sub_resource type="Resource" id="Resource_lh2q6"]
+script = ExtResource("9_wgewx")
+texture = ExtResource("10_3iwun")
+id = &"core:box"
+tags = PackedStringArray("toy")
+material = &"wood"
+pivot = Vector2(56, 112)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_nc0us")])
+
+[sub_resource type="Resource" id="Resource_003di"]
+script = ExtResource("12_gyhhh")
+id = &"off"
+texture = ExtResource("13_8cnoj")
+
+[sub_resource type="Resource" id="Resource_81yej"]
+script = ExtResource("12_gyhhh")
+id = &"on"
+texture = ExtResource("14_2t13j")
+
+[sub_resource type="Resource" id="Resource_6okjd"]
+script = ExtResource("11_p7ulk")
+states = Array[ExtResource("12_gyhhh")]([SubResource("Resource_003di"), SubResource("Resource_81yej")])
+
+[sub_resource type="Resource" id="Resource_quvte"]
+script = ExtResource("9_wgewx")
+texture = ExtResource("13_8cnoj")
+id = &"core:lamp"
+tags = PackedStringArray("furniture")
+material = &"wood"
+pivot = Vector2(56, 232)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_6okjd")])
+
+[sub_resource type="Resource" id="Resource_3yuo5"]
+script = ExtResource("15_mbnlw")
+capacity = 4
+peek_columns = 2
+
+[sub_resource type="Resource" id="Resource_4r0hx"]
+script = ExtResource("9_wgewx")
+texture = ExtResource("16_d1ky5")
+id = &"core:chest"
+tags = PackedStringArray("furniture")
+material = &"wood"
+pivot = Vector2(112, 152)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_3yuo5")])
+
+[sub_resource type="Resource" id="Resource_5xl7h"]
+script = ExtResource("17_bk5et")
+segments = PackedVector2Array(-144, -190, 144, -190)
+
+[sub_resource type="Resource" id="Resource_s8fg5"]
+script = ExtResource("9_wgewx")
+texture = ExtResource("18_gp1c3")
+id = &"core:table"
+tags = PackedStringArray("furniture")
+material = &"wood"
+pivot = Vector2(160, 192)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_5xl7h")])
+
+[sub_resource type="Resource" id="Resource_wqr7p"]
+script = ExtResource("3_f12t1")
+
+[sub_resource type="Resource" id="Resource_xd5ly"]
+script = ExtResource("9_wgewx")
+texture = ExtResource("19_r3ksa")
+id = &"core:ball"
+tags = PackedStringArray("toy")
+material = &"soft"
+pivot = Vector2(48, 96)
+capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_wqr7p")])
+
+[sub_resource type="Resource" id="Resource_17q6v"]
+script = ExtResource("23_nny5c")
+seed_id = &"table"
+def = &"core:table"
+pos = Vector2(1500, 1060)
+
+[sub_resource type="Resource" id="Resource_oyt4b"]
+script = ExtResource("23_nny5c")
+seed_id = &"ball_on_table"
+def = &"core:ball"
+pos = Vector2(0, -190)
+parent_seed = &"table"
+slot = &"surface"
+
+[sub_resource type="Resource" id="Resource_05qa2"]
+script = ExtResource("23_nny5c")
+seed_id = &"lamp"
+def = &"core:lamp"
+pos = Vector2(600, 1060)
+props = {
+"state": "off"
+}
+
+[sub_resource type="Resource" id="Resource_8gnoy"]
+script = ExtResource("23_nny5c")
+seed_id = &"chest"
+def = &"core:chest"
+pos = Vector2(2100, 1060)
+
+[sub_resource type="Resource" id="Resource_alard"]
+script = ExtResource("23_nny5c")
+seed_id = &"box"
+def = &"core:box"
+pos = Vector2(1000, 1060)
+
+[sub_resource type="Resource" id="Resource_a14ol"]
+script = ExtResource("20_qn657")
+id = &"core:placeholder_room"
+size = Vector2(2560, 1440)
+background = ExtResource("21_f7qbd")
+floor_y = 1060.0
+seeds = Array[ExtResource("23_nny5c")]([SubResource("Resource_17q6v"), SubResource("Resource_oyt4b"), SubResource("Resource_05qa2"), SubResource("Resource_8gnoy"), SubResource("Resource_alard")])
+
+[resource]
+script = ExtResource("24_isicj")
+items = Array[ExtResource("9_wgewx")]([SubResource("Resource_lh2q6"), SubResource("Resource_quvte"), SubResource("Resource_4r0hx"), SubResource("Resource_s8fg5"), SubResource("Resource_xd5ly")])
+characters = Array[ExtResource("1_v2hj0")]([SubResource("Resource_n44bu")])
+rooms = Array[ExtResource("20_qn657")]([SubResource("Resource_a14ol")])

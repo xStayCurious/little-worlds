@@ -22,3 +22,13 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 
 | path | license | author | source | notes |
 |---|---|---|---|---|
+| assets/core/_placeholder/ball.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/box.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/chest.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/kid_eyes.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/kid_mouth.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/kid_part.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/lamp_off.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/lamp_on.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/room_bg.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
+| assets/core/_placeholder/table.svg | Original-Project | Claude (generated) | hand-written SVG | placeholder for T02/T03 content tests |
