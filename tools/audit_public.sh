@@ -8,7 +8,7 @@ cd "$(git rev-parse --show-toplevel)"
 findings=0
 report() { printf '  FINDING  %s\n' "$1"; findings=$((findings + 1)); }
 
-allowed_email_re='(noreply@anthropic\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com)'
+allowed_email_re='(noreply@anthropic\.com|noreply@github\.com|[0-9]+\+[A-Za-z0-9-]+@users\.noreply\.github\.com)'
 
 echo "1. Commit identities (all refs)"
 while read -r email; do
