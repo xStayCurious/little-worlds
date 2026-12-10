@@ -7,8 +7,9 @@
 [ext_resource type="Resource" path="res://content/core/sets/characters.tres" id="5_06h35"]
 [ext_resource type="Resource" path="res://content/core/sets/clothing.tres" id="6_ups1g"]
 [ext_resource type="Resource" path="res://content/core/sets/bedroom.tres" id="7_tnm02"]
+[ext_resource type="Resource" path="res://content/core/sets/garden.tres" id="8_garden"]
 
 [resource]
 script = ExtResource("1_55coo")
 id = &"core"
-sets = Array[ExtResource("2_ak1b0")]([ExtResource("3_7ugvi"), ExtResource("4_rqwvt"), ExtResource("5_06h35"), ExtResource("6_ups1g"), ExtResource("7_tnm02")])
+sets = Array[ExtResource("2_ak1b0")]([ExtResource("3_7ugvi"), ExtResource("4_rqwvt"), ExtResource("5_06h35"), ExtResource("6_ups1g"), ExtResource("7_tnm02"), ExtResource("8_garden")])

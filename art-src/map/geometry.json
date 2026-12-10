@@ -1,0 +1,79 @@
+{
+ "bush_round": [
+  "map/scenery",
+  150,
+  100,
+  75,
+  92.5
+ ],
+ "destination_glow": [
+  "map/markers",
+  560,
+  140,
+  280,
+  70
+ ],
+ "flower_patch": [
+  "map/scenery",
+  150,
+  70,
+  75,
+  62.5
+ ],
+ "garden_landmark": [
+  "map/landmarks",
+  460,
+  340,
+  230,
+  332.5
+ ],
+ "home_landmark": [
+  "map/landmarks",
+  460,
+  400,
+  230,
+  392.5
+ ],
+ "map_terrain": [
+  "map/terrain",
+  1920,
+  1080,
+  0,
+  0
+ ],
+ "path_home_garden": [
+  "map/paths",
+  620,
+  200,
+  0,
+  0
+ ],
+ "pin_here": [
+  "map/markers",
+  120,
+  160,
+  60,
+  154
+ ],
+ "rock": [
+  "map/scenery",
+  100,
+  64,
+  50,
+  58.5
+ ],
+ "tree_pine": [
+  "map/scenery",
+  150,
+  260,
+  75,
+  252.5
+ ],
+ "tree_round": [
+  "map/scenery",
+  170,
+  230,
+  85,
+  222.5
+ ]
+}

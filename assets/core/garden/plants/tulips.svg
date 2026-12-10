@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="170" viewBox="0 0 230 170">
+<path d="M40 90 Q40 120 90 160" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26 70 Q26 96 40 98 Q54 96 54 70 L47 58 L40 70 L33 58 Z" fill="#F27C6B" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 60 Q80 120 103 160" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 40 Q66 66 80 68 Q94 66 94 40 L87 28 L80 40 L73 28 Z" fill="#FFD15C" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120 80 Q120 120 116 160" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M106 60 Q106 86 120 88 Q134 86 134 60 L127 48 L120 60 L113 48 Z" fill="#B9A3E3" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M160 56 Q160 120 130 160" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M146 36 Q146 62 160 64 Q174 62 174 36 L167 24 L160 36 L153 24 Z" fill="#F27C6B" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M196 94 Q196 120 142 160" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M182 74 Q182 100 196 102 Q210 100 210 74 L203 62 L196 74 L189 62 Z" fill="#FFD15C" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 160 q20 -50 40 -20 M130 160 q30 -50 50 -20" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

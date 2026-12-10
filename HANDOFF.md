@@ -271,3 +271,15 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - The bedroom opens on a fresh world. Move toys, tap the curtains and lamp, or tap a filled toy box to return its most recent toy. The temporary return action keeps storage reversible until T12.
 - The gate passed 329 tests with a clean validator. Desktop smoke exercised mouse-to-touch, placement, toy return, and save/reopen. Run TM-INT-01 through TM-INT-06 and Android background/kill/reopen on hardware.
 - Continue with feedback (T09), character and outfit work (T10/T11), container peek (T12), the parent gate (T14), and the release slice (T15).
+
+---
+
+## 2026-12-09 · Claude (implementer) · World map art and garden content
+
+**State:** PR from `task/map-garden-assets` is open and not merged. Details in `.agents/tasks/MAP-GARDEN.md`.
+
+**Done:** playable `core:garden` room with surfaces, anchors, toggles, containers and draggable play objects; map art set (terrain, home and garden landmarks, path, scenery, markers); generators; tests; previews. Check: 343 passed, validator clean.
+
+**Next (Codex):** wire navigation. Use or replace the provisional garden `RoomExit`; add the matching exit in the bedroom; place the map assets. No destination ids or map coordinates were invented here.
+
+**Unverified:** device performance and touch play in the garden.

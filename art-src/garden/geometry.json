@@ -1,0 +1,149 @@
+{
+ "bench": [
+  "garden/furniture",
+  400,
+  240,
+  200,
+  234.5
+ ],
+ "bird_bath_off": [
+  "garden/furniture",
+  190,
+  300,
+  95,
+  294.5
+ ],
+ "bird_bath_on": [
+  "garden/furniture",
+  190,
+  300,
+  95,
+  294.5
+ ],
+ "bowl_food": [
+  "garden/toys",
+  110,
+  56,
+  55,
+  51.5
+ ],
+ "bowl_water": [
+  "garden/toys",
+  110,
+  56,
+  55,
+  51.5
+ ],
+ "bucket": [
+  "garden/toys",
+  130,
+  130,
+  65,
+  122.5
+ ],
+ "bush": [
+  "garden/plants",
+  330,
+  220,
+  165,
+  212.5
+ ],
+ "doghouse": [
+  "garden/furniture",
+  340,
+  280,
+  170,
+  274.5
+ ],
+ "garden_bg": [
+  "garden/rooms",
+  3200,
+  1440,
+  0,
+  0
+ ],
+ "garden_lantern_off": [
+  "garden/furniture",
+  120,
+  340,
+  60,
+  334.5
+ ],
+ "garden_lantern_on": [
+  "garden/furniture",
+  120,
+  340,
+  60,
+  334.5
+ ],
+ "gnome": [
+  "garden/toys",
+  110,
+  170,
+  55,
+  162.5
+ ],
+ "picnic_table": [
+  "garden/furniture",
+  480,
+  300,
+  240,
+  294.5
+ ],
+ "planter_box": [
+  "garden/furniture",
+  380,
+  170,
+  190,
+  162.5
+ ],
+ "pot_red": [
+  "garden/toys",
+  100,
+  140,
+  50,
+  132.5
+ ],
+ "pot_yellow": [
+  "garden/toys",
+  100,
+  140,
+  50,
+  132.5
+ ],
+ "spade": [
+  "garden/toys",
+  170,
+  70,
+  85,
+  62.5
+ ],
+ "sunflowers": [
+  "garden/plants",
+  280,
+  400,
+  140,
+  394.5
+ ],
+ "tulips": [
+  "garden/plants",
+  230,
+  170,
+  115,
+  162.5
+ ],
+ "watering_can": [
+  "garden/toys",
+  170,
+  130,
+  78,
+  122.5
+ ],
+ "wheelbarrow": [
+  "garden/toys",
+  290,
+  170,
+  150,
+  164.5
+ ]
+}
