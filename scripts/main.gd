@@ -16,6 +16,7 @@ func _ready() -> void:
 	if Content.registry.get_room(room_id) == null:
 		room_id = BEDROOM if Content.registry.get_room(BEDROOM) != null else PLACEHOLDER
 	World.commands.set_active_room(room_id)
+	CharacterView.register(_room)
 	_room.build(room_id)
 
 	_room.register_tap_handler(StatefulCap, _tap_state)

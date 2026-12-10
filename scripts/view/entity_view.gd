@@ -31,6 +31,10 @@ func def() -> EntityDef:
 	return _def
 
 
+func committed_room_position() -> Vector2:
+	return RoomGeometry.room_position(commands.state, uid)
+
+
 func is_lifted() -> bool:
 	return _lifted
 

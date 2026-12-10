@@ -18,7 +18,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T08 | Touch, drag and drop | done (merged) | implementer / Codex | PR #9 |
 | T08b | Walking skeleton (first playable APK) | done (owner played on Android) | implementer / Codex | task/T08b-walking-skeleton |
 | T09 | Feedback service and SFX | deferred | — | — |
-| T10 | Character rig and animation | in-review | Claude / integration by Codex | PR #14 |
+| T10 | Character rig and animation | done (PR #14) | Claude / integration by Codex | PR #14 |
 | T11 | Clothing and equipment | waiting | — | — |
 | T12 | Container peek | waiting | — | — |
 | T13 | Bedroom content and art | done (merged) | implementer / Claude | PR #11 |
@@ -49,3 +49,5 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Codex (orchestrator) · Integrated T13, T05 and T08 after green exact-head checks. T05 addresses both save-loss reports in PR #8. PR #12 records the standing integration policy.
 - 2026-12-09 · Codex (implementer) · T08b boots the bedroom, routes mouse/touch play, returns toys from storage, and hydrates saves. Desktop save/reopen smoke passed. Physical Android playtest is pending.
 - 2026-12-09 · Owner and Codex · Product direction revised. T16 and T17 are the active milestone. T08b was installed and played by the owner on Android.
+- 2026-12-09 · Claude (implementer) · T10 on `task/T10-characters`: shared cutout rig, palette shader, 7 poses, 4 expressions, two characters, seated/lying/held/tap behaviour, 22 tests; the bedroom now seeds both kids. Previews in `.agents/previews/T10/`. Not merged (Codex integrates).
+- 2026-12-09 · Codex · Verified T10 upgrades pre-character bedroom saves by adding exactly two unseen seeds while preserving placements, payloads and character identity.

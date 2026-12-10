@@ -131,6 +131,8 @@ def build_room():
     seed("duck", "rubber_duck", (90, -53), "shelf", "surface")
     seed("blocks", "blocks", (1560, FLOOR_Y))
     seed("ball", "beach_ball", (1780, FLOOR_Y))
+    seed("juniper", "juniper", (1900, FLOOR_Y))   # characters (T10), standing between the blocks and the wardrobe
+    seed("theo", "theo", (2060, FLOOR_Y))
     return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": "Vector2(2560, 1440)", "background": d.tex("rooms", "bedroom_bg"),
                                  "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds)})
 
