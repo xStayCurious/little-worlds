@@ -34,13 +34,13 @@ segments = PackedVector2Array(-40, -237, 200, -237, -170, -275, -60, -275)
 [sub_resource type="Resource" id="R2"]
 script = ExtResource("2_anchor_spec")
 id = &"sit"
-pos = Vector2(150, -237)
+pos = Vector2(170, -237)
 pose = &"sit"
 
 [sub_resource type="Resource" id="R3"]
 script = ExtResource("2_anchor_spec")
 id = &"lie"
-pos = Vector2(-40, -237)
+pos = Vector2(-20, -237)
 pose = &"lie"
 
 [sub_resource type="Resource" id="R4"]

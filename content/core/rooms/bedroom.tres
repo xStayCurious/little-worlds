@@ -58,7 +58,7 @@ slot = &"surface"
 script = ExtResource("1_entity_seed")
 seed_id = &"car"
 def = &"core:toy_car"
-pos = Vector2(130, -237)
+pos = Vector2(50, -237)
 parent_seed = &"bed"
 slot = &"surface"
 

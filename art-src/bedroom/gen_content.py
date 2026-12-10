@@ -90,7 +90,7 @@ def build_set():
     # Mattress top outer edge is 237 px above the pivot; the pillow top 275 px.
     item("bed", "bed", "furniture", "bed", ["furniture"], "wood", [
         surf(-40, -237, 200, -237, -170, -275, -60, -275),
-        anchors(("sit", (150, -237), "sit"), ("lie", (-40, -237), "lie"))])
+        anchors(("sit", (170, -237), "sit"), ("lie", (-20, -237), "lie"))])
     item("wardrobe", "wardrobe", "furniture", "wardrobe", ["furniture"], "wood", [container(8, "clothing")])
     item("toy_box", "toy_box", "furniture", "toy_box", ["furniture"], "wood", [container(8, "toy")])
     item("shelf", "shelf", "furniture", "shelf", ["furniture"], "wood", [surf(-176, -53, 176, -53)])
@@ -126,7 +126,7 @@ def build_room():
     seed("lamp", "bedside_lamp", (985, FLOOR_Y), props={"state": "off"})
     seed("toy_box", "toy_box", (1260, FLOOR_Y))
     seed("teddy", "teddy", (-115, -275), "bed", "surface")
-    seed("car", "toy_car", (130, -237), "bed", "surface")
+    seed("car", "toy_car", (50, -237), "bed", "surface")
     seed("book", "book", (-80, -53), "shelf", "surface")
     seed("duck", "rubber_duck", (90, -53), "shelf", "surface")
     seed("blocks", "blocks", (1560, FLOOR_Y))
