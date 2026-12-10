@@ -149,7 +149,7 @@ func _advance(finger: int, screen: Vector2) -> void:
 			room.pan_by(delta)
 	elif room.entity_hitbox(touch.uid).has_point(touch.room_start) and _can_lift(touch.uid):
 		var view: EntityView = room.view_for(touch.uid)
-		touch.grab_offset = touch.room_start - RoomGeometry.room_position(room.commands.state, touch.uid)
+		touch.grab_offset = touch.room_start - view.committed_room_position()
 		touch.view = view
 		touch.holding = true
 		room.lift_view(touch.uid)

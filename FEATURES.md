@@ -10,9 +10,9 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | done |
 | F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | in-progress |
 | F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | planned |
-| F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | planned |
-| F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | planned |
-| F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | planned |
+| F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | done |
+| F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | done |
+| F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | done |
 | F-10 | Dress characters across head/top/bottom/feet slots; swap and remove | Clothing | 1 | T11 | planned |
 | F-11 | Characters hold a small item in hand | Clothing/Equip | 1 (stretch) | T11 | deferred |
 | F-12 | Moving furniture carries the characters and items on it | World | 1 | T04/T07 | planned |
