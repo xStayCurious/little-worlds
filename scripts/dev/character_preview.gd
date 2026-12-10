@@ -19,7 +19,7 @@ func _ready() -> void:
 			break
 	_view.build(_room)
 	World.commands.set_active_room(_room)
-	var x: float = 1000.0
+	var x: float = 1860.0
 	for def_id: StringName in [&"core:juniper", &"core:theo"]:
 		_kids.append(World.commands.spawn(def_id, _room, Vector2(x, Content.get_room(_room).floor_y)))
 		x += 220.0
@@ -38,7 +38,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match key.keycode:
 		KEY_1:
 			for uid: int in _kids:
-				World.commands.detach(uid, Vector2(1000.0 + 220.0 * _kids.find(uid), Content.get_room(_room).floor_y))
+				World.commands.detach(uid, Vector2(1860.0 + 220.0 * _kids.find(uid), Content.get_room(_room).floor_y))
 		KEY_2:
 			World.commands.attach(_kids[0], _bed(), &"sit")
 		KEY_3:
