@@ -7,65 +7,47 @@
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_entity_seed")
-seed_id = &"tulips"
-def = &"core:tulips"
-pos = Vector2(560, 1180)
+seed_id = &"sunflowers"
+def = &"core:sunflowers"
+pos = Vector2(900, 1060)
 
 [sub_resource type="Resource" id="R2"]
 script = ExtResource("1_entity_seed")
-seed_id = &"sunflowers"
-def = &"core:sunflowers"
-pos = Vector2(1110, 1180)
-
-[sub_resource type="Resource" id="R3"]
-script = ExtResource("1_entity_seed")
-seed_id = &"bush"
-def = &"core:bush"
-pos = Vector2(3040, 1180)
-
-[sub_resource type="Resource" id="R4"]
-script = ExtResource("1_entity_seed")
-seed_id = &"bench"
-def = &"core:bench"
-pos = Vector2(900, 1180)
-
-[sub_resource type="Resource" id="R5"]
-script = ExtResource("1_entity_seed")
-seed_id = &"lantern"
-def = &"core:garden_lantern"
-pos = Vector2(1200, 1180)
-props = {
-"state": "off"
-}
-
-[sub_resource type="Resource" id="R6"]
-script = ExtResource("1_entity_seed")
-seed_id = &"planter"
-def = &"core:planter_box"
-pos = Vector2(1450, 1180)
-
-[sub_resource type="Resource" id="R7"]
-script = ExtResource("1_entity_seed")
-seed_id = &"picnic_table"
-def = &"core:picnic_table"
-pos = Vector2(1960, 1180)
-
-[sub_resource type="Resource" id="R8"]
-script = ExtResource("1_entity_seed")
 seed_id = &"bird_bath"
 def = &"core:bird_bath"
-pos = Vector2(2330, 1180)
+pos = Vector2(350, 1060)
 props = {
 "state": "on"
 }
 
-[sub_resource type="Resource" id="R9"]
+[sub_resource type="Resource" id="R3"]
 script = ExtResource("1_entity_seed")
-seed_id = &"doghouse"
-def = &"core:doghouse"
-pos = Vector2(2680, 1180)
+seed_id = &"bench"
+def = &"core:bench"
+pos = Vector2(680, 1060)
 
-[sub_resource type="Resource" id="R10"]
+[sub_resource type="Resource" id="R4"]
+script = ExtResource("1_entity_seed")
+seed_id = &"lantern"
+def = &"core:garden_lantern"
+pos = Vector2(1000, 1060)
+props = {
+"state": "off"
+}
+
+[sub_resource type="Resource" id="R5"]
+script = ExtResource("1_entity_seed")
+seed_id = &"planter"
+def = &"core:planter_box"
+pos = Vector2(1220, 1060)
+
+[sub_resource type="Resource" id="R6"]
+script = ExtResource("1_entity_seed")
+seed_id = &"picnic_table"
+def = &"core:picnic_table"
+pos = Vector2(2090, 1060)
+
+[sub_resource type="Resource" id="R7"]
 script = ExtResource("1_entity_seed")
 seed_id = &"pot_red"
 def = &"core:pot_red"
@@ -73,7 +55,7 @@ pos = Vector2(-70, -141)
 parent_seed = &"planter"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R11"]
+[sub_resource type="Resource" id="R8"]
 script = ExtResource("1_entity_seed")
 seed_id = &"pot_yellow"
 def = &"core:pot_yellow"
@@ -81,7 +63,7 @@ pos = Vector2(60, -141)
 parent_seed = &"planter"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R12"]
+[sub_resource type="Resource" id="R9"]
 script = ExtResource("1_entity_seed")
 seed_id = &"gnome"
 def = &"core:gnome"
@@ -89,7 +71,7 @@ pos = Vector2(110, -131)
 parent_seed = &"bench"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R13"]
+[sub_resource type="Resource" id="R10"]
 script = ExtResource("1_entity_seed")
 seed_id = &"watering_can"
 def = &"core:watering_can"
@@ -97,55 +79,49 @@ pos = Vector2(-100, -233)
 parent_seed = &"picnic_table"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R14"]
+[sub_resource type="Resource" id="R11"]
 script = ExtResource("1_entity_seed")
-seed_id = &"beach_ball"
-def = &"core:beach_ball"
+seed_id = &"garden_ball"
+def = &"core:garden_ball"
 pos = Vector2(80, -233)
 parent_seed = &"picnic_table"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R15"]
+[sub_resource type="Resource" id="R12"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bucket"
 def = &"core:bucket"
-pos = Vector2(700, 1180)
+pos = Vector2(1480, 1060)
 
-[sub_resource type="Resource" id="R16"]
-script = ExtResource("1_entity_seed")
-seed_id = &"spade"
-def = &"core:spade"
-pos = Vector2(1830, 1180)
-
-[sub_resource type="Resource" id="R17"]
+[sub_resource type="Resource" id="R13"]
 script = ExtResource("1_entity_seed")
 seed_id = &"wheelbarrow"
 def = &"core:wheelbarrow"
-pos = Vector2(2990, 1180)
+pos = Vector2(1740, 1060)
 
-[sub_resource type="Resource" id="R18"]
+[sub_resource type="Resource" id="R14"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bowl_food"
 def = &"core:bowl_food"
-pos = Vector2(2560, 1180)
+pos = Vector2(520, 1060)
 
-[sub_resource type="Resource" id="R19"]
+[sub_resource type="Resource" id="R15"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bowl_water"
 def = &"core:bowl_water"
-pos = Vector2(2790, 1180)
+pos = Vector2(410, 1060)
 
-[sub_resource type="Resource" id="R20"]
+[sub_resource type="Resource" id="R16"]
 script = ExtResource("2_room_exit")
-rect = Rect2(250, 500, 320, 700)
+rect = Rect2(35, 575, 180, 180)
 to = &"core:bedroom"
-arrive = Vector2(1100, 1180)
+arrive = Vector2(2350, 720)
 
 [resource]
 script = ExtResource("4_room_def")
 id = &"core:garden"
-size = Vector2(3200, 1440)
+size = Vector2(2560, 1440)
 background = ExtResource("3_garden_bg")
-floor_y = 1180.0
-seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15"), SubResource("R16"), SubResource("R17"), SubResource("R18"), SubResource("R19")])
-exits = Array[ExtResource("2_room_exit")]([SubResource("R20")])
+floor_y = 1060.0
+seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15")])
+exits = Array[ExtResource("2_room_exit")]([SubResource("R16")])

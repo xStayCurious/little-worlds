@@ -3,17 +3,27 @@ extends TestCase
 ## world, surfaces and anchors line up with the art, and the way back to the house exists.
 
 const ROOM: StringName = &"core:garden"
-const FURNITURE: Array[StringName] = [&"core:bench", &"core:picnic_table", &"core:planter_box", &"core:bird_bath", &"core:garden_lantern", &"core:doghouse"]
-const SCENERY: Array[StringName] = [&"core:sunflowers", &"core:tulips", &"core:bush"]
-const PLAY: Array[StringName] = [&"core:watering_can", &"core:bucket", &"core:spade", &"core:pot_red", &"core:pot_yellow", &"core:gnome", &"core:wheelbarrow", &"core:bowl_food", &"core:bowl_water"]
+const FURNITURE: Array[StringName] = [&"core:bench", &"core:picnic_table", &"core:planter_box", &"core:bird_bath", &"core:garden_lantern"]
+const SCENERY: Array[StringName] = [&"core:sunflowers"]
+const PLAY: Array[StringName] = [&"core:watering_can", &"core:bucket", &"core:pot_red", &"core:pot_yellow", &"core:garden_ball", &"core:gnome", &"core:wheelbarrow", &"core:bowl_food", &"core:bowl_water"]
 
 var _registry: ContentRegistry
 
 
 func _reg() -> ContentRegistry:
 	if _registry == null:
+		# The garden set is registered in pack.tres by the integration task. Until then (and after), build the index with it
+		# present exactly once, so this test does not depend on that shared edit.
+		var index: ContentIndex = (load("res://content/index.tres") as ContentIndex).duplicate()
+		var pack: PackManifest = index.packs[0].duplicate()
+		var garden: DefSet = load("res://content/core/sets/garden.tres") as DefSet
+		var sets: Array[DefSet] = pack.sets.duplicate()
+		if not sets.has(garden):
+			sets.append(garden)
+		pack.sets = sets
+		index.packs = [pack]
 		_registry = ContentRegistry.new()
-		_registry.load_index(load("res://content/index.tres") as ContentIndex)
+		_registry.load_index(index)
 	return _registry
 
 
@@ -37,16 +47,16 @@ func test_content_is_valid_and_defs_resolve() -> void:
 
 func test_room_shape_and_the_way_home() -> void:
 	var room: RoomDef = _room()
-	assert_eq(room.size, Vector2(3200, 1440))
-	assert_eq(room.floor_y, 1180.0)
+	assert_eq(room.size, Vector2(2560, 1440))
+	assert_eq(room.floor_y, 1060.0)
 	assert_eq(room.background.get_size(), room.size, "background matches the room")
 	assert_eq(room.validate(), PackedStringArray())
 	assert_eq(room.exits.size(), 1, "one transition back to the house")
 	var exit: RoomExit = room.exits[0]
 	assert_eq(exit.to, &"core:bedroom")
-	assert_true(Rect2(Vector2.ZERO, room.size).encloses(exit.rect), "exit lies inside the room")
-	assert_true(exit.rect.end.x < 700.0, "the door is at the house end (left)")
-	assert_eq(exit.rect.end.y >= room.floor_y, true, "the exit reaches the ground")
+	assert_eq(exit.rect, Rect2(35, 575, 180, 180), "the C10 exit pad")
+	assert_eq(exit.arrive, Vector2(2350, 720), "frames the bedroom's far right")
+	assert_eq(exit.validate(), PackedStringArray())
 
 
 func test_every_seed_resolves_and_every_parent_exists() -> void:
@@ -67,7 +77,7 @@ func test_capabilities_per_def() -> void:
 	assert_eq(anchors.anchors.size(), 2, "bench seats two")
 	for a: AnchorSpec in anchors.anchors:
 		assert_eq(a.pose, &"sit")
-	for id: StringName in [&"core:bench", &"core:picnic_table", &"core:planter_box", &"core:doghouse"]:
+	for id: StringName in [&"core:bench", &"core:picnic_table", &"core:planter_box"]:
 		assert_not_null(_reg().get_cap(_reg().get_def(id), SurfaceCap), "%s has a surface" % id)
 	for id: StringName in FURNITURE + SCENERY:
 		assert_null(_reg().get_cap(_reg().get_def(id), DraggableCap), "%s stays put" % id)
@@ -115,13 +125,17 @@ func test_resting_objects_touch_their_parent_surface() -> void:
 	assert_eq(resting, 5, "two pots, a gnome, a watering can and a ball")
 
 
-func test_ground_items_stand_on_the_lawn_line_inside_the_room() -> void:
+func test_ground_items_stand_on_the_lawn_inside_the_room_and_clear_of_the_door() -> void:
 	var room: RoomDef = _room()
+	var pad: Rect2 = (room.exits[0] as RoomExit).rect
 	for e: EntityState in _seeded().entities.values():
-		if e.parent_uid == 0:
-			assert_eq(e.pos.y, room.floor_y, "%s stands on floor_y" % e.seed_id)
-			assert_true(e.pos.x > 0.0 and e.pos.x < room.size.x, "%s is inside the room" % e.seed_id)
-			assert_false(e.pos.x > 290.0 and e.pos.x < 510.0, "%s keeps the door and steps clear" % e.seed_id)
+		if e.parent_uid != 0:
+			continue
+		assert_eq(e.pos.y, room.floor_y, "%s stands on floor_y" % e.seed_id)
+		var def: ItemDef = _reg().get_def(e.def_id) as ItemDef
+		var left: float = e.pos.x - def.pivot.x
+		var right: float = left + def.texture.get_size().x
+		assert_true(left > pad.end.x and right < room.size.x, "%s is inside the room and clear of the door pad" % e.seed_id)
 
 
 func test_default_states_are_valid() -> void:
@@ -138,13 +152,11 @@ func test_default_states_are_valid() -> void:
 
 
 func test_space_left_for_pets() -> void:
-	# A future pet needs open ground, a home and bowls: the doghouse and both bowls exist and the lawn is not fully blocked.
-	var seeds: Dictionary = {}
+	# A future pet needs bowls and open lawn: both bowls exist and the lawn between furniture is not walled off.
+	var ids: Array[StringName] = []
 	for s: EntitySeed in _room().seeds:
-		seeds[s.seed_id] = s
-	for id: StringName in [&"doghouse", &"bowl_food", &"bowl_water"]:
-		assert_true(seeds.has(id), String(id))
-	assert_true((seeds[&"bowl_water"] as EntitySeed).pos.x > (seeds[&"doghouse"] as EntitySeed).pos.x, "bowls sit by the doghouse")
+		ids.append(s.seed_id)
+	assert_true(ids.has(&"bowl_food") and ids.has(&"bowl_water"))
 
 
 func test_art_licenses_are_registered() -> void:

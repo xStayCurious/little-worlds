@@ -10,8 +10,10 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GEO = json.load(open(os.path.join(HERE, "geometry.json")))
-ROOM_ID, FLOOR_Y = "core:garden", 1180.0
-ROOM_SIZE = (3200, 1440)
+ROOM_ID, FLOOR_Y = "core:garden", 1060.0
+ROOM_SIZE = (2560, 1440)
+EXIT_PAD = (35, 575, 180, 180)   # CONTRACTS C10: the door home; arrival frames the bedroom at (2350, 720)
+BEDROOM_ARRIVE = (2350, 720)
 
 
 def vec(p):
@@ -87,17 +89,14 @@ def build_set():
     item("planter_box", "furniture", ["furniture"], "wood", [surf(-160, -141, 160, -141)])
     item("bird_bath", "furniture", ["furniture"], "soft", [stateful(("off", "bird_bath_off"), ("on", "bird_bath_on"), "furniture")], tex="bird_bath_off")
     item("garden_lantern", "furniture", ["furniture"], "wood", [stateful(("off", "garden_lantern_off"), ("on", "garden_lantern_on"), "furniture")], tex="garden_lantern_off")
-    item("doghouse", "furniture", ["furniture"], "wood", [surf(-130, -233, 130, -233)])
     # Scenery (no capabilities: it only decorates)
     item("sunflowers", "plants", ["plant"], "soft", [])
-    item("tulips", "plants", ["plant"], "soft", [])
-    item("bush", "plants", ["plant"], "soft", [])
     # Play objects
     item("watering_can", "toys", ["toy"], "plastic", [drag()])
     item("bucket", "toys", ["toy"], "plastic", [drag(), container(6)])
-    item("spade", "toys", ["toy"], "metal", [drag()])
     item("pot_red", "toys", ["toy", "plant"], "plastic", [drag()])
     item("pot_yellow", "toys", ["toy", "plant"], "plastic", [drag()])
+    item("garden_ball", "toys", ["toy"], "plastic", [drag()])
     item("gnome", "toys", ["toy"], "plastic", [drag()])
     item("wheelbarrow", "toys", ["toy"], "metal", [drag(True), container(6)])
     item("bowl_food", "toys", ["toy", "pet"], "plastic", [drag()])
@@ -117,29 +116,24 @@ def build_room():
             f["props"] = "{\n%s\n}" % ",\n".join('"%s": "%s"' % kv for kv in props.items())
         seeds.append(d.add("entity_seed", **f))
 
-    # Back to front: scenery, furniture, then play objects (later seeds draw on top).
-    seed("tulips", "tulips", (560, FLOOR_Y))
-    seed("sunflowers", "sunflowers", (1110, FLOOR_Y))
-    seed("bush", "bush", (3040, FLOOR_Y))
-    seed("bench", "bench", (900, FLOOR_Y))
-    seed("lantern", "garden_lantern", (1200, FLOOR_Y), props={"state": "off"})
-    seed("planter", "planter_box", (1450, FLOOR_Y))
-    seed("picnic_table", "picnic_table", (1960, FLOOR_Y))
-    seed("bird_bath", "bird_bath", (2330, FLOOR_Y), props={"state": "on"})
-    seed("doghouse", "doghouse", (2680, FLOOR_Y))
+    # Back to front (later seeds draw on top). Centre x of each item; floor items stand on floor_y.
+    seed("sunflowers", "sunflowers", (900, FLOOR_Y))
+    seed("bird_bath", "bird_bath", (350, FLOOR_Y), props={"state": "on"})
+    seed("bench", "bench", (680, FLOOR_Y))
+    seed("lantern", "garden_lantern", (1000, FLOOR_Y), props={"state": "off"})
+    seed("planter", "planter_box", (1220, FLOOR_Y))
+    seed("picnic_table", "picnic_table", (2090, FLOOR_Y))
     seed("pot_red", "pot_red", (-70, -141), "planter", "surface")
     seed("pot_yellow", "pot_yellow", (60, -141), "planter", "surface")
     seed("gnome", "gnome", (110, -131), "bench", "surface")
     seed("watering_can", "watering_can", (-100, -233), "picnic_table", "surface")
-    seed("beach_ball", "beach_ball", (80, -233), "picnic_table", "surface")
-    seed("bucket", "bucket", (700, FLOOR_Y))
-    seed("spade", "spade", (1830, FLOOR_Y))
-    seed("wheelbarrow", "wheelbarrow", (2990, FLOOR_Y))
-    seed("bowl_food", "bowl_food", (2560, FLOOR_Y))
-    seed("bowl_water", "bowl_water", (2790, FLOOR_Y))
-    # Provisional transition back to the house: the door and its steps (existing RoomExit schema; arrive is a
-    # free floor spot in the bedroom). The navigation task owns the real behaviour and may replace this.
-    door = d.add("room_exit", rect="Rect2(250, 500, 320, 700)", to='&"core:bedroom"', arrive=vec((1100, FLOOR_Y)))
+    seed("garden_ball", "garden_ball", (80, -233), "picnic_table", "surface")
+    seed("bucket", "bucket", (1480, FLOOR_Y))
+    seed("wheelbarrow", "wheelbarrow", (1740, FLOOR_Y))
+    seed("bowl_food", "bowl_food", (520, FLOOR_Y))
+    seed("bowl_water", "bowl_water", (410, FLOOR_Y))
+    # The way home (CONTRACTS C10): the door pad at the left; arrive frames the bedroom's far right.
+    door = d.add("room_exit", rect="Rect2(%d, %d, %d, %d)" % EXIT_PAD, to='&"core:bedroom"', arrive=vec(BEDROOM_ARRIVE))
     return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": vec(ROOM_SIZE), "background": d.tex("rooms", "garden_bg"),
                                  "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds), "exits": arr(d, "room_exit", [door])})
 

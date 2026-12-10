@@ -285,12 +285,12 @@
 
 ---
 
-## 2026-12-09 · Claude (implementer) · World map art and garden content
+## 2026-12-09 · Claude (implementer) · T17 garden content and navigation art
 
-**State:** PR from `task/map-garden-assets` is open and not merged. Details in `.agents/tasks/MAP-GARDEN.md`.
+**State:** PR from `task/T17-garden-map` is open, not merged. Details in `.agents/tasks/T17-garden-map.md`.
 
-**Done:** playable `core:garden` room with surfaces, anchors, toggles, containers and draggable play objects; map art set (terrain, home and garden landmarks, path, scenery, markers); generators; tests; previews. Check: 343 passed, validator clean.
+**Done:** `core:garden` (2560x1440, floor 1060) with the C10 exit pad and arrival; 18 SVGs; `assets/core/navigation/` with `world_map`, `bedroom`, `garden`, `map_button` and a scenery kit; generators; tests. With the garden set temporarily registered: 345 passed, validator clean.
 
-**Next (Codex):** wire navigation. Use or replace the provisional garden `RoomExit`; add the matching exit in the bedroom; place the map assets. No destination ids or map coordinates were invented here.
+**Next (Codex):** register `content/core/sets/garden.tres` in `pack.tres` (this PR's CI fails only on that until you do; bump the set count assertion in `test_content_registry.gd`), add the bedroom's reciprocal exit, build the map screen.
 
-**Unverified:** device performance and touch play in the garden.
+**Unverified:** device touch and performance; hand-played drag in the garden.

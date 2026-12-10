@@ -41,23 +41,16 @@
   65,
   122.5
  ],
- "bush": [
-  "garden/plants",
-  330,
-  220,
-  165,
-  212.5
- ],
- "doghouse": [
-  "garden/furniture",
-  340,
-  280,
-  170,
-  274.5
+ "garden_ball": [
+  "garden/toys",
+  96,
+  96,
+  48,
+  90.5
  ],
  "garden_bg": [
   "garden/rooms",
-  3200,
+  2560,
   1440,
   0,
   0
@@ -111,26 +104,12 @@
   50,
   132.5
  ],
- "spade": [
-  "garden/toys",
-  170,
-  70,
-  85,
-  62.5
- ],
  "sunflowers": [
   "garden/plants",
   280,
   400,
   140,
   394.5
- ],
- "tulips": [
-  "garden/plants",
-  230,
-  170,
-  115,
-  162.5
  ],
  "watering_can": [
   "garden/toys",

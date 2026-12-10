@@ -14,24 +14,21 @@
 [ext_resource type="Script" path="res://scripts/content/stateful_cap.gd" id="12_stateful_cap"]
 [ext_resource type="Texture2D" path="res://assets/core/garden/furniture/garden_lantern_off.svg" id="13_garden_lantern_off"]
 [ext_resource type="Texture2D" path="res://assets/core/garden/furniture/garden_lantern_on.svg" id="14_garden_lantern_on"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/furniture/doghouse.svg" id="15_doghouse"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/plants/sunflowers.svg" id="16_sunflowers"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/plants/tulips.svg" id="17_tulips"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/plants/bush.svg" id="18_bush"]
-[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="19_draggable_cap"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/watering_can.svg" id="20_watering_can"]
-[ext_resource type="Script" path="res://scripts/content/container_cap.gd" id="21_container_cap"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bucket.svg" id="22_bucket"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/spade.svg" id="23_spade"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/pot_red.svg" id="24_pot_red"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/pot_yellow.svg" id="25_pot_yellow"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/gnome.svg" id="26_gnome"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/wheelbarrow.svg" id="27_wheelbarrow"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_food.svg" id="28_bowl_food"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_water.svg" id="29_bowl_water"]
-[ext_resource type="Resource" path="res://content/core/rooms/garden.tres" id="30_garden"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="31_room_def"]
-[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="32_def_set"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/plants/sunflowers.svg" id="15_sunflowers"]
+[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="16_draggable_cap"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/watering_can.svg" id="17_watering_can"]
+[ext_resource type="Script" path="res://scripts/content/container_cap.gd" id="18_container_cap"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bucket.svg" id="19_bucket"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/pot_red.svg" id="20_pot_red"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/pot_yellow.svg" id="21_pot_yellow"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/garden_ball.svg" id="22_garden_ball"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/gnome.svg" id="23_gnome"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/wheelbarrow.svg" id="24_wheelbarrow"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_food.svg" id="25_bowl_food"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_water.svg" id="26_bowl_water"]
+[ext_resource type="Resource" path="res://content/core/rooms/garden.tres" id="27_garden"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="28_room_def"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="29_def_set"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_surface_cap")
@@ -135,167 +132,136 @@ pivot = Vector2(60, 334.5)
 capabilities = Array[ExtResource("5_capability")]([SubResource("R16")])
 
 [sub_resource type="Resource" id="R18"]
-script = ExtResource("1_surface_cap")
-segments = PackedVector2Array(-130, -233, 130, -233)
-
-[sub_resource type="Resource" id="R19"]
 script = ExtResource("6_item_def")
-texture = ExtResource("15_doghouse")
-id = &"core:doghouse"
-tags = PackedStringArray("furniture")
-material = &"wood"
-pivot = Vector2(170, 274.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R18")])
-
-[sub_resource type="Resource" id="R20"]
-script = ExtResource("6_item_def")
-texture = ExtResource("16_sunflowers")
+texture = ExtResource("15_sunflowers")
 id = &"core:sunflowers"
 tags = PackedStringArray("plant")
 material = &"soft"
 pivot = Vector2(140, 394.5)
 capabilities = Array[ExtResource("5_capability")]([])
 
-[sub_resource type="Resource" id="R21"]
-script = ExtResource("6_item_def")
-texture = ExtResource("17_tulips")
-id = &"core:tulips"
-tags = PackedStringArray("plant")
-material = &"soft"
-pivot = Vector2(115, 162.5)
-capabilities = Array[ExtResource("5_capability")]([])
+[sub_resource type="Resource" id="R19"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R22"]
+[sub_resource type="Resource" id="R20"]
 script = ExtResource("6_item_def")
-texture = ExtResource("18_bush")
-id = &"core:bush"
-tags = PackedStringArray("plant")
-material = &"soft"
-pivot = Vector2(165, 212.5)
-capabilities = Array[ExtResource("5_capability")]([])
-
-[sub_resource type="Resource" id="R23"]
-script = ExtResource("19_draggable_cap")
-
-[sub_resource type="Resource" id="R24"]
-script = ExtResource("6_item_def")
-texture = ExtResource("20_watering_can")
+texture = ExtResource("17_watering_can")
 id = &"core:watering_can"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(78, 122.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R23")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R19")])
 
-[sub_resource type="Resource" id="R25"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R21"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R26"]
-script = ExtResource("21_container_cap")
+[sub_resource type="Resource" id="R22"]
+script = ExtResource("18_container_cap")
 capacity = 6
 accepts_tags = PackedStringArray("toy")
 peek_columns = 3
 
-[sub_resource type="Resource" id="R27"]
+[sub_resource type="Resource" id="R23"]
 script = ExtResource("6_item_def")
-texture = ExtResource("22_bucket")
+texture = ExtResource("19_bucket")
 id = &"core:bucket"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(65, 122.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R25"), SubResource("R26")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R21"), SubResource("R22")])
 
-[sub_resource type="Resource" id="R28"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R24"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R29"]
+[sub_resource type="Resource" id="R25"]
 script = ExtResource("6_item_def")
-texture = ExtResource("23_spade")
-id = &"core:spade"
-tags = PackedStringArray("toy")
-material = &"metal"
-pivot = Vector2(85, 62.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R28")])
-
-[sub_resource type="Resource" id="R30"]
-script = ExtResource("19_draggable_cap")
-
-[sub_resource type="Resource" id="R31"]
-script = ExtResource("6_item_def")
-texture = ExtResource("24_pot_red")
+texture = ExtResource("20_pot_red")
 id = &"core:pot_red"
 tags = PackedStringArray("toy", "plant")
 material = &"plastic"
 pivot = Vector2(50, 132.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R30")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R24")])
 
-[sub_resource type="Resource" id="R32"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R26"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R33"]
+[sub_resource type="Resource" id="R27"]
 script = ExtResource("6_item_def")
-texture = ExtResource("25_pot_yellow")
+texture = ExtResource("21_pot_yellow")
 id = &"core:pot_yellow"
 tags = PackedStringArray("toy", "plant")
 material = &"plastic"
 pivot = Vector2(50, 132.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R32")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R26")])
 
-[sub_resource type="Resource" id="R34"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R28"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R35"]
+[sub_resource type="Resource" id="R29"]
 script = ExtResource("6_item_def")
-texture = ExtResource("26_gnome")
+texture = ExtResource("22_garden_ball")
+id = &"core:garden_ball"
+tags = PackedStringArray("toy")
+material = &"plastic"
+pivot = Vector2(48, 90.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R28")])
+
+[sub_resource type="Resource" id="R30"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R31"]
+script = ExtResource("6_item_def")
+texture = ExtResource("23_gnome")
 id = &"core:gnome"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(55, 162.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R34")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R30")])
 
-[sub_resource type="Resource" id="R36"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R32"]
+script = ExtResource("16_draggable_cap")
 heavy = true
 
-[sub_resource type="Resource" id="R37"]
-script = ExtResource("21_container_cap")
+[sub_resource type="Resource" id="R33"]
+script = ExtResource("18_container_cap")
 capacity = 6
 accepts_tags = PackedStringArray("toy")
 peek_columns = 3
 
-[sub_resource type="Resource" id="R38"]
+[sub_resource type="Resource" id="R34"]
 script = ExtResource("6_item_def")
-texture = ExtResource("27_wheelbarrow")
+texture = ExtResource("24_wheelbarrow")
 id = &"core:wheelbarrow"
 tags = PackedStringArray("toy")
 material = &"metal"
 pivot = Vector2(150, 164.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R36"), SubResource("R37")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R32"), SubResource("R33")])
 
-[sub_resource type="Resource" id="R39"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R35"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R40"]
+[sub_resource type="Resource" id="R36"]
 script = ExtResource("6_item_def")
-texture = ExtResource("28_bowl_food")
+texture = ExtResource("25_bowl_food")
 id = &"core:bowl_food"
 tags = PackedStringArray("toy", "pet")
 material = &"plastic"
 pivot = Vector2(55, 51.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R39")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R35")])
 
-[sub_resource type="Resource" id="R41"]
-script = ExtResource("19_draggable_cap")
+[sub_resource type="Resource" id="R37"]
+script = ExtResource("16_draggable_cap")
 
-[sub_resource type="Resource" id="R42"]
+[sub_resource type="Resource" id="R38"]
 script = ExtResource("6_item_def")
-texture = ExtResource("29_bowl_water")
+texture = ExtResource("26_bowl_water")
 id = &"core:bowl_water"
 tags = PackedStringArray("toy", "pet")
 material = &"plastic"
 pivot = Vector2(55, 51.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R41")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R37")])
 
 [resource]
-script = ExtResource("32_def_set")
-items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R13"), SubResource("R17"), SubResource("R19"), SubResource("R20"), SubResource("R21"), SubResource("R22"), SubResource("R24"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R33"), SubResource("R35"), SubResource("R38"), SubResource("R40"), SubResource("R42")])
-rooms = Array[ExtResource("31_room_def")]([ExtResource("30_garden")])
+script = ExtResource("29_def_set")
+items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R13"), SubResource("R17"), SubResource("R18"), SubResource("R20"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R34"), SubResource("R36"), SubResource("R38")])
+rooms = Array[ExtResource("28_room_def")]([ExtResource("27_garden")])
