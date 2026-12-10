@@ -7,21 +7,21 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | Task | Title | Status | Assignee (role/provider) | Branch/PR |
 |---|---|---|---|---|
 | T00 | Architecture review (Claude auditors; D-020) | done (PR #1 merged) | claude-architect + 2 fresh auditors | PR #1 |
-| T00b | Codex re-review (non-blocking) | in-review | reviewer / Codex | review/t00b-codex |
+| T00b | Codex re-review (non-blocking) | done (merged) | reviewer / Codex | PR #10 |
 | T01 | Project skeleton, tooling, CI, dev APK | done (merged) | implementer / Claude | task/T01-skeleton |
 | T02 | Content schema classes | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T03) |
 | T03 | Content registry and core pack scaffold | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T02) |
 | T04 | World model and commands | done (merged) | implementer / Claude | PR #5 |
-| T05 | Persistence | in-review | implementers / Claude + Codex | PR #7 |
+| T05 | Persistence | done (merged) | implementers / Claude + Codex | PR #7 |
 | T06 | Asset validator | done (merged) | implementer / Claude | task/T06-validator |
 | T07 | Room view and entity views | done (merged) | implementer / Claude | PR #6 |
-| T08 | Touch, drag and drop | in-review | implementer / Codex | task/T08-touch |
-| T08b | Walking skeleton (first playable APK) | waiting | — | — |
+| T08 | Touch, drag and drop | done (merged) | implementer / Codex | PR #9 |
+| T08b | Walking skeleton (first playable APK) | done (device smoke pending) | implementer / Codex | task/T08b-walking-skeleton |
 | T09 | Feedback service and SFX | waiting | — | — |
 | T10 | Character rig and animation | waiting | — | — |
 | T11 | Clothing and equipment | waiting | — | — |
 | T12 | Container peek | waiting | — | — |
-| T13 | Bedroom content and art | in-review | implementer / Claude | task/T13-bedroom |
+| T13 | Bedroom content and art | done (merged) | implementer / Claude | PR #11 |
 | T14 | Parent gate and settings | waiting | — | — |
 | T15 | Slice integration and Android build | waiting | — | — |
 
@@ -43,3 +43,5 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Codex (reviewer) · Completed the bounded T00b review of implemented systems. Follow-ups are recorded in `.agents/reviews/0002-codex-rereview.md` and leave the T08b path open. Updated T04 and T07 status to match Git.
 - 2026-12-09 · Codex (implementer) · Addressed the two save-loss findings recorded in PR #8. Save timestamps advance across clock rollback, and save requests wait for World to adopt the loaded state.
 - 2026-12-09 · Claude (implementer) · T13 complete on `task/T13-bedroom`: `core:bedroom` room, 12 defs, 15 generated SVGs, `art-src/bedroom` generators, 12 tests; rendered through RoomView. Awaiting review; not merged (Codex coordinates).
+- 2026-12-09 · Codex (orchestrator) · Integrated T13, T05 and T08 after green exact-head checks. T05 addresses both save-loss reports in PR #8. PR #12 records the standing integration policy.
+- 2026-12-09 · Codex (implementer) · T08b boots the bedroom, routes mouse/touch play, returns toys from storage, and hydrates saves. Desktop save/reopen smoke passed. Physical Android playtest is pending.
