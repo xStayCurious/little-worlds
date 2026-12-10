@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Status | in-review |
-| Role / provider | implementer / Claude |
+| Role / provider | implementers / Claude + Codex |
 | Branch | task/T05-save |
 | Depends | T04 (done on main) |
-| Reviewer (different provider) | Claude (fresh context, D-020) |
+| Reviewer (different provider) | fresh reviewer pending |
 
 ## Goal
 C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine, repair, migrations chain, debounced autosave and lifecycle saves, reset to `world.reset.json`.
@@ -16,7 +16,7 @@ C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine
 - Added: `tests/helpers/save_*.gd`. Minimal edits outside: `WorldState.extra` (T04 file), CONTRACTS §C4 additions paragraph.
 
 ## Shared append-only files touched
-- [x] PROGRESS.md  - [x] HANDOFF.md  - [ ] FEATURES.md (F-13/F-14 left `planned`: not in this task's Owns)
+- [x] PROGRESS.md  - [x] HANDOFF.md  - [x] FEATURES.md (F-13/F-14 status only)
 
 ## Interfaces
 - **Provides:** CONTRACTS.md §C4 (`SaveCodec`, `SaveMigrations`, `SaveStore`, `SaveFiles`, `SaveRepair`, `Save` autoload).
@@ -35,6 +35,8 @@ C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine
 ## Notes / findings
 - `JSON.parse_string` logs an engine error on bad input and `JSON.stringify` warns on NaN (writes null) and writes INF as `1e99999`; the codec parses through a `JSON` instance and refuses to stringify non-finite data.
 - Mutation-proved: 13 mutations of the save logic each fail at least one test.
+
+- Codex reproduced the original gate and independently reviewed PR #7. Fault-injection regressions cover two failed promotions, a failed final rename with a previous backup, a clock rollback and dirty resets. Codec and repair regressions cover UID bounds, stale counters, position overflow and orphan slot conflicts.
 
 ## Completion
 - `tools/check.sh`: see PR.

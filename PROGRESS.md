@@ -12,9 +12,9 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T02 | Content schema classes | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T03) |
 | T03 | Content registry and core pack scaffold | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T02) |
 | T04 | World model and commands | in-review | implementer / Claude | task/T04-world (stacked on PR #3) |
-| T05 | Persistence | in-review | implementer / Claude | task/T05-save |
+| T05 | Persistence | in-review | implementers / Claude + Codex | PR #7 |
 | T06 | Asset validator | done (merged) | implementer / Claude | task/T06-validator |
-| T07 | Room view and entity views | waiting | — | — |
+| T07 | Room view and entity views | in-review | implementer / Claude | task/T07-room-view |
 | T08 | Touch, drag and drop | waiting | — | — |
 | T08b | Walking skeleton (first playable APK) | waiting | — | — |
 | T09 | Feedback service and SFX | waiting | — | — |
@@ -35,4 +35,6 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T02+T03 complete in one PR on `task/T02-T03-content`: all C2 classes with `validate()`, `ContentRegistry`, `Content` autoload, core pack scaffold (five DefSets, only `placeholder` filled), placeholder SVGs and the Logger-based load helper. Awaiting a fresh reviewer.
 - 2026-12-09 · Claude (implementer) · T04 complete on `task/T04-world`, stacked on the T02+T03 branch: `WorldState`, `WorldCommands` (every C3 command and invariant), `WorldSeeder`, `RoomGeometry`, `WorldInvariants`, `World` autoload, 3 x 1,000-step property tests. Awaiting a fresh reviewer; retarget the PR to main after PR #3 merges.
 - 2026-12-09 · Claude (implementer) · T06 complete on `task/T06-validator`: `tools/validate_assets.gd` plus rule classes in `tools/validator/` (content graph and load capture, DefSet listing, license table, textures and backgrounds, naming, SVG hygiene, hip-only position tracks, credits sync, export presets), 28 tests over 25 fixtures (plus SVGs built at run time) in `tests/fixtures/validator/`. Awaiting a fresh reviewer.
+- 2026-12-09 · Claude (implementer) · T07 complete on `task/T07-room-view`: `RoomView` (event-driven, camera clamp, drag layer, tap registry), `EntityView`/`ItemView`, `EntityFactory`, `RoomCamera`, dev scene `scenes/dev/room_preview.tscn`, 38 headless tests. Awaiting a fresh reviewer.
 - 2026-12-09 · Claude (implementer) · T05 complete on `task/T05-save`: `SaveCodec` (typed JSON, unknown keys, orphans), `SaveRepair`, `SaveMigrations`, `SaveStore`/`SaveFiles` (verified write, newest-valid load, quarantine, reset), `Save` autoload (debounce, lifecycle saves), 5 test files incl. fault injection and fuzz round trips. Awaiting a fresh reviewer.
+- 2026-12-09 · Codex (implementer) · T05 restored recovery guarantees for interrupted rotation, dirty reset snapshots, UID decoding and orphan slot conflicts. Fresh review pending.

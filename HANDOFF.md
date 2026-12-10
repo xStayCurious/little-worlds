@@ -172,6 +172,26 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 
 **T06 review follow-up:** SVG rule narrowed to `inkscape:export-filename`, `sodipodi:docname`, `<script` and machine paths inside link-like attribute values (`<metadata>` allowed; documented in ART_GUIDE.md and ARCHITECTURE 4.10). Animation scan now includes `.tscn` sub-resources and `global_position`. The generic 2048 px side limit is skipped when the content graph failed to load (no false positive on backgrounds). Any non-false `permissions/*` value counts as enabled. An unimported image referenced by a def is one finding, not an engine-error cascade.
 
+## 2026-12-09 · Claude (implementer) · T07 room view and entity views
+
+**State:** implemented on `task/T07-room-view`; `tools/check.sh` green; the preview scene renders the placeholder room (checked with a movie-maker frame).
+
+**Done**
+- `RoomView` (scene `scenes/rooms/room_view.tscn`): `build`, `view_for`, `entity_hitbox`, `register_tap_handler` / `dispatch_tap`, `lift_view` / `drop_view`, camera API, `rejected` signal. Driven by `commands.event`; views are patched, never rebuilt (RESET and an active-room change rebuild).
+- `EntityView`/`ItemView` draw in `_draw`, so a parent's art precedes its child views; `EntityFactory` (register by def script, subclasses match; `create(e, def = null)`); `RoomCamera`.
+- Contents, wear, hand and anchor children are hidden stub views (lookups work, nothing drawn). T10/T11/T12 decide how to draw them; seated characters are therefore invisible until T10.
+- CONTRACTS C6 now lists the additions.
+
+**Next (in order)**
+1. T08: set `view.commands` (or rely on the World autoload), call `dispatch_tap`, `lift_view`/`drop_view` (after the drop command), `camera.scroll_by` for edge auto-pan, `entity_hitbox` and `uids_bottom_to_top()` for `pick`.
+2. T08b: reuse `scenes/dev/room_preview.tscn` (builds the view, then `set_active_room`, so seeds arrive as events).
+3. T10: `EntityFactory.register(CharacterDef, builder)` from main.gd; until then characters are a skin-coloured box.
+
+**Risks / gotchas**
+- `build` needs the node in the tree (it uses the viewport); set `commands` first or the World autoload must exist.
+- `drop_view` should be called after the command (events do not touch a lifted view); a cancelled drag calls it alone.
+- Tests must call `EntityFactory.clear()` if they register builders (static state).
+- Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
 ## 2026-12-09 · Claude (implementer) · T05 persistence
 
 **State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
@@ -192,3 +212,17 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Lifecycle notifications only save when something changed; `quit()` does not trigger a save by itself (the 2 s window applies).
 - Tests build their own `Save`/`World` nodes (`SaveTestCase.harness`); the real autoload writes to `user://saves`.
 
+
+
+## 2026-12-09 · Codex (implementer) · T05 persistence review fixes
+
+**State:** Recovery fixes for PR #7 are ready for fresh review.
+
+**Done**
+- Preserved the newest valid temporary save across failed promotions and later write attempts. An interrupted rotation can restore the previous backup before trying the promotion again.
+- Assigned each save an increasing timestamp even when the system clock repeats or moves backwards. Reset flushes pending edits before moving the save to its undo filename.
+- Fixed repair for stale numeric UID counters and orphan slot conflicts. The codec rejects UIDs outside exact JSON integer bounds and position values that overflow float32.
+
+**Next**
+1. Review the updated PR and reproduce the full gate.
+2. Verify Android background, force-stop and relaunch with a populated world using the persistence checks in TEST_MATRIX.md.

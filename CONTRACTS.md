@@ -351,6 +351,13 @@ func set_expression(expr: StringName) -> void
 func play_gesture(name: StringName) -> void           # wave happy
 ```
 
+**Additions made by T07** (scenes `scenes/rooms/room_view.tscn`, `scenes/dev/room_preview.tscn`):
+- `RoomView.commands: WorldCommands` (defaults to the World autoload's) must be set before `build`; `rejected(uid, reason)` signal; `dispatch_tap(uid) -> bool` runs the handlers whose `cap_type` is a capability the def has, or a def script it is/extends (e.g. `CharacterDef`), in registration order, first `true` wins.
+- Drag layer: `lift_view(uid)` moves the view into `drag_layer` (same screen place, `set_lifted(true)`); `drop_view(uid)` puts it back where the **model** says (parent, offset, `z` slot). Call `drop_view` after the drop command or on cancel. Lifted views ignore events (no re-parent, no move) until dropped; a lifted view is freed if its entity despawns.
+- Camera (`RoomCamera`, `RoomView.camera`): `pan_by(delta_screen)` = content follows the finger (camera moves by `-delta`); `camera.scroll_by(delta_room)` moves the camera (edge auto-pan); `camera_visible_rect()`, `screen_to_room`, `room_to_screen` (zoom is fixed at 1). The vertical axis stays centred (safe band) unless `camera.allow_vertical_pan`. Re-clamped on viewport `size_changed`.
+- `entity_hitbox(uid)` comes from the committed model, is `Rect2()` for anything not drawn (hidden stubs, orphans, other rooms), and is padded by `hit_padding` (24) then grown to `min_hit_size` (96). `uids_bottom_to_top()` lists drawn views in draw order.
+- `EntityFactory.create(e, def = null)` (def optional; falls back to the `Content` autoload) and `EntityFactory.clear()`; builders match by def script including base scripts. Slots other than top-level and `surface` (contents, wear, hand, anchors) have **hidden stub views** until T10/T11/T12 render them.
+
 Animations key only `rotation` and `scale`, plus `position` on `hip`. The validator rejects other position tracks (joint offsets come from data).
 
 ## C7. Feedback (autoload `Feedback`)
