@@ -6,7 +6,7 @@
 | Role / provider | implementers / Claude + Codex |
 | Branch | task/T05-save |
 | Depends | T04 (done on main) |
-| Reviewer (different provider) | fresh reviewer pending |
+| Reviewer | Claude and Codex review of initial PR #7 |
 
 ## Goal
 C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine, repair, migrations chain, debounced autosave and lifecycle saves, reset to `world.reset.json`.
@@ -39,6 +39,8 @@ C4 in full: versioned JSON save with atomic write, newest-valid load, quarantine
 - Codex reproduced the original gate and independently reviewed PR #7. Fault-injection regressions cover two failed promotions, a failed final rename with a previous backup, a clock rollback and dirty resets. Codec and repair regressions cover UID bounds, stale counters, position overflow and orphan slot conflicts.
 
 - Schema 1 uses exact JSON integers. Entity IDs must be below 9,007,199,254,740,991 so the counter can store their successors. An exhausted counter refuses a new save. If an incoming entity ID exceeds the supported range, the whole candidate goes through normal quarantine and backup recovery.
+
+- PR #8 findings 1 and 2 have regressions covering clock rollback across launches and deferred repair persistence until the decoded world is adopted.
 
 ## Completion
 - `tools/check.sh`: see PR.

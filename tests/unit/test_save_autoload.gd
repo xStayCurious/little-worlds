@@ -202,7 +202,7 @@ func test_corrupt_save_is_quarantined_and_later_autosaves_leave_it_alone() -> vo
 	var store: SaveStore = new_store()
 	put(store, "world.json", "{ torn")
 	var h: Harness = harness(WorldRig.new(), store)
-	var state: WorldState = h.save.call("load_world")
+	var state: WorldState = h.save.call("load_into_world")
 	assert_eq(state.entities.size(), 0)
 	var kept: String = "world.json.corrupt-%d" % h.clock.unix
 	assert_eq(store.read_text(kept), "{ torn")
@@ -259,6 +259,8 @@ func test_reset_world_moves_the_save_aside_and_starts_fresh() -> void:
 	assert_eq(h.state().entities.size(), 0)
 	assert_eq(events.size(), 1)
 	assert_eq(events[0].kind, WorldEvent.Kind.RESET)
+	h.save.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)
+	assert_eq(files(store), [SaveFiles.RESET, SaveFiles.RESET + ".bak"])
 	_spawn(h)
 	h.clock.t += 3.0
 	h.save.call("tick")

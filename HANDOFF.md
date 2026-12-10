@@ -226,3 +226,12 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 **Next**
 1. Review the updated PR and reproduce the full gate.
 2. Verify Android background, force-stop and relaunch with a populated world using the persistence checks in TEST_MATRIX.md.
+
+
+
+## 2026-12-09 · Codex (implementer) · T05 loaded-world adoption
+
+**State:** The two T05 save-loss findings from PR #8 are addressed on PR #7.
+
+- Use `Save.load_into_world()` or `World.replace_state(Save.load_world())` before seeding the room. `load_world()` alone leaves autosave disarmed until the returned state is adopted. Repairs are scheduled for persistence on adoption.
+- Save timestamps advance from the loaded timestamp across launches, preserving save order when the device clock goes backwards. A failed quarantine leaves the original file untouched and saving stays blocked for that session.

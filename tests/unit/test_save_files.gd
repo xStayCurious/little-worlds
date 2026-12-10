@@ -359,3 +359,14 @@ func test_out_of_range_uid_quarantines_the_whole_candidate_without_dropping_its_
 	assert_eq(out.source, SaveFiles.BAK)
 	assert_eq(_count(out), 1)
 	assert_eq(store.read_text("world.json.corrupt-%d" % NOW), invalid)
+
+
+
+func test_equal_timestamps_keep_primary_then_backup_precedence() -> void:
+	var store: SaveStore = new_store()
+	put(store, SaveFiles.PRIMARY, _text(1, 10))
+	put(store, SaveFiles.BAK, _text(2, 10))
+	put(store, SaveFiles.TMP, _text(3, 10))
+	assert_eq(_count(_load(store)), 1)
+	store.remove(SaveFiles.PRIMARY)
+	assert_eq(_count(_load(store)), 2)
