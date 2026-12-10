@@ -21,7 +21,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T10 | Character rig and animation | waiting | — | — |
 | T11 | Clothing and equipment | waiting | — | — |
 | T12 | Container peek | waiting | — | — |
-| T13 | Bedroom content and art | waiting | — | — |
+| T13 | Bedroom content and art | in-review | implementer / Claude | task/T13-bedroom |
 | T14 | Parent gate and settings | waiting | — | — |
 | T15 | Slice integration and Android build | waiting | — | — |
 
@@ -40,3 +40,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Codex (implementer) · T05 restored recovery guarantees for interrupted rotation, dirty reset snapshots, UID decoding and orphan slot conflicts. Fresh review pending.
 - 2026-12-09 · Codex (reviewer) · Completed the bounded T00b review of implemented systems. Follow-ups are recorded in `.agents/reviews/0002-codex-rereview.md` and leave the T08b path open. Updated T04 and T07 status to match Git.
 - 2026-12-09 · Codex (implementer) · Addressed the two save-loss findings recorded in PR #8. Save timestamps advance across clock rollback, and save requests wait for World to adopt the loaded state.
+- 2026-12-09 · Claude (implementer) · T13 complete on `task/T13-bedroom`: `core:bedroom` room, 12 defs, 15 generated SVGs, `art-src/bedroom` generators, 12 tests; rendered through RoomView. Awaiting review; not merged (Codex coordinates).
