@@ -1,51 +1,25 @@
 # Roadmap and Backlog
 
-Phases: **0 Architecture** → **1 Vertical slice (one room)** → **2 Navigation and growth** → **3 Content expansion**.
-T00 closed; PR #1 approved and merged 2026-12-09. Phase 1 is underway; the active milestone is **T08b**.
+## Active milestone · World navigation
 
-## Rules
+1. Integrate T10 and prove older saves receive both characters without resetting or duplicating their world.
+2. T16 (Codex) delivers the illustrated map, bedroom–garden travel and persistence integration. T17 (Claude) delivers the garden content and original map artwork in a separate worktree. The interface and ownership are in CONTRACTS C10.
+3. Integrate both tasks, run local checks, public audit and exact-head CI, and deliver a compatible Android Dev update. Stop here.
 
-- Start a task only when all its `Depends` are `done` in `PROGRESS.md`.
-- **Owns** lists the files a task may create or modify, **including each file's `.uid` and `.import` sidecars**. Two in-progress tasks never own the same file. Everything else is read-only except the shared append-only files in `AGENTS.md`.
-- `project.godot` and `export_presets.cfg` are owned by **one task at a time**; a task that needs a change names the section in its Owns list (e.g. "`project.godot` [input map]"), and the architect sequences it. T01 owns the initial versions.
-- Concurrent implementers each work in their own git worktree (`~/Projects/lw-wt/T<NN>`), on branch `task/T<NN>-<slug>`.
-- Implementers may merge their own PRs after `tools/check.sh`, `tools/audit_public.sh`, and exact-head CI pass (D-025). Independent review is optional. Reserve it for unusually complex or high-risk changes. Use mutation testing when it materially verifies critical behavior.
-- "Tests" means files run by `tools/check.sh`; "Manual" means TEST_MATRIX IDs a human performs.
-- A task needing a contract change stops and files a decision (`AGENTS.md`).
+## Later Sandbox milestones · provisional
 
-## Complexity and context legend
-Size: S ≈ 1 short session, M ≈ 1 full session, L ≈ 2 sessions or needs a plan first, XL not used. **Context** lists what an agent must read beyond `AGENTS.md`: keep it to this list.
+1. Character-centered dress-up using the existing characters and unlimited clothing copies (T11). Decide the layout alongside appearance editing when needed.
+2. Expand destinations and direct connections, and develop dogs, pet creation and the pet tray. Bakery, aquarium and fantasy forest are candidates after the bedroom and garden.
+3. Five editable character slots, a global character tray, child and adult appearance editing, cooking, creative activities and world building.
+4. Expand simple physics, basic contextual interactions and freely accessible minigames as they support Sandbox play. Priorities live in PRODUCT.md.
 
-## Dependency graph
+T12, T14 and release verification (T15) remain in the backlog. T09 and other low-priority features are deferred. T18 exit-dwell carry is outside the current milestone. T19–T21 remain follow-ups only when needed. Adventure and Studio are outside the roadmap.
 
-```
-T00 ─▶ (owner approves PR #1) ─▶ T01 ─▶ T02 ─▶ T03 ─┬─▶ T04 ─┬─▶ T05 ─────────────────────────────┐
-                                                    │        └─▶ T07 ─┬─▶ T08 ─┬─▶ T08b ★ FIRST APK │
-                                                    │                 ├─▶ T09 ◀(T04)  │            │
-                                                    │                 └─▶ T10 ─▶ T11 ◀┘            │
-                                                    ├─▶ T06 ─▶ T13 (art/content needs T07 to view) │
-                                                    │                T12 ◀─ T08 (+T07 tap registry) │
-                                                    └──────────────────  T14 ◀ T05,T09,T08b        │
-                                          T05,T08b,T09,T11,T12,T13,T14 ─▶ T15 ◀──────────────────────┘
-T00b (Codex re-review) is complete and non-blocking.
-```
+## Task rules
 
-★ **Shortest path to the first playable Android APK:** `T01 → T02 → T03 → T04 → T07 → T08 → T08b` (7 tasks; T01 already yields a stub dev APK on day 1, so the export pipeline is proven early). Everything else (feedback, characters, clothing, peek, bedroom art, parent gate, persistence wiring) adds to a build that already runs on a device.
+Keep file ownership exclusive and coordinate shared content registration. Use separate worktrees for concurrent implementation. Automated checks, public audit and exact-head CI are required. Independent review is optional and risk-based. A milestone's authorized contract changes are recorded with the work.
 
-## Concurrency plan (at most 2 subagents; disjoint Owns; separate worktrees)
-
-| Wave | Tasks that may run at the same time | Why it's safe |
-|---|---|---|
-| 1 | T01 alone | creates project, CI, runner |
-| 2 | T02 alone, then T03 alone | T03 needs T02's classes |
-| 3 | **T04 ∥ T06** | world logic vs asset validator: no shared files |
-| 4 | **T05 ∥ T07** (both need T04) | save vs view: disjoint |
-| 5 | **T08 ∥ T09** (both need T07) | touch vs feedback; T09 owns `Feedback.bind`, T08b wires it |
-| 6 | T08b alone (short), then **T10 ∥ T13** | T10 characters; T13 room art/content (needs T06) |
-| 7 | **T11 ∥ T12** (T11 needs T10+T08, T12 needs T08) | outfit vs peek: disjoint |
-| 8 | T14 alone, then T15 | T14 needs T05, T09, T08b |
-
-Never concurrent: T10 with T11 (T11 takes over `outfit_layerer.gd` from T10); anything with T01.
+## Initial delivery history and retained task specifications
 
 ## Phase 0
 
@@ -141,8 +115,15 @@ See `.agents/reviews/0002-codex-rereview.md` for findings and follow-ups.
 - **Depends:** T05, T08b, T09, T11, T12, T13, T14. **Owns:** `scenes/main.tscn`, `scenes/rooms/bedroom.tscn`, `export_presets.cfg` edits, `TEST_MATRIX.md` result rows, `RELEASING.md` corrections
 - **Acceptance:** boots into the bedroom with the save restored; every PRODUCT slice row is playable; the slice gate in TEST_MATRIX passes on listed devices; a release-signed APK builds locally (owner-run signing) and passes TM-SAF-01/03. Publishing a GitHub Release stays a separate owner-approved step.
 
-## Phase 2 (outline)
-T16 Navigator and exits; T17 kitchen room; T18 cross-room carry via exit dwell; T19 first real migration (schema 2) end to end; T20 per-room texture loading and cold-start budget; T21 split-screen/aspect pass.
+## Navigation task specifications
 
-## Phase 3 (outline)
-Wordless map screen, themed packs, more parts and palettes, ambience/music, 1,000+ entity performance.
+### T16 · World navigation and integration
+
+- **Depends:** T05, T07, T08, T10 integration. Final delivery consumes T17.
+- **Owns:** shared navigation code and scene wiring, world/save integration, core pack registration and bedroom exits, navigation tests, Android Dev export version. Uses existing room IDs, room exits and model commands.
+- **Acceptance:** open the wordless map, enter either destination, return to the map, and travel directly in both directions. Cancel active drags before transitions. Keep persistent room state and character identity, validate references and handle unavailable destinations. Verify repeated travel, upgraded saves and reloads.
+
+### T17 · Garden content and illustrated map assets
+
+- **Depends:** T03, T06 and C10. Replaces the earlier kitchen-room assignment. Bakery remains a candidate under PRODUCT.md.
+- **Owns:** garden and map art, garden DefSet and room, their generators and content tests, and append-only asset license rows. Codex integrates shared registration.

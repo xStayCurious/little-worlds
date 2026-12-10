@@ -1,6 +1,17 @@
 # Handoff
 
-The newest entry goes at the **bottom**. Each entry follows `.agents/templates/handoff.md`. Keep entries short. Detail belongs in task files and PRs.
+## Current · World navigation
+
+- **Authorized** T10 integration, then T16 illustrated map and room travel with T17 garden and map art. Stop with the updated Android Dev APK. PRODUCT.md is authoritative for the revision.
+- **Integrated** `27d72a5` on main at milestone start.
+- **Claims** Codex owns T16, branch `task/T16-world-navigation`, isolated checkout pending. Claude owns T17, branch `task/T17-garden-map`, isolated checkout pending. C10 defines IDs, exits, assets and shared registration.
+- **PRs** #14 is open at `bbfe92f`, reported green and awaiting local reproduction and the older-save regression. #8 is historical review evidence.
+- **Next** Publish C10, coordinate Claude, integrate T10, then implement and test navigation against both rooms.
+- **Technical** Keep per-room seed history and identity. Reuse the local Dev signer; compatibility with the separately signed CI APK is unknown on the owner's installed build. No device installation for the new build yet.
+- **Owner decisions pending** Appearance editor and dress-up layout, later ages, pet transportation, location activities. They are outside this milestone.
+- **Playable APK** First playable Dev build at `27d72a5`, `build/little-worlds-first-playable-dev.apk`. The owner reports it installed and played on physical Android. The exact device and installed signer are unknown.
+
+## Historical entries
 
 ---
 

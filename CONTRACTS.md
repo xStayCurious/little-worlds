@@ -394,3 +394,12 @@ Runner rules (D-008 amended):
 7. Scene and input tests mount the room in a fixed `SubViewport(1920,1080)` and use `push_input` there (the headless root window is 64×64 and distorts coordinates). Gesture logic is tested by calling `DragController.handle()` directly, plus one end-to-end `push_input` test. Tests never depend on wall-clock time.
 
 `$GODOT` overrides the binary. The version must be exactly `4.7.2.stable.official.ed1daf0bf`.
+
+
+## C10. World navigation · T16/T17
+
+- Destination keys are `core:bedroom` and `core:garden`, equal to their RoomDef IDs. The provisional region is `core:home_region`. No map or region keys are written into saves.
+- Codex owns shared registration in `content/core/pack.tres`, navigation Resources and UI, `bedroom.tres` exits, world/save integration and main scene. Claude owns `content/core/sets/garden.tres`, `content/core/rooms/garden.tres`, `assets/core/garden/`, `assets/core/navigation/`, corresponding generators under `art-src/`, and garden-only tests. Claude appends license rows. Codex registers the garden set at integration. For a standalone gate Claude can register it temporarily in the isolated checkout and restore the manifest before committing.
+- Garden background uses room pixels, 2560×1440, with the 1920×1080 center safe band and floor at y=1060. Leave the left exit pad clear at `Rect2(35, 575, 180, 180)`. Garden's RoomExit points to `core:bedroom` and frames the bedroom arrival area at `Vector2(2350, 720)`. The bedroom's reciprocal exit lives at its far right and frames the garden near `Vector2(210, 720)`. Rectangles and arrival points are in room space. Arrival frames the camera.
+- Map assets are original SVGs with no text in `assets/core/navigation/`: `world_map.svg` at 1920×1080, `bedroom.svg` and `garden.svg` with transparent padding and a square 256–384 px viewport, and `map_button.svg` as a square pictogram. Design the map for destination centers at (0.30, 0.57) and (0.70, 0.57), fractions of the art rectangle. Leave visual breathing room around the icons. Codex owns their generous input areas and the close/back treatment.
+- Navigator validates the target, cancels previews, and uses `set_active_room`. Existing rooms and subtrees stay intact. The model's `move_to_room` remains the identity-preserving path for future trays and carry. No tray or carry gesture ships in this milestone.
