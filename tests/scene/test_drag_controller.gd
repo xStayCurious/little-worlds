@@ -248,6 +248,41 @@ func test_landing_tween_cannot_override_a_new_committed_move() -> void:
 	assert_eq(rig.view.view_for(ball).position, Vector2(1150, 990))
 
 
+func test_rebuilt_room_releases_landing_tween_after_old_view_frees() -> void:
+	var rig: ViewRig = ViewRig.mount(self, DEN, false)
+	var ball: int = rig.world.spawn("t:ball", Vector2(850, 950))
+	var drag: DragController = _mount(rig)
+	var pos: Vector2 = rig.view.room_to_screen(Vector2(850, 950))
+	var end: Vector2 = pos + Vector2(160, -140)
+	_send(drag, 0, pos, true)
+	_move(drag, 0, end)
+	_send(drag, 0, end, false)
+	var old: EntityView = rig.view.view_for(ball)
+	rig.view.build(DEN)
+	await host.get_tree().process_frame
+	await host.get_tree().process_frame
+	assert_false(is_instance_valid(old))
+	_send(drag, 0, rig.view.room_to_screen(rig.world.get_e(ball).pos), true)
+	assert_eq(rig.view.view_for(ball).position, rig.world.get_e(ball).pos)
+
+
+func test_controller_binds_when_room_gets_commands_after_ready() -> void:
+	var rig: ViewRig = ViewRig.mount(self, DEN, false)
+	var commands: WorldCommands = rig.view.commands
+	rig.view.commands = null
+	var drag: DragController = _mount(rig)
+	rig.view.commands = commands
+	var ball: int = rig.world.spawn("t:ball", Vector2(850, 950))
+	var start: Vector2 = rig.view.room_to_screen(Vector2(850, 950))
+	var end: Vector2 = start + Vector2(160, -180)
+	_send(drag, 0, start, true)
+	_move(drag, 0, end)
+	_send(drag, 0, end, false)
+	assert_true(commands.move(ball, Vector2(1150, 990)).ok)
+	await host.get_tree().create_timer(0.2).timeout
+	assert_eq(rig.view.view_for(ball).position, Vector2(1150, 990))
+
+
 func test_room_rebuild_cancels_lost_gesture_instead_of_moving_replacement() -> void:
 	var rig: ViewRig = ViewRig.mount(self, DEN, false)
 	var uid: int = rig.world.spawn("t:ball", Vector2(850, 950))

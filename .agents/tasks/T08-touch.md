@@ -6,7 +6,7 @@
 | Role / provider | implementer / Codex |
 | Branch | task/T08-touch |
 | Depends | T07 (PR #6 merged at ef946c6) |
-| Reviewer | Human or Claude, pending |
+| Reviewer | Claude reviewed ee45e94. Owner waived another independent review for this milestone. |
 
 ## Goal
 
@@ -43,10 +43,19 @@ Implement C5 for the first playable room and extend the same resolution path to 
 - [x] Pivot-based target ranking, socket and anchor checks, surface tolerance, and excluded subtrees.
 - [x] Resolver table and gesture regressions, including SubViewport `push_input`.
 - [ ] Manual TM-INT-01 through TM-INT-06 during T08b play.
-- [ ] Fresh review by a different provider and exact-head CI.
+- [x] Claude independently reproduced the gate and reviewed ee45e94.
+- [ ] Exact-head CI after the response to review.
 
 ## Integration notes
 
 - T10/T11 supply the character socket regions via the resolver hook. The resolver scene tests provide seated character and hand regions because T07's placeholder views hide attached characters.
 - C3's existing swap command detaches the displaced item and emits an event before completing attachment. T08 reseats the item in the same frame and excludes swaps that would displace an active drag. Revisit event visibility before clothing swaps ship in T11.
 - T08b must align the placeholder table's segment and seed with the painted edge, and align the ball pivot with its painted bottom. T08b also wires the main scene and tap handlers.
+
+## Review response
+
+- C5 specifies eligible targets in visual order. For a given owner, the fall lands on its highest eligible segment. Room-owned segments have the background's draw order. D-012 is Proposed.
+- Added regressions for landings that outlive a view rebuild and controllers mounted before the room binds its commands.
+- C5 calls for canceling all drags when a finger is lost. A duplicate press indicates a missed release.
+- The controller remains a Node subtype. Node2D supplies rendering for the drop indicator.
+- Manual playtests use the T08b build, which follows T08 integration.

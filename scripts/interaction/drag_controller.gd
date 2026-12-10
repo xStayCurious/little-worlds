@@ -26,7 +26,7 @@ var clock: Callable = Time.get_ticks_msec
 var resolver := DropResolver.new()
 var _fingers: Dictionary[int, Touch] = {}
 var _pan_finger: int = -1
-var _landings: Dictionary[EntityView, Tween] = {}
+var _landings: Dictionary[int, Tween] = {}
 var _commands: WorldCommands
 
 
@@ -34,15 +34,26 @@ func _ready() -> void:
 	resolver.config = config
 	if room != null:
 		room.hit_padding = config.hit_padding_px
-		_commands = room.commands
-		if _commands != null:
-			_commands.event.connect(_stop_landings)
+		_bind_room()
 
 
 func _exit_tree() -> void:
 	cancel_all()
-	if _commands != null and _commands.event.is_connected(_stop_landings):
+	_disconnect_room()
+
+
+func _bind_room() -> void:
+	if _commands == room.commands:
+		return
+	_disconnect_room()
+	_commands = room.commands
+	_commands.event.connect(_stop_landings)
+
+
+func _disconnect_room() -> void:
+	if _commands != null:
 		_commands.event.disconnect(_stop_landings)
+		_commands = null
 
 
 func _notification(what: int) -> void:
@@ -59,6 +70,7 @@ func handle(event: InputEvent) -> void:
 		return
 	if not event is InputEventScreenTouch and not event is InputEventScreenDrag:
 		return
+	_bind_room()
 	if _view_was_lost():
 		cancel_all()
 	if event is InputEventScreenTouch:
@@ -182,21 +194,22 @@ func _animate_landing(view: EntityView, preview_pos: Vector2) -> void:
 	var offset: Vector2 = parent.to_local(preview_pos) - rest
 	view.position = rest + offset.limit_length(96.0)
 	var tween: Tween = view.create_tween()
-	_landings[view] = tween
+	_landings[view.get_instance_id()] = tween
 	tween.tween_property(view, "position", rest, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(_finish_landing.bind(view))
 
 
 func _finish_landing(view: EntityView) -> void:
-	_landings.erase(view)
+	_landings.erase(view.get_instance_id())
 	view.play_squash(0.08)
 
 
 func _stop_landings(_event: WorldEvent = null) -> void:
 	for tween: Tween in _landings.values():
 		tween.kill()
-	for view: EntityView in _landings:
-		if is_instance_valid(view) and view.is_inside_tree():
+	for instance_id: int in _landings:
+		var view: EntityView = instance_from_id(instance_id) as EntityView
+		if view != null and view.is_inside_tree():
 			view.refresh()
 	_landings.clear()
 
