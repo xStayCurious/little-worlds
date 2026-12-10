@@ -45,3 +45,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T13 complete on `task/T13-bedroom`: `core:bedroom` room, 12 defs, 15 generated SVGs, `art-src/bedroom` generators, 12 tests; rendered through RoomView. Awaiting review; not merged (Codex coordinates).
 - 2026-12-09 · Codex (orchestrator) · Integrated T13, T05 and T08 after green exact-head checks. T05 addresses both save-loss reports in PR #8. PR #12 records the standing integration policy.
 - 2026-12-09 · Codex (implementer) · T08b boots the bedroom, routes mouse/touch play, returns toys from storage, and hydrates saves. Desktop save/reopen smoke passed. Physical Android playtest is pending.
+- 2026-12-09 · Claude (implementer) · CLAIM map and garden art plus garden content in `~/Projects/lw-wt/map-garden` on `task/map-garden-assets` (see `.agents/tasks/MAP-GARDEN.md`). Disjoint from navigation: assets, `garden` set/room, test, one `pack.tres` line.
