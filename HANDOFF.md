@@ -192,6 +192,7 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - `drop_view` should be called after the command (events do not touch a lifted view); a cancelled drag calls it alone.
 - Tests must call `EntityFactory.clear()` if they register builders (static state).
 - Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
+
 ## 2026-12-09 · Claude (implementer) · T05 persistence
 
 **State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
@@ -211,7 +212,6 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - `Save.save_now()` refuses until `load_world()` ran, so a boot-time empty world cannot replace a real save.
 - Lifecycle notifications only save when something changed; `quit()` does not trigger a save by itself (the 2 s window applies).
 - Tests build their own `Save`/`World` nodes (`SaveTestCase.harness`); the real autoload writes to `user://saves`.
-
 
 
 ## 2026-12-09 · Codex (implementer) · T05 persistence review fixes
