@@ -16,8 +16,8 @@ Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** 
 | F-10 | Dress characters across head/top/bottom/feet slots; swap and remove | Clothing | 1 | T11 | planned |
 | F-11 | Characters hold a small item in hand | Clothing/Equip | 1 (stretch) | T11 | planned |
 | F-12 | Moving furniture carries the characters and items on it | World | 1 | T04/T07 | planned |
-| F-13 | World autosaves and restores exactly after an app kill | Persistence | 1 | T05 | planned |
-| F-14 | Corrupt-save recovery from backup | Persistence | 1 | T05 | planned |
+| F-13 | World autosaves and restores exactly after an app kill | Persistence | 1 | T05 | in-progress |
+| F-14 | Corrupt-save recovery from backup | Persistence | 1 | T05 | in-progress |
 | F-15 | Sound, particles and haptics for every interaction | Feedback | 1 | T09 | planned |
 | F-16 | Parent gate with volume, haptics, reset and credits | UI | 1 | T14 | planned |
 | F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | in-review |

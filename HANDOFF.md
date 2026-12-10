@@ -193,6 +193,48 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Tests must call `EntityFactory.clear()` if they register builders (static state).
 - Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
 
+## 2026-12-09 · Claude (implementer) · T05 persistence
+
+**State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
+
+**Done**
+- `scripts/save/`: `SaveCodec` (encode/decode/to_text/parse_text/repair), `SaveRepair`, `SaveMigrations` (`_migrate_N_to_N1` chain, none shipped), `SaveStore` (file seam), `SaveFiles` (write sequence, load, quarantine, set-aside). `autoload/save.gd` is the timing and World wiring.
+- `WorldState.extra` added (T04 file, one field) for unknown top-level keys. C4 got an "Additions made by T05" paragraph.
+- Tests: codec, repair (each case ends in a clean `WorldInvariants.check`), files (corruption matrix, fault injection), autoload (debounce, notifications, reset), fuzz (3 seeds x 1,000 steps, round trip every 100) and 500-entity timing.
+
+**Next (for T08b / T14)**
+1. Boot: `Save.load_into_world()` (or `World.replace_state(Save.load_world())`), then `World.commands.set_active_room(...)` to seed. After `reset_world()` do the same.
+2. T14 calls `Save.reset_world()` behind the gate.
+3. FEATURES F-13/F-14 status is still `planned` (not in T05's Owns).
+
+**Risks / gotchas**
+- Never call `JSON.parse_string` on untrusted text (it logs an engine error); use `SaveCodec.parse_text`.
+- `Save.save_now()` refuses until `load_world()` ran, so a boot-time empty world cannot replace a real save.
+- Lifecycle notifications only save when something changed; `quit()` does not trigger a save by itself (the 2 s window applies).
+- Tests build their own `Save`/`World` nodes (`SaveTestCase.harness`); the real autoload writes to `user://saves`.
+
+
+## 2026-12-09 · Codex (implementer) · T05 persistence review fixes
+
+**State:** Recovery fixes for PR #7 are ready for fresh review.
+
+**Done**
+- Preserved the newest valid temporary save across failed promotions and later write attempts. An interrupted rotation can restore the previous backup before trying the promotion again. A valid backup newer than the primary remains in place when committing the next save.
+- Assigned each save an increasing timestamp even when the system clock repeats or moves backwards. Reset flushes pending edits before moving the save to its undo filename.
+- Fixed repair for stale numeric UID counters and orphan slot conflicts. The codec rejects UIDs outside exact JSON integer bounds and position values that overflow float32.
+
+**Next**
+1. Review the updated PR and reproduce the full gate.
+2. Verify Android background, force-stop and relaunch with a populated world using the persistence checks in TEST_MATRIX.md.
+
+
+
+## 2026-12-09 · Codex (implementer) · T05 loaded-world adoption
+
+**State:** The two T05 save-loss findings from PR #8 are addressed on PR #7.
+
+- Use `Save.load_into_world()` or `World.replace_state(Save.load_world())` before seeding the room. `load_world()` alone leaves autosave disarmed until the returned state is adopted. Repairs are scheduled for persistence on adoption.
+- Save timestamps advance from the loaded timestamp across launches, preserving save order when the device clock goes backwards. A failed quarantine leaves the original file untouched and saving stays blocked for that session.
 
 ## T13 bedroom content (Claude, 2026-12-09)
 **State:** done on `task/T13-bedroom`, `tools/check.sh` green (217 passed, validator 0 findings). Not merged.
