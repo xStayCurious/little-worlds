@@ -31,11 +31,11 @@ This repository and its history are **public**.
 
 1. Pick the lowest-numbered `ready` task in `PROGRESS.md` whose dependencies are all `done`.
 2. Copy `.agents/templates/task.md` to `.agents/tasks/T<NN>-<slug>.md`, fill it in from `ROADMAP.md`, and set the task to `in-progress` in `PROGRESS.md` with your role and provider.
-3. Branch: `task/T<NN>-<slug>` from the current integration branch.
+3. Branch from the current integration branch as `task/T<NN>-<slug>`. Concurrent implementers use separate worktrees.
 4. Touch **only** the files the task **Owns**, plus the shared append-only files below.
-5. Write the tests listed in the task first, or alongside the code. Run `tools/check.sh`.
-6. Update `PROGRESS.md`, add a `HANDOFF.md` entry (template: `.agents/templates/handoff.md`), and open a PR using `.github/pull_request_template.md`.
-7. A **fresh reviewer** verifies the PR (`.agents/templates/review.md`). Authors never approve their own work. While Codex is unavailable (D-020) the reviewer is a fresh-context Claude subagent (`.claude/agents/reviewer.md`, read-only tools) that receives only the diff, the task file and the docs, and **re-runs `tools/check.sh` itself**. Never trust a reported "tests pass"; reproduce it.
+5. Write the task’s regression tests alongside the code. Use mutation testing when it materially validates critical behavior. Otherwise it is optional.
+6. Run `tools/check.sh` and `tools/audit_public.sh`. Record what shipped, results, and any remaining playtests or concrete issues in the PR and a short `HANDOFF.md` entry. Update `PROGRESS.md` and the relevant feature statuses.
+7. Implementers may merge their own PR once both local checks and CI for the exact PR head pass. Ask for an independent review only when complexity or risk merits it, such as a save migration or data recovery change (D-025).
 
 ### Shared append-only files
 
@@ -63,9 +63,9 @@ stop, write a `Proposed` entry in `DECISIONS.md` (template `.agents/templates/de
 
 - Every acceptance criterion in the task is met, and the listed tests exist and pass in `tools/check.sh`.
 - The validator is clean, and there are no new editor warnings.
-- Manual checks from `TEST_MATRIX.md` are recorded in the PR, where the task names them.
+- Record any manual checks performed and flag any still pending. Device claims require an actual device run.
 - `PROGRESS.md`, `HANDOFF.md` and `FEATURES.md` are updated, and `ASSET_LICENSES.md` too if assets changed.
-- A reviewer from a different provider has approved.
+- The public audit is clean and CI passed on the exact PR head.
 
 ## Child safety and assets (non-negotiable)
 
@@ -79,11 +79,9 @@ stop, write a `Proposed` entry in `DECISIONS.md` (template `.agents/templates/de
 - Subagents **must not** delegate further. Recursive delegation is prohibited.
 - A subagent may do a read-only investigation, or implement a whole task whose Owns set is disjoint from every other running subagent, in its own git worktree. Reviewers are always read-only. The parent summarizes results into the task file.
 
-## Review gate
+## Risk and delivery
 
-- T00 (architecture review) is complete: two fresh read-only Claude auditors, consolidated by the architect (`.agents/reviews/0001-architecture.md`). Codex was unavailable; same-provider limits and mitigations are in D-020. **Phase 1 starts only after the owner approves PR #1.**
-- Every task PR is verified by a fresh reviewer (Claude subagent now; Codex or a human preferred when available). Architecture and contract changes and phase gates also need owner approval. CI (D-022) must be green.
-- Codex roles, templates and the T00b re-review task remain in place and can be reactivated at any time.
+Prefer small changes that make the game more enjoyable and playable. Keep documentation and handoffs short. Preserve offline operation, child privacy and recoverable saves. Optional reviews should focus on concrete risks. Add a gate only when it addresses a specific problem.
 
 ## Commands
 

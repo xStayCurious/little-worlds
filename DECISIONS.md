@@ -18,18 +18,19 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 | D-010 | Zero network, zero third-party SDKs | Accepted |
 | D-011 | One drag per finger (multi-touch) | Accepted |
 | D-012 | Geometric "gravity" to surfaces, no physics engine | Proposed |
-| D-013 | Agent workflow: review gate, ownership, delegation limits | Accepted (review gate amended by D-020) |
+| D-013 | Agent workflow: review gate, ownership, delegation limits | Accepted (merge policy updated by D-025) |
 | D-014 | Repository visibility: public | Accepted |
 | D-015 | No CI until slice; `tools/check.sh` is the gate | Superseded by D-022 |
 | D-016 | App identity; supported API 26+, APK declares minSdk 24 (amended) | Accepted |
 | D-017 | Distribution: sideloaded APKs on GitHub Releases; no monetization | Accepted |
 | D-018 | Android release signing: one permanent key; separate dev package | Accepted |
 | D-019 | Reproducible user-local toolchain with checksum verification | Accepted |
-| D-020 | Same-provider review while Codex is unavailable | Accepted |
+| D-020 | Same-provider review while Codex was unavailable | Superseded by D-025 |
 | D-021 | Drags never touch the model | Accepted |
 | D-022 | CI from T01 | Accepted |
 | D-023 | Parent gate requires adult skills; reset never deletes | Accepted |
 | D-024 | Seeded entities carry `seed_room` | Accepted |
+| D-025 | Check-driven integration and optional review | Accepted |
 
 ---
 
@@ -87,8 +88,8 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 - **Decision:** On drop, an item tweens straight down to the highest surface segment under it, or else the floor. There are no rigid bodies.
 - **Consequences:** Behaviour is deterministic, cheap and testable. There's no stacking-physics fun, which can be revisited later with a capability if playtests ask for it.
 
-### D-013: Agent workflow (Accepted; review gate amended by D-020)
-- **Decision:** See `AGENTS.md`. Architecture changes need independent review by a different provider than the author. Each task declares owned files, and two concurrent tasks never own the same file. An agent may delegate to at most two subagents at once, and subagents may not delegate further.
+### D-013: Agent workflow (Accepted; merge policy updated by D-025)
+- **Decision:** Keep exclusive file ownership and separate worktrees for concurrent implementation. An agent may delegate to at most two subagents at once. Subagents do not delegate further. D-025 defines merge checks and optional reviews.
 
 ### D-014: Repository visibility: public (Accepted 2026-12-09, owner decision)
 - **Context:** The original brief said private. The owner chose to keep `xStayCurious/little-worlds` public.
@@ -127,7 +128,7 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 - **Decision:** `tools/setup_godot.sh` installs the official 4.7.2-stable editor and export templates into `~/.local/opt/godot/`, `~/.local/bin/` and `~/.local/share/godot/export_templates/`. It downloads only from the official GitHub release and verifies against its `SHA512-SUMS.txt`. `tools/verify_env.sh` checks the editor, templates, Java 17 and the Android SDK (and signing env vars with `--release`). See `DEVELOPMENT.md`.
 - **Consequences:** No root and no distro Godot package. Upgrading the pin is a dedicated task touching the three scripts and `DEVELOPMENT.md`.
 
-### D-020: Same-provider review while Codex is unavailable (Accepted 2026-12-09, owner approved PR #1)
+### D-020: Same-provider review while Codex was unavailable (historical, superseded by D-025)
 - **Context:** D-013 required a different provider to review all work, and T00 required Codex. Codex is temporarily unavailable, which would deadlock every PR.
 - **Decision:** Until Codex returns, review is done by **fresh-context Claude reviewer subagents** (`.claude/agents/reviewer.md`: `Read, Grep, Glob, Bash` only, no Edit or Write). A reviewer receives the diff, the task file and the docs, never the author's transcript, **re-runs `tools/check.sh` itself** and writes findings under `.agents/reviews/`. CI (D-022) is the independent mechanical gate. Architecture and contract changes, and every phase gate, additionally need **owner approval**. PRs record `Reviewer: Claude (fresh context)`. Codex roles and templates stay in place; **T00b** is a standing task to re-review the architecture with Codex when available, non-blocking.
 - **Limits of same-provider review (recorded honestly):** reviewers share the author's model family, training biases and blind spots, so they tend to agree on the same wrong assumptions and may under-challenge shared framing. They were also briefed by the author. Mitigations: fresh contexts with no cross-visibility, instructions to challenge, requiring **empirical verification** (reviewers ran Godot experiments and the coordinator re-verified key claims), CI, and owner approval. Treat a same-provider "approve" as weaker evidence than a cross-provider one.
@@ -141,7 +142,7 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 ### D-022: CI from T01 (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** CI is free for a public repo, and with Codex absent it is the only independent gate that doesn't run in the agent's own environment (`.godot/` cache and path assumptions hide real failures).
 - **Decision:** T01 adds `.github/workflows/check.yml` on GitHub-hosted runners with no secrets or paid services: checkout with full history, pinned Godot via `tools/setup_godot.sh` (editor only, SHA-512 pinned in the script), `tools/audit_public.sh`, `tools/check.sh`. Actions are pinned by commit SHA. A `main`-only job builds the `Android Dev` debug APK and mechanizes TM-SAF-01. Release signing never runs in CI (D-018).
-- **Consequences:** Supersedes D-015. PRs need a green check before merge.
+- **Consequences:** Supersedes D-015. CI must pass against the exact PR head before merge.
 
 ### D-023: Parent gate requires adult skills; reset never deletes (Accepted 2026-12-09, owner approved PR #1)
 - **Context:** A shape-matching challenge is a toddler skill and a resting palm satisfies a 2 s hold. "Delete the save" contradicts "no wrong answers; everything is reversible".
@@ -149,3 +150,10 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 
 ### D-024: Seeded entities carry `seed_room` (Accepted 2026-12-09, architect, T04 review)
 - **Decision:** `EntityState.seed_room` (save key `seed_room`) is set with `seed_id` when a seed spawns; seeds are matched on `(seed_room, seed_id)` only, so `reset_room` touches exactly its own room's seeded entities and never an other room's seed that was carried in. Replaces the `(seed_id, def_id)` heuristic.
+
+
+### D-025: Check-driven integration and optional review (Accepted 2026-12-09, owner decision)
+
+- **Decision:** Implementers may merge their own PR after the local gate, public audit, and exact-head CI pass. Seek independent review for particularly complex or high-risk changes. Use mutation testing when it materially validates critical behavior.
+- **Rationale:** Little Worlds is a personal offline game. Small changes, specific regressions and concise handoffs help get playable features to the owner sooner.
+- **Boundaries:** Keep ownership and worktree isolation, child privacy, offline operation and recovery of existing saves. Additional gates require a concrete risk they address. This supersedes D-020 and updates D-013.

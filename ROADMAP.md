@@ -9,7 +9,7 @@ T00 closed; PR #1 approved and merged 2026-12-09. Phase 1 is underway; the activ
 - **Owns** lists the files a task may create or modify, **including each file's `.uid` and `.import` sidecars**. Two in-progress tasks never own the same file. Everything else is read-only except the shared append-only files in `AGENTS.md`.
 - `project.godot` and `export_presets.cfg` are owned by **one task at a time**; a task that needs a change names the section in its Owns list (e.g. "`project.godot` [input map]"), and the architect sequences it. T01 owns the initial versions.
 - Concurrent implementers each work in their own git worktree (`~/Projects/lw-wt/T<NN>`), on branch `task/T<NN>-<slug>`.
-- A **fresh reviewer subagent** verifies every task (D-020): it receives the diff, the task file and the docs, re-runs `tools/check.sh` itself, and writes findings. The author never reviews their own task, and implementers' reported results are never trusted without reproduction.
+- Implementers may merge their own PRs after `tools/check.sh`, `tools/audit_public.sh`, and exact-head CI pass (D-025). Independent review is optional. Reserve it for unusually complex or high-risk changes. Use mutation testing when it materially verifies critical behavior.
 - "Tests" means files run by `tools/check.sh`; "Manual" means TEST_MATRIX IDs a human performs.
 - A task needing a contract change stops and files a decision (`AGENTS.md`).
 
@@ -27,7 +27,7 @@ T00 ─▶ (owner approves PR #1) ─▶ T01 ─▶ T02 ─▶ T03 ─┬─▶ 
                                                     │                T12 ◀─ T08 (+T07 tap registry) │
                                                     └──────────────────  T14 ◀ T05,T09,T08b        │
                                           T05,T08b,T09,T11,T12,T13,T14 ─▶ T15 ◀──────────────────────┘
-T00b (Codex re-review) is non-blocking and runs whenever Codex returns.
+T00b (Codex re-review) is complete and non-blocking.
 ```
 
 ★ **Shortest path to the first playable Android APK:** `T01 → T02 → T03 → T04 → T07 → T08 → T08b` (7 tasks; T01 already yields a stub dev APK on day 1, so the export pipeline is proven early). Everything else (feedback, characters, clothing, peek, bedroom art, parent gate, persistence wiring) adds to a build that already runs on a device.
@@ -50,12 +50,11 @@ Never concurrent: T10 with T11 (T11 takes over `outfit_layerer.gd` from T10); an
 ## Phase 0
 
 ### T00: Architecture review (gate): **done, see `.agents/reviews/0001-architecture.md`**
-Performed by two fresh read-only Claude auditors (Technical Architecture, Quality and Development), consolidated by the architect. Verdict: **approve-with-changes**, all blockers and majors resolved in contract version 0.2. Limits of same-provider review: D-020. **Remaining gate: owner approval of PR #1.**
+Two read-only Claude auditors reviewed the initial architecture. The findings were addressed in contract version 0.2 before PR #1 merged.
 
-### T00b: Codex re-review (standing, non-blocking)
-- **Depends:** Codex available. **Owns:** `.agents/reviews/0002-codex-rereview.md`.
-- **Input:** `.agents/reviews/0001-architecture.md` and the documents as merged. Run from the worktree `~/Projects/little-worlds-t00-review` (commands in `.agents/roles/codex-reviewer.md`).
-- **Acceptance:** findings in the review template; any blocker opens a decision entry.
+### T00b: Codex re-review (done, non-blocking)
+
+See `.agents/reviews/0002-codex-rereview.md` for findings and follow-ups.
 
 ## Phase 1
 
@@ -70,7 +69,7 @@ Performed by two fresh read-only Claude auditors (Technical Architecture, Qualit
   - The runner meets C9 rules 2–7 (Logger-based error failing, per-test timeout, SubViewport helper, no autoload names).
   - `.github/workflows/check.yml` runs audit + check on pull requests and pushes (pinned action SHAs, no secrets) and builds the **`Android Dev` stub APK** on `main`, then asserts no `uses-permission` (TM-SAF-01 mechanized). The APK from the stub also builds locally.
 - **Tests:** `test_smoke.gd` passes. **Negative checks recorded in the PR (not committed):** a test with a runtime error, a test that hangs, and a script with a parse error must each make `check.sh` fail.
-- **Deliverables:** green local and CI runs (reproduced by the reviewer), a stub dev APK.
+- **Deliverables:** green local and CI runs, a stub dev APK.
 
 ### T02: Content schema classes (S; context: CONTRACTS C2)
 - **Depends:** T01. **Owns:** `scripts/content/*.gd`, `tests/unit/test_content_defs.gd`
@@ -109,8 +108,8 @@ Performed by two fresh read-only Claude auditors (Technical Architecture, Qualit
 
 ### T08b: Walking skeleton, first playable build (S; context: C5–C7)
 - **Depends:** T01, T08. **Owns:** `scenes/main.tscn`, `scripts/main.gd` (shared append-only registration block for `EntityFactory.register`/tap handlers), `content/core/sets/placeholder.tres` additions
-- **Acceptance:** boots a placeholder room with drag and drop, taps, and state toggle on desktop; `Android Dev` APK built by CI and installed on a device (TM-INT-01..05 smoke); `Save`/`Feedback` calls are no-ops if those tasks aren't merged yet.
-- **Deliverable:** the first APK link, on a device for the owner to try.
+- **Acceptance:** boots `core:bedroom` when available, otherwise the placeholder room. Supports desktop drag and drop, taps, and state toggles. Builds a verified `Android Dev` APK. Integrates Save and Feedback when present. Record TM-INT-01..05 device results when a device is available.
+- **Deliverable:** a verified APK location and a short playtest checklist.
 
 ### T09: Feedback service and SFX (M; context: C7, ART_GUIDE audio)
 - **Depends:** T03, T04, T07. **Owns:** `autoload/feedback.gd`, `scripts/feedback/*.gd`, `content/core/sets/feedback.tres`, `tools/gen_sfx.py`, `assets/core/audio/**`, `art-src/audio/**`, `default_bus_layout.tres`, `tests/unit/test_feedback.gd`
