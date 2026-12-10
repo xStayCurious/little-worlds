@@ -81,6 +81,16 @@ func react() -> void:
 	_show_expression(&"happy")
 
 
+func committed_room_position() -> Vector2:
+	var committed: Vector2 = super.committed_room_position()
+	var e: EntityState = entity()
+	var anchor: AnchorSpec = _anchor_of(e) if e != null else null
+	if anchor != null:
+		var parent: EntityState = commands.state.get_entity(e.parent_uid)
+		committed += Vector2(-anchor.pos.x if parent.flip else anchor.pos.x, anchor.pos.y)
+	return committed
+
+
 func local_bounds() -> Rect2:
 	match _pose:
 		&"sit":

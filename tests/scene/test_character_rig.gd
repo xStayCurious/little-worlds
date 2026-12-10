@@ -234,6 +234,7 @@ func test_seated_character_is_drawn_at_its_anchor() -> void:
 	assert_true(view.visible, "an anchor child is drawn, not a hidden stub")
 	assert_eq(view.pose(), &"sit")
 	assert_eq(view.position, Vector2(170, -237))
+	assert_eq(s.rig.view.entity_hitbox(view.uid).get_center(), s.rig.view.to_local(view.global_position) + view.local_bounds().get_center())
 	assert_eq(view.get_parent(), s.rig.view.view_for(s.bed), "child view of the bed")
 	s.commands.set_flip(s.bed, true)
 	assert_eq(view.position, Vector2(-170, -237), "mirrored with a flipped bed")

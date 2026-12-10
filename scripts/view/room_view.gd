@@ -78,7 +78,7 @@ func entity_hitbox(uid: int) -> Rect2:
 	if view.is_flipped():
 		local.position.x = -(local.position.x + local.size.x)
 	var box: Rect2 = local.grow(hit_padding)
-	box.position += RoomGeometry.room_position(commands.state, uid)
+	box.position += view.committed_room_position()
 	var missing: Vector2 = (Vector2(min_hit_size, min_hit_size) - box.size).max(Vector2.ZERO)
 	return box.grow_individual(missing.x * 0.5, missing.y * 0.5, missing.x * 0.5, missing.y * 0.5)
 
