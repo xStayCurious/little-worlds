@@ -320,3 +320,34 @@ func test_interrupted_second_save_loads_the_latest_after_the_clock_moves_back() 
 	var outcome: SaveFiles.LoadOutcome = SaveFiles.load_best(store, SaveMigrations.new(), h.clock.unix)
 	assert_eq(outcome.source, SaveFiles.TMP)
 	assert_eq(outcome.state.entities.size(), 2)
+
+
+func test_clock_rollback_across_launches_preserves_newest_save() -> void:
+	var store: SaveStore = new_store()
+	var first: Harness = _loaded(null, store)
+	_spawn(first)
+	assert_eq(first.save.call("save_now"), OK)
+	var next: Harness = harness(WorldRig.new(), store)
+	next.clock.unix = first.clock.unix - 300
+	next.save.call("load_into_world")
+	_spawn(next)
+	assert_eq(next.save.call("save_now"), OK)
+	var latest: SaveFiles.LoadOutcome = SaveFiles.load_best(store, null, next.clock.unix)
+	assert_eq(latest.source, SaveFiles.PRIMARY)
+	assert_eq(latest.state.entities.size(), 2)
+
+
+func test_quarantine_failure_blocks_autosave_without_touching_original() -> void:
+	var store: SaveFaultStore = new_fault_store()
+	var h: Harness = harness(WorldRig.new(), store)
+	put(store, SaveFiles.PRIMARY, "{torn")
+	var kept: String = "world.json.corrupt-%d" % h.clock.unix
+	store.fail_renames["world.json>" + kept] = true
+	h.save.call("load_into_world")
+	_spawn(h)
+	h.clock.t += 3.0
+	h.save.call("tick")
+	assert_eq(h.save.call("flush"), ERR_LOCKED)
+	assert_false(h.save.is_processing())
+	assert_eq(files(store), [SaveFiles.PRIMARY])
+	assert_eq(store.read_text(SaveFiles.PRIMARY), "{torn")
