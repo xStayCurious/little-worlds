@@ -2,7 +2,7 @@
 
 ## Task board
 
-Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-progress` · `blocked` · `in-review` · `done`.
+Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-progress` · `blocked` · `in-review` · `done` · `deferred`.
 
 | Task | Title | Status | Assignee (role/provider) | Branch/PR |
 |---|---|---|---|---|
@@ -16,14 +16,17 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T06 | Asset validator | done (merged) | implementer / Claude | task/T06-validator |
 | T07 | Room view and entity views | done (merged) | implementer / Claude | PR #6 |
 | T08 | Touch, drag and drop | done (merged) | implementer / Codex | PR #9 |
-| T08b | Walking skeleton (first playable APK) | done (device smoke pending) | implementer / Codex | task/T08b-walking-skeleton |
-| T09 | Feedback service and SFX | waiting | — | — |
-| T10 | Character rig and animation | waiting | — | — |
+| T08b | Walking skeleton (first playable APK) | done (owner played on Android) | implementer / Codex | task/T08b-walking-skeleton |
+| T09 | Feedback service and SFX | deferred | — | — |
+| T10 | Character rig and animation | in-review | Claude / integration by Codex | PR #14 |
 | T11 | Clothing and equipment | waiting | — | — |
 | T12 | Container peek | waiting | — | — |
 | T13 | Bedroom content and art | done (merged) | implementer / Claude | PR #11 |
 | T14 | Parent gate and settings | waiting | — | — |
 | T15 | Slice integration and Android build | waiting | — | — |
+| T16 | World map, travel and integration | in-progress | Codex | task/T16-world-navigation |
+| T17 | Garden and map art | in-progress (assigned) | Claude | task/T17-garden-map |
+| T18–T21 | Carry, migration, loading and aspect follow-ups | deferred | — | — |
 
 ## Log (append-only, newest last)
 
@@ -45,3 +48,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T13 complete on `task/T13-bedroom`: `core:bedroom` room, 12 defs, 15 generated SVGs, `art-src/bedroom` generators, 12 tests; rendered through RoomView. Awaiting review; not merged (Codex coordinates).
 - 2026-12-09 · Codex (orchestrator) · Integrated T13, T05 and T08 after green exact-head checks. T05 addresses both save-loss reports in PR #8. PR #12 records the standing integration policy.
 - 2026-12-09 · Codex (implementer) · T08b boots the bedroom, routes mouse/touch play, returns toys from storage, and hydrates saves. Desktop save/reopen smoke passed. Physical Android playtest is pending.
+- 2026-12-09 · Owner and Codex · Product direction revised. T16 and T17 are the active milestone. T08b was installed and played by the owner on Android.
