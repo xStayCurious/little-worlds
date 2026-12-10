@@ -15,7 +15,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T05 | Persistence | waiting | — | — |
 | T06 | Asset validator | done (merged) | implementer / Claude | task/T06-validator |
 | T07 | Room view and entity views | in-review | implementer / Claude | task/T07-room-view |
-| T08 | Touch, drag and drop | waiting | — | — |
+| T08 | Touch, drag and drop | in-review | implementer / Codex | task/T08-touch |
 | T08b | Walking skeleton (first playable APK) | waiting | — | — |
 | T09 | Feedback service and SFX | waiting | — | — |
 | T10 | Character rig and animation | waiting | — | — |
@@ -36,3 +36,5 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T04 complete on `task/T04-world`, stacked on the T02+T03 branch: `WorldState`, `WorldCommands` (every C3 command and invariant), `WorldSeeder`, `RoomGeometry`, `WorldInvariants`, `World` autoload, 3 x 1,000-step property tests. Awaiting a fresh reviewer; retarget the PR to main after PR #3 merges.
 - 2026-12-09 · Claude (implementer) · T06 complete on `task/T06-validator`: `tools/validate_assets.gd` plus rule classes in `tools/validator/` (content graph and load capture, DefSet listing, license table, textures and backgrounds, naming, SVG hygiene, hip-only position tracks, credits sync, export presets), 28 tests over 25 fixtures (plus SVGs built at run time) in `tests/fixtures/validator/`. Awaiting a fresh reviewer.
 - 2026-12-09 · Claude (implementer) · T07 complete on `task/T07-room-view`: `RoomView` (event-driven, camera clamp, drag layer, tap registry), `EntityView`/`ItemView`, `EntityFactory`, `RoomCamera`, dev scene `scenes/dev/room_preview.tscn`, 38 headless tests. Awaiting a fresh reviewer.
+- 2026-12-09 · Codex (orchestrator) · Confirmed T04 on main and merged T07 in PR #6 following independent review, a clean local gate and audit, and green exact-head CI. T08 starts from the integrated view.
+- 2026-12-09 · Codex (implementer) · T08 implements finger ownership, view-only drag, cancellation, pan, and visual-order drop resolution. Fresh cross-provider review and manual playtests are pending.
