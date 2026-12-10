@@ -24,6 +24,8 @@ var saves_done: int = 0
 var write_blocked: bool = false
 
 var _loaded: bool = false
+var _awaiting_adoption: WorldState = null
+var _repair_pending: bool = false
 var _dirty: bool = false
 var _deadline: float = -1.0
 var _failures: int = 0
@@ -80,13 +82,14 @@ func load_world() -> WorldState:
 		_say("repair: " + fix)
 	write_blocked = out.write_blocked
 	_last_saved_at = out.saved_at
-	_loaded = true
+	_loaded = false
+	_awaiting_adoption = state
+	_repair_pending = not fixes.is_empty()
 	_dirty = false
 	_deadline = -1.0
 	_failures = 0
+	set_process(false)
 	bind_world()
-	if not fixes.is_empty():
-		request_save()
 	return state
 
 
@@ -96,8 +99,7 @@ func load_into_world() -> WorldState:
 	return state
 
 
-## Synchronous. Refuses before load_world (an empty boot-time world must never replace a real save)
-## and while a bad file could not be moved aside.
+## Synchronous. Waits until World adopts the loaded state and until unusable files are moved aside.
 func save_now() -> Error:
 	if not _loaded:
 		return ERR_UNAVAILABLE
@@ -123,9 +125,11 @@ func save_now() -> Error:
 ## First request starts a window of `debounce_sec`; requests inside it join the same save, so a
 ## continuous stream of events still saves every window instead of never.
 func request_save() -> void:
+	if not _loaded:
+		return
 	bind_world()
 	_dirty = true
-	if _deadline < 0.0:
+	if not write_blocked and _deadline < 0.0:
 		_deadline = float(clock.call()) + debounce_sec
 		set_process(true)
 
@@ -138,6 +142,7 @@ func flush() -> Error:
 func tick() -> void:
 	if _deadline >= 0.0 and float(clock.call()) >= _deadline:
 		_deadline = -1.0
+		set_process(false)
 		save_now()
 
 
@@ -152,6 +157,8 @@ func reset_world() -> Error:
 		_warn("reset: could not move the save aside (%s); world left as it is" % error_string(err))
 		return err
 	_loaded = true
+	_awaiting_adoption = null
+	_repair_pending = false
 	_dirty = false
 	_deadline = -1.0
 	write_blocked = false
@@ -175,10 +182,15 @@ func bind_world() -> void:
 		commands.event.connect(_on_event)
 
 
-## Every event but REJECTED (nothing changed) and RESET (a load, not a change) alters persisted data.
-## ROOM_CHANGED is kept on purpose: set_active_room emits it and `active_room` is saved.
 func _on_event(e: WorldEvent) -> void:
-	if e.kind != WorldEvent.Kind.REJECTED and e.kind != WorldEvent.Kind.RESET:
+	if e.kind == WorldEvent.Kind.RESET:
+		if _awaiting_adoption != null and world.get("state") == _awaiting_adoption:
+			_awaiting_adoption = null
+			_loaded = true
+			if _repair_pending:
+				_repair_pending = false
+				request_save()
+	elif e.kind != WorldEvent.Kind.REJECTED:
 		request_save()
 
 

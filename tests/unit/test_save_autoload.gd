@@ -8,7 +8,9 @@ func _spawn(h: Harness) -> int:
 
 func _loaded(rig: WorldRig = null, store: SaveStore = null) -> Harness:
 	var h: Harness = harness(rig if rig != null else WorldRig.new(), store if store != null else new_store())
-	h.save.call("load_world")
+	h.save.call("load_into_world")
+	if rig != null:
+		h.world.call("replace_state", rig.state)
 	return h
 
 
@@ -161,7 +163,7 @@ func test_a_state_that_cannot_be_encoded_is_refused_not_written() -> void:
 	assert_eq(files(store), ["world.json"])
 
 
-func test_load_world_logs_and_applies_repairs_and_saves_the_fix() -> void:
+func test_load_world_waits_for_adoption_before_saving_repair() -> void:
 	var rig := WorldRig.new()
 	var s := WorldState.new()
 	var chest: EntityState = add_orphan(s, WorldRig.DEN, 0, &"t:chest")
@@ -170,17 +172,30 @@ func test_load_world_logs_and_applies_repairs_and_saves_the_fix() -> void:
 		ball.z = i
 	s.entities[chest.uid].pos = Vector2(40, 50)
 	var store: SaveStore = new_store()
-	put(store, "world.json", SaveCodec.to_text(s, 10))
+	var original: String = SaveCodec.to_text(s, 10)
+	put(store, SaveFiles.PRIMARY, original)
 	var h: Harness = harness(rig, store)
 	var state: WorldState = h.save.call("load_world")
 	assert_eq(WorldInvariants.check(state, rig.registry, false).size(), 0)
 	var notes: Array[String] = h.save.get("last_notes")
 	assert_eq(notes.size(), 1)
 	assert_true(notes[0].begins_with("repair: "), notes[0])
+	_spawn(h)
 	h.clock.t += 3.0
 	h.save.call("tick")
-	assert_eq(_saved(h), 1, "the repaired world is written back")
-	assert_eq(files(store), ["world.json", "world.json.bak"], "the unrepaired file is the .bak")
+	h.save.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)
+	assert_eq(h.save.call("save_now"), ERR_UNAVAILABLE)
+	assert_eq(_saved(h), 0, "loading alone does not enable persistence of the boot world")
+	assert_eq(store.read_text(SaveFiles.PRIMARY), original)
+	h.world.call("replace_state", WorldState.new())
+	assert_eq(h.save.call("save_now"), ERR_UNAVAILABLE, "only the loaded state enables saving")
+	h.world.call("replace_state", state)
+	h.clock.t += 3.0
+	h.save.call("tick")
+	assert_eq(_saved(h), 1, "persist the repaired state after World adopts it")
+	var persisted: Variant = SaveCodec.parse_text(store.read_text(SaveFiles.PRIMARY))
+	assert_eq(SaveCompare.diff(state, SaveCodec.decode(persisted as Dictionary)), "")
+	assert_eq(store.read_text(SaveFiles.BAK), original)
 
 
 func test_corrupt_save_is_quarantined_and_later_autosaves_leave_it_alone() -> void:
