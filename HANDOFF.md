@@ -264,3 +264,10 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 **Gotchas for others:** furniture has no `DraggableCap` (stays put); toys are tagged `toy`, the toy box accepts only `toy`, the wardrobe only `clothing` (T11 clothing must carry the tag `clothing`). Contents of containers are hidden by RoomView until T12. The shelf and curtains float (wall items) at fixed y. Curtains and lamp are tap-state items; the lamp-on glow is baked into `lamp_on.svg`.
 **Regenerate:** `python3 art-src/bedroom/gen_art.py && python3 art-src/bedroom/gen_content.py`, then `tools/check.sh`.
 **Unverified:** on-device appearance, hitbox feel, draw-call count with the full room (about 15 entities, each one `_draw`), Mali performance of the 2560x1440 SVG background (rasterised once at import).
+
+## 2026-12-09 · Codex · First playable bedroom
+
+- T13, T05 and T08 are integrated. PR #8's clock rollback and pre-adoption autosave findings have regressions. T08 ignores the hidden stub hitboxes. The placeholder table's minor paint gap stays outside the bedroom path.
+- The bedroom opens on a fresh world. Move toys, tap the curtains and lamp, or tap a filled toy box to return its most recent toy. The temporary return action keeps storage reversible until T12.
+- The gate passed 329 tests with a clean validator. Desktop smoke exercised mouse-to-touch, placement, toy return, and save/reopen. Run TM-INT-01 through TM-INT-06 and Android background/kill/reopen on hardware.
+- Continue with feedback (T09), character and outfit work (T10/T11), container peek (T12), the parent gate (T14), and the release slice (T15).

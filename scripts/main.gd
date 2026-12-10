@@ -1,0 +1,54 @@
+extends Node2D
+
+const BEDROOM: StringName = &"core:bedroom"
+const PLACEHOLDER: StringName = &"core:placeholder_room"
+
+@onready var _room: RoomView = $RoomView
+
+
+func _ready() -> void:
+	if OS.has_feature("pc"):
+		Input.emulate_touch_from_mouse = true
+	if Save.has_method("load_into_world"):
+		Save.call("load_into_world")
+
+	var room_id: StringName = World.state.active_room
+	if Content.registry.get_room(room_id) == null:
+		room_id = BEDROOM if Content.registry.get_room(BEDROOM) != null else PLACEHOLDER
+	World.commands.set_active_room(room_id)
+	_room.build(room_id)
+
+	_room.register_tap_handler(StatefulCap, _tap_state)
+	_room.register_tap_handler(ContainerCap, _return_toy)
+
+	var drag := DragController.new()
+	drag.name = "DragController"
+	drag.room = _room
+	_room.add_child(drag)
+	if Feedback.has_method("bind"):
+		Feedback.call("bind", World, drag)
+
+
+func _tap_state(uid: int) -> bool:
+	var entity: EntityState = World.state.get_entity(uid)
+	if entity == null:
+		return false
+	var cap: StatefulCap = WorldRules.cap_of(Content.registry, entity.def_id, StatefulCap) as StatefulCap
+	return cap != null and cap.tap_cycles and World.commands.cycle_state(uid).ok
+
+
+func _return_toy(uid: int) -> bool:
+	# Keep storage reversible until T12 adds container peek.
+	var contents: Array[EntityState] = World.state.children_of(uid, &"contents")
+	if contents.is_empty():
+		return false
+	var def: RoomDef = Content.registry.get_room(_room.room_id)
+	var visible: Rect2 = _room.camera_visible_rect().intersection(Rect2(Vector2.ZERO, def.size))
+	var box: Rect2 = _room.entity_hitbox(uid)
+	var margin: float = minf(48.0, visible.size.x * 0.5)
+	var x: float = box.end.x + margin
+	if x > visible.end.x - margin:
+		x = box.position.x - margin
+	var point := Vector2(clampf(x, visible.position.x + margin, visible.end.x - margin), def.floor_y)
+	var toy: EntityState = contents.back()
+	return World.commands.detach(toy.uid, point).ok
