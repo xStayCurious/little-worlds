@@ -6,7 +6,7 @@
 | Role / provider | implementer / <Claude\|Codex\|human> |
 | Branch | task/T<NN>-<slug> |
 | Depends | T.., T.. (all `done` in PROGRESS.md: yes/no) |
-| Reviewer (different provider) | <provider> |
+| Review (if useful) | <scope or findings> |
 
 ## Goal
 <One or two sentences copied or refined from ROADMAP.md.>
