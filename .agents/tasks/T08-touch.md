@@ -6,7 +6,7 @@
 | Role / provider | implementer / Codex |
 | Branch | task/T08-touch |
 | Depends | T07 (PR #6 merged at ef946c6) |
-| Reviewer | Claude reviewed ee45e94. Owner waived another independent review for this milestone. |
+| Reviewer | Claude reviewed ee45e94. D-025 makes follow-up review optional. |
 
 ## Goal
 

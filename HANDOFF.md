@@ -193,7 +193,6 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Tests must call `EntityFactory.clear()` if they register builders (static state).
 - Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
 
-
 ## 2026-12-09 · Codex (orchestrator) · T07 integration and T08 touch implementation
 
 **State:** PR #6 merged at `ef946c6`. T08 is in review. The main scene still launches the stub.
@@ -213,3 +212,55 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 **Open**
 
 - The T07 reviewer scratch logs record stale views if the same RoomView is removed and re-added after intervening model changes. The active room flow creates or rebuilds the view. Retain a regression if a later feature reuses detached views.
+
+## 2026-12-09 · Claude (implementer) · T05 persistence
+
+**State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
+
+**Done**
+- `scripts/save/`: `SaveCodec` (encode/decode/to_text/parse_text/repair), `SaveRepair`, `SaveMigrations` (`_migrate_N_to_N1` chain, none shipped), `SaveStore` (file seam), `SaveFiles` (write sequence, load, quarantine, set-aside). `autoload/save.gd` is the timing and World wiring.
+- `WorldState.extra` added (T04 file, one field) for unknown top-level keys. C4 got an "Additions made by T05" paragraph.
+- Tests: codec, repair (each case ends in a clean `WorldInvariants.check`), files (corruption matrix, fault injection), autoload (debounce, notifications, reset), fuzz (3 seeds x 1,000 steps, round trip every 100) and 500-entity timing.
+
+**Next (for T08b / T14)**
+1. Boot: `Save.load_into_world()` (or `World.replace_state(Save.load_world())`), then `World.commands.set_active_room(...)` to seed. After `reset_world()` do the same.
+2. T14 calls `Save.reset_world()` behind the gate.
+3. FEATURES F-13/F-14 status is still `planned` (not in T05's Owns).
+
+**Risks / gotchas**
+- Never call `JSON.parse_string` on untrusted text (it logs an engine error); use `SaveCodec.parse_text`.
+- `Save.save_now()` refuses until `load_world()` ran, so a boot-time empty world cannot replace a real save.
+- Lifecycle notifications only save when something changed; `quit()` does not trigger a save by itself (the 2 s window applies).
+- Tests build their own `Save`/`World` nodes (`SaveTestCase.harness`); the real autoload writes to `user://saves`.
+
+
+## 2026-12-09 · Codex (implementer) · T05 persistence review fixes
+
+**State:** Recovery fixes for PR #7 are ready for fresh review.
+
+**Done**
+- Preserved the newest valid temporary save across failed promotions and later write attempts. An interrupted rotation can restore the previous backup before trying the promotion again. A valid backup newer than the primary remains in place when committing the next save.
+- Assigned each save an increasing timestamp even when the system clock repeats or moves backwards. Reset flushes pending edits before moving the save to its undo filename.
+- Fixed repair for stale numeric UID counters and orphan slot conflicts. The codec rejects UIDs outside exact JSON integer bounds and position values that overflow float32.
+
+**Next**
+1. Review the updated PR and reproduce the full gate.
+2. Verify Android background, force-stop and relaunch with a populated world using the persistence checks in TEST_MATRIX.md.
+
+
+
+## 2026-12-09 · Codex (implementer) · T05 loaded-world adoption
+
+**State:** The two T05 save-loss findings from PR #8 are addressed on PR #7.
+
+- Use `Save.load_into_world()` or `World.replace_state(Save.load_world())` before seeding the room. `load_world()` alone leaves autosave disarmed until the returned state is adopted. Repairs are scheduled for persistence on adoption.
+- Save timestamps advance from the loaded timestamp across launches, preserving save order when the device clock goes backwards. A failed quarantine leaves the original file untouched and saving stays blocked for that session.
+
+## T13 bedroom content (Claude, 2026-12-09)
+**State:** done on `task/T13-bedroom`, `tools/check.sh` green (217 passed, validator 0 findings). Not merged.
+**What exists:** room `core:bedroom` (2560x1440, floor_y 1060) in `content/core/rooms/bedroom.tres`, referenced by `content/core/sets/bedroom.tres` (12 items: bed, wardrobe, toy_box, shelf, bedside_lamp, curtains, teddy, book, blocks, beach_ball, toy_car, rubber_duck). Seeds: teddy and car rest on the bed, book and duck on the shelf. IDs avoid the placeholder ones (`core:lamp`, `core:ball`).
+**To show it:** `scenes/dev/room_preview.tscn` hardcodes `core:placeholder_room`; T08b should load `core:bedroom` (rename the constant). Seed props: lamp `state=off`, curtains `state=open`.
+**Geometry:** every pivot is the outer edge of the outline, so a resting object touches its surface exactly (this also fixes the T07 review's floating-ball issue for the new room; the placeholder room is untouched). Bed surface: mattress y=-237 (x -40..200) and pillow y=-275 (x -170..-60). Anchors (relative to the bed pivot): `sit` (150,-237), `lie` (-40,-237). T10 may need to nudge them to the character rig's seat point; change `gen_content.py` and regenerate.
+**Gotchas for others:** furniture has no `DraggableCap` (stays put); toys are tagged `toy`, the toy box accepts only `toy`, the wardrobe only `clothing` (T11 clothing must carry the tag `clothing`). Contents of containers are hidden by RoomView until T12. The shelf and curtains float (wall items) at fixed y. Curtains and lamp are tap-state items; the lamp-on glow is baked into `lamp_on.svg`.
+**Regenerate:** `python3 art-src/bedroom/gen_art.py && python3 art-src/bedroom/gen_content.py`, then `tools/check.sh`.
+**Unverified:** on-device appearance, hitbox feel, draw-call count with the full room (about 15 entities, each one `_draw`), Mali performance of the 2560x1440 SVG background (rasterised once at import).

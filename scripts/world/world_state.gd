@@ -8,6 +8,9 @@ var active_room: StringName = &""
 var seeded: Array[StringName] = []
 ## uid -> EntityState
 var entities: Dictionary = {}
+## Unknown top-level save keys, kept so a newer or older build's data survives a round trip (C4).
+## Owned by SaveCodec; WorldCommands never touches it.
+var extra: Dictionary = {}
 
 
 func get_entity(uid: int) -> EntityState:
