@@ -48,8 +48,12 @@ static func encode(s: WorldState, saved_at: int = -1) -> Dictionary:
 ## would silently turn NaN into null and INF into 1e99999).
 static func to_text(s: WorldState, saved_at: int = -1) -> String:
 	var d: Dictionary = encode(s, saved_at)
-	if not WorldRules.is_json_safe(d):
+	if not WorldRules.is_json_safe(d) or s.next_uid < 1 or s.next_uid > MAX_EXACT_INT:
 		return ""
+	for row: Dictionary in d["entities"]:
+		var uid: int = int(row["uid"])
+		if uid < 1 or uid >= MAX_EXACT_INT:
+			return ""
 	return JSON.stringify(d)
 
 

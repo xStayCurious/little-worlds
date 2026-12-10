@@ -219,7 +219,7 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 **State:** Recovery fixes for PR #7 are ready for fresh review.
 
 **Done**
-- Preserved the newest valid temporary save across failed promotions and later write attempts. An interrupted rotation can restore the previous backup before trying the promotion again.
+- Preserved the newest valid temporary save across failed promotions and later write attempts. An interrupted rotation can restore the previous backup before trying the promotion again. A valid backup newer than the primary remains in place when committing the next save.
 - Assigned each save an increasing timestamp even when the system clock repeats or moves backwards. Reset flushes pending edits before moving the save to its undo filename.
 - Fixed repair for stale numeric UID counters and orphan slot conflicts. The codec rejects UIDs outside exact JSON integer bounds and position values that overflow float32.
 

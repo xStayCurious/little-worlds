@@ -314,3 +314,48 @@ func test_loader_uses_the_migration_chain_it_is_given() -> void:
 	var store: SaveStore = new_store()
 	put(store, "world.json", JSON.stringify({"schema": 0, "next_uid": 2, "active_room": "", "saved_at": 9, "things": [{"id": 1, "def_id": "t:ball", "room": "t:den", "x": 1.0, "y": 2.0}]}))
 	assert_eq(_count(SaveFiles.load_best(store, SaveFakeMigrations.new(), NOW)), 1)
+
+
+
+func test_recovery_keeps_valid_backup_beside_a_corrupt_primary() -> void:
+	var store: SaveStore = new_store()
+	put(store, SaveFiles.PRIMARY, "corrupt primary")
+	put(store, SaveFiles.BAK, _text(2, 20))
+	put(store, SaveFiles.TMP, _text(3, 30))
+	assert_eq(_count(_load(store)), 3)
+	assert_eq(store.read_text(SaveFiles.PRIMARY), _text(3, 30))
+	assert_eq(store.read_text(SaveFiles.BAK), _text(2, 20))
+	assert_eq(store.read_text("world.json.corrupt-%d" % NOW), "corrupt primary")
+
+
+func test_next_write_keeps_the_backup_when_it_was_the_newest_valid_save() -> void:
+	for prior_primary: String in ["", "corrupt primary", _text(1, 10)]:
+		var store: SaveStore = new_store()
+		if not prior_primary.is_empty():
+			put(store, SaveFiles.PRIMARY, prior_primary)
+		put(store, SaveFiles.BAK, _text(2, 20))
+		assert_eq(_load(store).source, SaveFiles.BAK)
+		assert_eq(SaveFiles.write(store, _text(3, 30)), OK)
+		assert_eq(store.read_text(SaveFiles.BAK), _text(2, 20), "keeps the backup selected on load")
+		assert_eq(store.read_text(SaveFiles.PRIMARY), _text(3, 30))
+
+
+func test_rotation_recovery_can_restore_the_only_valid_parked_backup() -> void:
+	var store: SaveStore = new_store()
+	put(store, SaveFiles.PRIMARY, "corrupt primary")
+	put(store, SaveFiles.BAK, "corrupt backup")
+	put(store, SaveFiles.PARKED_BAK, _text(2, 20))
+	assert_eq(_count(_load(store)), 2)
+	assert_eq(store.read_text(SaveFiles.BAK), _text(2, 20))
+	assert_eq(store.read_text("world.json.bak.corrupt-%d" % NOW), "corrupt backup")
+
+
+func test_out_of_range_uid_quarantines_the_whole_candidate_without_dropping_its_row() -> void:
+	var store: SaveStore = new_store()
+	var invalid: String = _text(2, 30).replace('"uid":2', '"uid":9007199254740993')
+	put(store, SaveFiles.PRIMARY, invalid)
+	put(store, SaveFiles.BAK, _text(1, 20))
+	var out: SaveFiles.LoadOutcome = _load(store)
+	assert_eq(out.source, SaveFiles.BAK)
+	assert_eq(_count(out), 1)
+	assert_eq(store.read_text("world.json.corrupt-%d" % NOW), invalid)

@@ -26,8 +26,9 @@ static func write(store: SaveStore, text: String, migrations: SaveMigrations = n
 	var err: Error = store.ensure_dir()
 	if err != OK:
 		return err
+	var now_unix: int = int(Time.get_unix_time_from_system())
 	if store.exists(TMP) or store.exists(PARKED_BAK):
-		var recovery: LoadOutcome = load_best(store, migrations, int(Time.get_unix_time_from_system()))
+		var recovery: LoadOutcome = load_best(store, migrations, now_unix)
 		if recovery.write_blocked:
 			return ERR_LOCKED
 		if recovery.source == TMP and store.exists(TMP):
@@ -41,33 +42,57 @@ static func write(store: SaveStore, text: String, migrations: SaveMigrations = n
 	var parsed: Variant = SaveCodec.parse_text(back)
 	if parsed == null or SaveCodec.decode(parsed as Dictionary) == null:
 		return ERR_FILE_CORRUPT
-	return _install_tmp(store)
+	return _install_tmp(store, migrations, now_unix)
 
 
-static func _install_tmp(store: SaveStore) -> Error:
+static func _install_tmp(store: SaveStore, migrations: SaveMigrations, now_unix: int) -> Error:
 	if not store.exists(PRIMARY):
 		return store.rename(TMP, PRIMARY)
+	var primary: SaveCodec.Decoded = _read_candidate(store, PRIMARY, migrations)
+	if primary.state == null:
+		if quarantine(store, PRIMARY, now_unix) == "":
+			return ERR_LOCKED
+		return store.rename(TMP, PRIMARY)
 	if store.exists(BAK):
-		var parked: Error = store.rename(BAK, PARKED_BAK)
-		if parked != OK:
-			return parked
+		var backup: SaveCodec.Decoded = _read_candidate(store, BAK, migrations)
+		if backup.state == null:
+			if quarantine(store, BAK, now_unix) == "":
+				return ERR_LOCKED
+		elif backup.saved_at > primary.saved_at:
+			# Keep the backup we loaded when the primary was older.
+			return store.rename(TMP, PRIMARY)
+		else:
+			var parked: Error = store.rename(BAK, PARKED_BAK)
+			if parked != OK:
+				return parked
 	var err: Error = store.rename(PRIMARY, BAK)
 	if err == OK:
 		err = store.rename(TMP, PRIMARY)
 	if err != OK and not store.exists(PRIMARY):
 		if store.rename(BAK, PRIMARY) != OK:
 			return err
-	_recover_rotation(store)
+	_recover_rotation(store, migrations, now_unix)
 	return err
 
 
-static func _recover_rotation(store: SaveStore) -> Error:
+static func _recover_rotation(store: SaveStore, migrations: SaveMigrations, now_unix: int) -> Error:
 	if not store.exists(PARKED_BAK):
 		return OK
 	if store.exists(BAK):
 		if store.exists(PRIMARY):
-			# A committed primary makes the parked generation obsolete.
-			return ERR_LOCKED if store.exists(TMP) else store.remove(PARKED_BAK)
+			if store.exists(TMP):
+				return ERR_LOCKED
+			var parked: SaveCodec.Decoded = _read_candidate(store, PARKED_BAK, migrations)
+			var backup: SaveCodec.Decoded = _read_candidate(store, BAK, migrations)
+			if parked.state == null:
+				return ERR_LOCKED if quarantine(store, PARKED_BAK, now_unix) == "" else OK
+			if backup.state == null:
+				if quarantine(store, BAK, now_unix) == "":
+					return ERR_LOCKED
+				return store.rename(PARKED_BAK, BAK)
+			if parked.saved_at > backup.saved_at:
+				return store.rename(PARKED_BAK, BAK)
+			return store.remove(PARKED_BAK)
 		var err: Error = store.rename(BAK, PRIMARY)
 		if err != OK:
 			return err
@@ -76,7 +101,7 @@ static func _recover_rotation(store: SaveStore) -> Error:
 
 static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: int) -> LoadOutcome:
 	var out := LoadOutcome.new()
-	if _recover_rotation(store) != OK:
+	if _recover_rotation(store, migrations, now_unix) != OK:
 		out.write_blocked = true
 		out.notes.append("could not recover the previous backup rotation")
 	var best_name: String = ""
@@ -85,12 +110,7 @@ static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: in
 	for name: String in LOAD_ORDER:
 		if not store.exists(name):
 			continue
-		var parsed: Variant = SaveCodec.parse_text(store.read_text(name))
-		if parsed == null:
-			bad.append(name)
-			out.notes.append("%s is not a JSON object" % name)
-			continue
-		var decoded: SaveCodec.Decoded = SaveCodec.decode_full(parsed as Dictionary, migrations)
+		var decoded: SaveCodec.Decoded = _read_candidate(store, name, migrations)
 		if decoded.state == null:
 			(newer if decoded.newer else bad).append(name)
 			out.notes.append("%s unusable: %s" % [name, decoded.error])
@@ -111,9 +131,18 @@ static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: in
 			out.notes.append("could not move %s aside" % name)
 		else:
 			out.quarantined.append(moved)
-	if best_name == TMP and not out.write_blocked and _install_tmp(store) != OK:
+	if best_name == TMP and not out.write_blocked and _install_tmp(store, migrations, now_unix) != OK:
 		out.notes.append("could not promote the tmp to the primary")
 	return out
+
+
+static func _read_candidate(store: SaveStore, name: String, migrations: SaveMigrations) -> SaveCodec.Decoded:
+	var parsed: Variant = SaveCodec.parse_text(store.read_text(name))
+	if parsed is Dictionary:
+		return SaveCodec.decode_full(parsed, migrations)
+	var decoded := SaveCodec.Decoded.new()
+	decoded.error = "not a JSON object"
+	return decoded
 
 
 ## world.json -> world.json.corrupt-<unix>; never replaces an existing file. "" on failure.
@@ -128,8 +157,8 @@ static func quarantine(store: SaveStore, name: String, now_unix: int) -> String:
 
 ## "Reset world": every save file is renamed to a world.reset.* sibling, replacing the previous reset
 ## generation, never deleted. The .bak and .tmp go too, or the next boot would resurrect the old world.
-static func set_aside(store: SaveStore) -> Error:
-	var first: Error = _recover_rotation(store)
+static func set_aside(store: SaveStore, migrations: SaveMigrations = null) -> Error:
+	var first: Error = _recover_rotation(store, migrations, int(Time.get_unix_time_from_system()))
 	if first != OK:
 		return first
 	for name: String in LOAD_ORDER:

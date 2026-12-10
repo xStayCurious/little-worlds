@@ -147,7 +147,7 @@ func reset_world() -> Error:
 	_setup_defaults()
 	var err: Error = flush() if _loaded else OK
 	if err == OK:
-		err = SaveFiles.set_aside(store)
+		err = SaveFiles.set_aside(store, migrations)
 	if err != OK:
 		_warn("reset: could not move the save aside (%s); world left as it is" % error_string(err))
 		return err

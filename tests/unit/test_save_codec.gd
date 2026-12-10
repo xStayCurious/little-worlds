@@ -232,3 +232,27 @@ func test_codec_rejects_uids_that_cannot_keep_their_successor_in_json() -> void:
 	(d["entities"] as Array)[0]["uid"] = 9007199254740992
 	var parsed: Variant = SaveCodec.parse_text(JSON.stringify(d))
 	assert_null(SaveCodec.decode(parsed as Dictionary))
+
+
+
+func test_highest_supported_uid_preserves_its_reserved_successor() -> void:
+	var s := WorldState.new()
+	var e := EntityState.new()
+	e.uid = SaveCodec.MAX_EXACT_INT - 1
+	e.def_id = &"t:ball"
+	e.room_id = &"t:den"
+	s.entities[e.uid] = e
+	s.next_uid = SaveCodec.MAX_EXACT_INT
+	var parsed: Variant = SaveCodec.parse_text(SaveCodec.to_text(s, 5))
+	assert_not_null(parsed)
+	if parsed == null:
+		return
+	var world: WorldState = SaveCodec.decode(parsed as Dictionary)
+	assert_not_null(world)
+	if world == null:
+		return
+	assert_eq(world.next_uid, s.next_uid)
+	assert_eq(world.entities.size(), 1)
+	assert_not_null(world.get_entity(e.uid))
+	s.next_uid += 1
+	assert_eq(SaveCodec.to_text(s, 5), "", "an exhausted counter cannot overwrite a save")
