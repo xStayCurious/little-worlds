@@ -7,14 +7,14 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | Task | Title | Status | Assignee (role/provider) | Branch/PR |
 |---|---|---|---|---|
 | T00 | Architecture review (Claude auditors; D-020) | done (PR #1 merged) | claude-architect + 2 fresh auditors | PR #1 |
-| T00b | Codex re-review (non-blocking) | waiting (Codex unavailable) | codex-reviewer / Codex | — |
+| T00b | Codex re-review (non-blocking) | in-review | reviewer / Codex | review/t00b-codex |
 | T01 | Project skeleton, tooling, CI, dev APK | done (merged) | implementer / Claude | task/T01-skeleton |
 | T02 | Content schema classes | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T03) |
 | T03 | Content registry and core pack scaffold | done (merged) | implementer / Claude | task/T02-T03-content (combined PR with T02) |
-| T04 | World model and commands | in-review | implementer / Claude | task/T04-world (stacked on PR #3) |
+| T04 | World model and commands | done (merged) | implementer / Claude | PR #5 |
 | T05 | Persistence | waiting | — | — |
 | T06 | Asset validator | done (merged) | implementer / Claude | task/T06-validator |
-| T07 | Room view and entity views | in-review | implementer / Claude | task/T07-room-view |
+| T07 | Room view and entity views | done (merged) | implementer / Claude | PR #6 |
 | T08 | Touch, drag and drop | waiting | — | — |
 | T08b | Walking skeleton (first playable APK) | waiting | — | — |
 | T09 | Feedback service and SFX | waiting | — | — |
@@ -36,3 +36,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T04 complete on `task/T04-world`, stacked on the T02+T03 branch: `WorldState`, `WorldCommands` (every C3 command and invariant), `WorldSeeder`, `RoomGeometry`, `WorldInvariants`, `World` autoload, 3 x 1,000-step property tests. Awaiting a fresh reviewer; retarget the PR to main after PR #3 merges.
 - 2026-12-09 · Claude (implementer) · T06 complete on `task/T06-validator`: `tools/validate_assets.gd` plus rule classes in `tools/validator/` (content graph and load capture, DefSet listing, license table, textures and backgrounds, naming, SVG hygiene, hip-only position tracks, credits sync, export presets), 28 tests over 25 fixtures (plus SVGs built at run time) in `tests/fixtures/validator/`. Awaiting a fresh reviewer.
 - 2026-12-09 · Claude (implementer) · T07 complete on `task/T07-room-view`: `RoomView` (event-driven, camera clamp, drag layer, tap registry), `EntityView`/`ItemView`, `EntityFactory`, `RoomCamera`, dev scene `scenes/dev/room_preview.tscn`, 38 headless tests. Awaiting a fresh reviewer.
+- 2026-12-09 · Codex (reviewer) · Completed the bounded T00b review of implemented systems. Follow-ups are recorded in `.agents/reviews/0002-codex-rereview.md` and leave the T08b path open. Updated T04 and T07 status to match Git.
