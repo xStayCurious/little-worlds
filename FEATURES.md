@@ -1,6 +1,6 @@
 # Features
 
-Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** column is shared append-only. Change the other columns with a decision entry.
+Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferred`. Only the **Status** column is shared append-only. Change the other columns with a decision entry.
 
 | ID | Feature | System | Phase | Task | Status |
 |---|---|---|---|---|---|
@@ -10,21 +10,30 @@ Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** 
 | F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | done |
 | F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | in-progress |
 | F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | planned |
-| F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | planned |
-| F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | planned |
-| F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | planned |
+| F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | done |
+| F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | done |
+| F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | done |
 | F-10 | Dress characters across head/top/bottom/feet slots; swap and remove | Clothing | 1 | T11 | planned |
-| F-11 | Characters hold a small item in hand | Clothing/Equip | 1 (stretch) | T11 | planned |
+| F-11 | Characters hold a small item in hand | Clothing/Equip | 1 (stretch) | T11 | deferred |
 | F-12 | Moving furniture carries the characters and items on it | World | 1 | T04/T07 | planned |
 | F-13 | World autosaves and restores exactly after an app kill | Persistence | 1 | T05 | in-progress |
 | F-14 | Corrupt-save recovery from backup | Persistence | 1 | T05 | done |
-| F-15 | Sound, particles and haptics for every interaction | Feedback | 1 | T09 | planned |
+| F-15 | Sound, particles and haptics for every interaction | Feedback | 1 | T09 | deferred |
 | F-16 | Parent gate with volume, haptics, reset and credits | UI | 1 | T14 | planned |
-| F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | in-review |
-| F-18 | Asset and license validator in the gate | Validation | 1 | T06 | planned |
+| F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | done |
+| F-18 | Asset and license validator in the gate | Validation | 1 | T06 | done |
 | F-19 | Bedroom slice room | Content | 1 | T13 | done |
-| F-20 | Door exits and room transitions | Navigation | 2 | T16 | planned |
-| F-21 | Carry items between rooms | Navigation | 2 | T18 | planned |
-| F-22 | Kitchen room | Content | 2 | T17 | planned |
-| F-23 | Wordless map screen | Navigation | 3 | — | planned |
+| F-20 | Door exits and room transitions | Navigation | 2 | T16 | in-progress |
+| F-21 | Carry items between rooms | Navigation | 2 | T18 | deferred |
+| F-22 | Kitchen room (superseded by the location list in PRODUCT.md) | Content | 2 | former T17 | deferred |
+| F-23 | Wordless world map with regions and destinations | Navigation | 2 | T16 | in-progress |
 | F-24 | Undo | — | — | — | deferred (dragging back is the undo; see ARCHITECTURE §7) |
+| F-25 | Garden destination | Content | 2 | T17 | in-progress |
+| F-26 | Persistent rooms across travel and reopen | Persistence | 2 | T16 | in-progress |
+| F-27 | Character-centered dress-up and unlimited clothing copies | Dress-up | Sandbox | T11 | planned |
+| F-28 | Five editable characters, child and adult, and global character tray | Characters | Sandbox | — | planned |
+| F-29 | Dog-first pet creator, pet tray and non-punitive care | Pets | Sandbox | — | planned |
+| F-30 | Gravity with stacking and bounce | World | Sandbox | — | planned |
+| F-31 | Freely accessible activities and minigames | Sandbox | Sandbox | — | planned |
+| F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | proposed |
+| F-33 | Adventure mode and progression | Adventure | — | — | deferred |
