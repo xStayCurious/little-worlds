@@ -4,10 +4,10 @@ Status: `planned` · `in-progress` · `done` · `deferred`. Only the **Status** 
 
 | ID | Feature | System | Phase | Task | Status |
 |---|---|---|---|---|---|
-| F-01 | Pick up and drag any draggable item with one finger | Touch | 1 | T08 | planned |
-| F-02 | Multi-finger simultaneous drags (up to 5) | Touch | 1 | T08 | planned |
-| F-03 | Dropped items fall onto the highest surface or the floor | Touch | 1 | T08 | planned |
-| F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | planned |
+| F-01 | Pick up and drag any draggable item with one finger | Touch | 1 | T08 | in-progress |
+| F-02 | Multi-finger simultaneous drags (up to 5) | Touch | 1 | T08 | in-progress |
+| F-03 | Dropped items fall onto the highest surface or the floor | Touch | 1 | T08 | in-progress |
+| F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | in-progress |
 | F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | planned |
 | F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | planned |
 | F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | planned |

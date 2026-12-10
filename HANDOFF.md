@@ -193,6 +193,26 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Tests must call `EntityFactory.clear()` if they register builders (static state).
 - Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
 
+## 2026-12-09 · Codex (orchestrator) · T07 integration and T08 touch implementation
+
+**State:** PR #6 merged at `ef946c6`. T08 is in review. The main scene still launches the stub.
+
+**Done**
+
+- Reproduced T07's 205 tests, validator and public audit. Exact-head CI succeeded. Five SubViewport sizes matched the rendered camera transform. The independent review is on PR #6.
+- Implemented C5 touch processing, visual previews, camera gestures and pivot-based placement. The tests cover multi-touch, invalidation, overlap, cancellation, and viewport input.
+- Confirmed that the placeholder ball's gap comes from the authored table and ball geometry. T08b owns the correction.
+- Reproduced T05's save-loss windows; the recovery changes are tracked in PR #7, independently of the walking skeleton.
+
+**Next**
+
+1. Obtain fresh human or Claude review of the T08 head and verify its CI before merging.
+2. Implement T08b on integrated T08, verify the development APK, then run TM-INT-01 through TM-INT-06 on the available devices.
+
+**Open**
+
+- The T07 reviewer scratch logs record stale views if the same RoomView is removed and re-added after intervening model changes. The active room flow creates or rebuilds the view. Retain a regression if a later feature reuses detached views.
+
 ## 2026-12-09 · Claude (implementer) · T05 persistence
 
 **State:** implemented on `task/T05-save`; `tools/check.sh` is green with the save tests included.
