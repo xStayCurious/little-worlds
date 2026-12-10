@@ -193,3 +193,12 @@ The newest entry goes at the **bottom**. Each entry follows `.agents/templates/h
 - Tests must call `EntityFactory.clear()` if they register builders (static state).
 - Dropped views are `queue_free`d: freed one frame later, but already out of the tree and `_views`.
 
+
+## T13 bedroom content (Claude, 2026-12-09)
+**State:** done on `task/T13-bedroom`, `tools/check.sh` green (217 passed, validator 0 findings). Not merged.
+**What exists:** room `core:bedroom` (2560x1440, floor_y 1060) in `content/core/rooms/bedroom.tres`, referenced by `content/core/sets/bedroom.tres` (12 items: bed, wardrobe, toy_box, shelf, bedside_lamp, curtains, teddy, book, blocks, beach_ball, toy_car, rubber_duck). Seeds: teddy and car rest on the bed, book and duck on the shelf. IDs avoid the placeholder ones (`core:lamp`, `core:ball`).
+**To show it:** `scenes/dev/room_preview.tscn` hardcodes `core:placeholder_room`; T08b should load `core:bedroom` (rename the constant). Seed props: lamp `state=off`, curtains `state=open`.
+**Geometry:** every pivot is the outer edge of the outline, so a resting object touches its surface exactly (this also fixes the T07 review's floating-ball issue for the new room; the placeholder room is untouched). Bed surface: mattress y=-237 (x -40..200) and pillow y=-275 (x -170..-60). Anchors (relative to the bed pivot): `sit` (150,-237), `lie` (-40,-237). T10 may need to nudge them to the character rig's seat point; change `gen_content.py` and regenerate.
+**Gotchas for others:** furniture has no `DraggableCap` (stays put); toys are tagged `toy`, the toy box accepts only `toy`, the wardrobe only `clothing` (T11 clothing must carry the tag `clothing`). Contents of containers are hidden by RoomView until T12. The shelf and curtains float (wall items) at fixed y. Curtains and lamp are tap-state items; the lamp-on glow is baked into `lamp_on.svg`.
+**Regenerate:** `python3 art-src/bedroom/gen_art.py && python3 art-src/bedroom/gen_content.py`, then `tools/check.sh`.
+**Unverified:** on-device appearance, hitbox feel, draw-call count with the full room (about 15 entities, each one `_draw`), Mali performance of the 2560x1440 SVG background (rasterised once at import).
