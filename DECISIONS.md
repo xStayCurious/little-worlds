@@ -33,6 +33,9 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 | D-025 | Check-driven integration and optional review | Accepted |
 
 ---
+| D-026 | Sandbox roadmap and deferred Adventure | Accepted |
+| D-027 | Room-keyed navigation and compatible dev updates | Accepted |
+
 
 ### D-001: Pin Godot 4.7.2-stable, statically typed GDScript
 - **Status:** Accepted 2026-12-09 by the owner. Availability was verified on the official `godotengine/godot` GitHub release `4.7.2-stable` (published 2026-08-18, not a prerelease; build `4.7.2.stable.official.ed1daf0bf`).
@@ -157,3 +160,12 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 - **Decision:** Implementers may merge their own PR after the local gate, public audit, and exact-head CI pass. Seek independent review for particularly complex or high-risk changes. Use mutation testing when it materially validates critical behavior.
 - **Rationale:** Little Worlds is a personal offline game. Small changes, specific regressions and concise handoffs help get playable features to the owner sooner.
 - **Boundaries:** Keep ownership and worktree isolation, child privacy, offline operation and recovery of existing saves. Additional gates require a concrete risk they address. This supersedes D-020 and updates D-013.
+
+
+### D-026: Sandbox roadmap and deferred Adventure (owner decision)
+
+Depth, multiple locations, dress-up and dog-first pets set the Sandbox direction in PRODUCT.md. Navigation is the active milestone. The prior single-room slice and numeric rollout order no longer set delivery priorities. Adventure is entirely deferred.
+
+### D-027: Room-keyed navigation and compatible dev updates
+
+Use RoomDef IDs as destination keys and RoomExit for direct connections. Keep navigation data independent of saves. Travel activates a room through WorldCommands and leaves entities in their rooms. Add new seeds through existing room/seed keys. Shared core registration can grow under the integration task's ownership. Reuse the existing local Android Dev signer for install-over updates, and advance only the Dev version code.

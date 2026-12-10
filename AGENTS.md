@@ -2,14 +2,9 @@
 
 This is the canonical guide for **every** contributor: Claude, Codex, or a human. Provider-specific notes are in `CLAUDE.md` and `.agents/roles/`.
 
-## Read first, in order
+## Start a session
 
-1. `HANDOFF.md`: where things stand right now, and what's next.
-2. `PRODUCT.md`: what we're building and the non-negotiables.
-3. `ARCHITECTURE.md` and `CONTRACTS.md`: how it fits together, and the interfaces you must honour.
-4. `ROADMAP.md`: the backlog. Find your task there.
-5. `DECISIONS.md`: why things are the way they are. Don't relitigate an `Accepted` decision without new evidence.
-6. `DEVELOPMENT.md` (toolchain setup and verification) and `RELEASING.md` (signing and distribution) when your task touches tooling or builds.
+Read the current-state summary at the top of `HANDOFF.md`, then `PRODUCT.md`, the active milestone in `ROADMAP.md`, and the `PROGRESS.md` task board. Verify the actual Git branch, worktree, and PR state. Read only the relevant architecture, contracts, decisions and task records. Read the build and distribution guides for tooling or signing work.
 
 ## Project facts
 
@@ -29,8 +24,8 @@ This repository and its history are **public**.
 
 ## Working a task
 
-1. Pick the lowest-numbered `ready` task in `PROGRESS.md` whose dependencies are all `done`.
-2. Copy `.agents/templates/task.md` to `.agents/tasks/T<NN>-<slug>.md`, fill it in from `ROADMAP.md`, and set the task to `in-progress` in `PROGRESS.md` with your role and provider.
+1. Work within the owner-authorized milestone in `ROADMAP.md`. Select an available task that advances it. Task numbers are stable identifiers.
+2. Record scope, provider, branch and ownership in the task record and set its board status before substantive implementation. Update the current handoff at milestones and before ending a session.
 3. Branch from the current integration branch as `task/T<NN>-<slug>`. Concurrent implementers use separate worktrees.
 4. Touch **only** the files the task **Owns**, plus the shared append-only files below.
 5. Write the task’s regression tests alongside the code. Use mutation testing when it materially validates critical behavior. Otherwise it is optional.
@@ -40,13 +35,12 @@ This repository and its history are **public**.
 ### Shared append-only files
 
 These may be edited by any task, **only by appending** within their designated section:
-`PROGRESS.md` (log section, and your own task's row only), `HANDOFF.md` (entries), `ASSET_LICENSES.md` (registry rows), `FEATURES.md` (status column only), and the registration block in `scripts/main.gd` (one line per registered kind or handler).
-If a rebase conflicts in one of these, keep both sides. **Content is not shared:** each task owns its own `content/core/sets/<owner>.tres` DefSet; `content/core/pack.tres` is written once by T03. Ownership of `X` includes `X.uid` and `X.import`. `project.godot` and `export_presets.cfg` are owned by one task at a time and the section is named in the task's Owns.
+`PROGRESS.md` (log section, and your own task's row only), `HANDOFF.md` (update the current summary, preserve useful history), `ASSET_LICENSES.md` (registry rows), `FEATURES.md` (status column only), and the registration block in `scripts/main.gd` (one line per registered kind or handler).
+If a rebase conflicts in one of these, keep both sides. **Content is not shared:** each task owns its own `content/core/sets/<owner>.tres` DefSet; the current milestone owner sequences any shared pack registration changes. Ownership of `X` includes `X.uid` and `X.import`. `project.godot` and `export_presets.cfg` are owned by one task at a time and the section is named in the task's Owns.
 
 ### Contract changes
 
-If your task needs something not in `CONTRACTS.md`, or needs to change it:
-stop, write a `Proposed` entry in `DECISIONS.md` (template `.agents/templates/decision.md`), and mark the task `blocked` in `PROGRESS.md`. The architect resolves it. Don't work around a contract silently.
+Document meaningful contract changes in `DECISIONS.md` and update `CONTRACTS.md` in the authorized task. Ask the owner about consequential changes outside the active milestone.
 
 ## Coding conventions
 

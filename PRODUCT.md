@@ -1,21 +1,29 @@
 # Product: Little Worlds
 
-## One line
+Little Worlds is an offline, Android-first digital dollhouse for ages 3–10. Children can explore, dress characters, play with objects and return to worlds they recognise. Keep the existing visual aesthetic, make play wordless and forgiving, and develop each feature deeply before adding breadth.
 
-A calm, open-ended digital dollhouse. Children pick up anything, put it anywhere, dress characters, and come back to find the world exactly as they left it.
+## Modes
 
-## Audience
+- **Sandbox** gives free access to all available locations, characters, clothing, pets, objects, activities and future minigames. Play has no unlock requirements. Rooms keep their object positions, contents and state indefinitely across travel and app restarts.
+- **Adventure** is deferred in full. It may eventually link simple activities to unlocks. Its progression, rewards, economy, quests, interface and architecture are outside the current plan.
 
-- **Players:** children ages 3–10. Many can't read yet. Motor control varies widely (ages 3–4 are imprecise and use several fingers at once).
-- **Buyers/guardians:** parents who want a one-time-purchase or free app with no manipulation, ads or data collection.
+## Approved Sandbox scope
 
-## Pillars
+- An expandable illustrated world map with themed regions, plus direct navigation between interconnected rooms. Desired locations are bedroom, garden, bakery, aquarium and fantasy forest.
+- Five editable character slots initially, with child and adult ages, body shape and facial features. Players can edit any character at any time and summon any character to the current room through a global tray.
+- A dedicated, character-centered dress-up interface with unlimited copies of every available clothing design.
+- A full pet creator and separate pet tray. Develop dogs deeply before adding species. Include feeding, sleeping and grooming, with visible hunger and cleanliness indicators. Needs never cause harm or punitive consequences.
+- Simple gravity, stacking and bouncing. Basic interactions needed for the features above stay in scope.
 
-1. **Everything is a toy.** If you can see it, you can touch it, and touching it does something.
-2. **No wrong answers.** There are no goals, scores, timers, failure or loss. Mistakes are always reversible by dragging things back.
-3. **The world remembers.** Every placement, outfit and state persists across sessions without a save button.
-4. **Wordless.** Play never requires reading. Text appears only behind the parent gate.
-5. **Grows forever.** New rooms, characters and items are added as data packs without rewriting systems.
+## Priorities
+
+| Priority | Areas |
+|---|---|
+| High | Dress-up, multiple locations, pets |
+| Medium | Character creator, cooking and food, creative activities, world building |
+| Low | Advanced character interaction, furniture customization, complex object interactions, family creation, day/night and weather, audio and haptics |
+
+There is no separate Little Worlds Studio or content editor. The appearance-editor and dress-up layout, later age categories, pet transportation and specific location activities remain undecided.
 
 ## Non-negotiables (child safety and trust)
 
@@ -36,34 +44,6 @@ A calm, open-ended digital dollhouse. Children pick up anything, put it anywhere
 
 ## Platform targets
 
-- Android 8.0+ (API 26+) phones and tablets, **landscape only** (sensor landscape). The APK declares minSdk 24 (template default, no Gradle build) and is supported and tested from API 26. 64-bit and 32-bit ARM.
+- Android 8.0+ (API 26+) phones and tablets, **landscape only** (sensor landscape). The APK declares minSdk 24 (template default, no Gradle build) and is supported from API 26. 64-bit and 32-bit ARM.
 - Minimum target device: 2 GB RAM, Mali-G52-class GPU, 720p screen.
 - Desktop (Linux/Windows/macOS) builds are for development only and are not shipped.
-
-## Vertical slice: "The Bedroom"
-
-One interactive room that proves every core system end to end:
-
-| Element | Proves |
-|---|---|
-| 2 characters (different body/skin/hair presets) | Character composition, poses, expressions, held animation |
-| Bed with 2 sit/lie anchors | Anchors and pose changes |
-| Lamp (on/off) and curtains (open/closed) | Object state, tap interactions, feedback |
-| Toy box (container, capacity 8) | Containers: put in, peek, take out |
-| Wardrobe (container) with 6 clothing pieces | Clothing and equipment across 3 slots |
-| 6 loose toys (ball, teddy, book, blocks…) | Drag and drop, gravity onto surfaces, multi-touch |
-| Shelf surface and floor | Surface resolution |
-| Wider-than-screen room (pan) | Touch camera pan |
-| Kill and relaunch the app | Persistence |
-
-The slice is "done" when a 4-year-old tester can play for 10 minutes unaided without getting stuck, and the build meets the `TEST_MATRIX.md` slice gates.
-
-## Explicitly out of scope (for now)
-
-Multiplayer, cloud saves, user-created characters beyond preset mixing, story modes, mini-games, voice-over, localisation of play (play has no text to translate), and an in-game store.
-
-## Success measures (local and qualitative only, with no telemetry)
-
-- Playtest: children explore unprompted; there are zero dead ends or confusing taps.
-- No crashes in a 30-minute monkey test on the minimum device.
-- Cold start under 5 s on the minimum device; a steady 60 fps in the slice room.
