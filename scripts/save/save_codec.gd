@@ -8,7 +8,7 @@ extends RefCounted
 
 const SCHEMA: int = 1
 const KNOWN_KEYS: Array[String] = ["schema", "game_version", "saved_at", "next_uid", "active_room", "seeded", "entities"]
-const MAX_EXACT_INT: float = 9007199254740992.0
+const MAX_EXACT_INT: int = 9007199254740991
 
 
 ## Outcome of decode_full. `state` is null when the file is unusable; `newer` marks a schema above SCHEMA.
@@ -95,7 +95,7 @@ static func decode_full(d: Dictionary, migrations: SaveMigrations = null) -> Dec
 static func _fill(out: Decoded, d: Dictionary) -> String:
 	var s := WorldState.new()
 	var next_uid: Variant = to_int(d.get("next_uid"))
-	if next_uid == null or int(next_uid) < 1:
+	if next_uid == null:
 		return "next_uid missing or invalid"
 	s.next_uid = int(next_uid)
 	var room: Variant = to_name(d.get("active_room"))
@@ -157,7 +157,7 @@ static func _decode_entity(row: Variant) -> EntityState:
 	var seed_id: Variant = to_name(r.get("seed", ""))
 	var seed_room: Variant = to_name(r.get("seed_room", ""))
 	var slot: Variant = to_name(r.get("slot", ""))
-	if uid == null or int(uid) < 1 or parent == null or int(parent) < 0 or z == null:
+	if uid == null or int(uid) < 1 or int(uid) >= MAX_EXACT_INT or parent == null or int(parent) < 0 or z == null:
 		return null
 	if def == null or def == &"" or room == null or seed_id == null or seed_room == null or slot == null:
 		return null
@@ -180,6 +180,8 @@ static func _decode_entity(row: Variant) -> EntityState:
 	e.slot = slot
 	e.flip = bool(flip)
 	e.pos = Vector2(float(x), float(y))
+	if not WorldRules.finite(e.pos):
+		return null
 	e.props = normalize_numbers(WorldRules.clean_props(props as Dictionary)) as Dictionary
 	return e
 
@@ -187,7 +189,7 @@ static func _decode_entity(row: Variant) -> EntityState:
 ## int from a JSON number (float or int, finite, whole, exactly representable), else null.
 static func to_int(v: Variant) -> Variant:
 	if typeof(v) == TYPE_INT:
-		return v
+		return v if v >= -MAX_EXACT_INT and v <= MAX_EXACT_INT else null
 	if typeof(v) == TYPE_FLOAT:
 		var f: float = v
 		if is_finite(f) and f == floorf(f) and absf(f) <= MAX_EXACT_INT:

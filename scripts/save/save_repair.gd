@@ -118,7 +118,7 @@ static func _fix_placement(state: WorldState, content: ContentRegistry, report: 
 		children.sort_custom(func(a: EntityState, b: EntityState) -> bool: return WorldState._by_z(b, a))
 		var changed: bool = false
 		for e: EntityState in children:
-			if e.parent_uid == 0 or content.get_def(e.def_id) == null:
+			if e.parent_uid == 0:
 				continue
 			var why: String = _misplaced(state, content, e)
 			if why != "":
@@ -132,6 +132,11 @@ static func _fix_placement(state: WorldState, content: ContentRegistry, report: 
 
 static func _misplaced(state: WorldState, content: ContentRegistry, e: EntityState) -> String:
 	var parent: EntityState = state.get_entity(e.parent_uid)
+	if content.get_def(e.def_id) == null:
+		if e.slot != WorldRules.CONTENTS and e.slot != WorldRules.SURFACE \
+				and WorldRules.occupant(state, parent.uid, e.slot, e.uid) != null:
+			return "slot already taken"
+		return ""
 	if content.get_def(parent.def_id) == null:
 		return "parent is an orphan"
 	var r: Result = WorldRules.check_attach(state, content, e.uid, parent.uid, e.slot, e.pos, false)

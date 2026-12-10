@@ -238,6 +238,37 @@ func test_final_rename_failure_puts_the_old_primary_back() -> void:
 	assert_ne(SaveFiles.write(store, _text(7, 30)), OK)
 	assert_true(store.exists("world.json"), "the primary was restored")
 	assert_eq(store.read_text("world.json"), _text(2, 20))
+	assert_eq(store.read_text("world.json.bak"), _text(1, 10), "failed installation preserves the previous backup")
+
+
+func test_failed_tmp_promotion_does_not_allow_a_retry_to_overwrite_it() -> void:
+	var store: SaveFaultStore = new_fault_store()
+	put(store, SaveFiles.TMP, _text(2, 20))
+	store.fail_renames["world.json.tmp>world.json"] = true
+	assert_eq(_count(_load(store)), 2)
+	store.write_mode = "disk_full"
+	assert_ne(SaveFiles.write(store, _text(3, 30)), OK)
+	assert_eq(store.read_text(SaveFiles.TMP), _text(2, 20))
+	store.fail_renames.clear()
+	assert_eq(_count(_load(store)), 2)
+	assert_eq(store.read_text(SaveFiles.PRIMARY), _text(2, 20))
+
+
+func test_load_recovers_a_rotation_interrupted_after_parking_the_backup() -> void:
+	var store: SaveFaultStore = new_fault_store()
+	put(store, SaveFiles.PARKED_BAK, _text(1, 10))
+	put(store, SaveFiles.BAK, _text(2, 20))
+	put(store, SaveFiles.TMP, _text(3, 30))
+	store.fail_renames["world.json.tmp>world.json"] = true
+	assert_eq(_count(_load(store)), 3)
+	assert_eq(store.read_text(SaveFiles.PRIMARY), _text(2, 20))
+	assert_eq(store.read_text(SaveFiles.BAK), _text(1, 10))
+	assert_eq(store.read_text(SaveFiles.TMP), _text(3, 30))
+	store.fail_renames.clear()
+	assert_eq(_count(_load(store)), 3)
+	assert_eq(store.read_text(SaveFiles.PRIMARY), _text(3, 30))
+	assert_eq(store.read_text(SaveFiles.BAK), _text(2, 20))
+	assert_false(store.exists(SaveFiles.PARKED_BAK))
 
 
 func test_a_retry_after_each_failure_succeeds() -> void:

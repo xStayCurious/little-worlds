@@ -27,6 +27,7 @@ var _loaded: bool = false
 var _dirty: bool = false
 var _deadline: float = -1.0
 var _failures: int = 0
+var _last_saved_at: int = 0
 var _bound: WorldCommands = null
 
 
@@ -78,6 +79,7 @@ func load_world() -> WorldState:
 	for fix: String in fixes:
 		_say("repair: " + fix)
 	write_blocked = out.write_blocked
+	_last_saved_at = out.saved_at
 	_loaded = true
 	_dirty = false
 	_deadline = -1.0
@@ -102,10 +104,12 @@ func save_now() -> Error:
 	if write_blocked:
 		return ERR_LOCKED
 	var state: WorldState = world.get("state")
-	var text: String = SaveCodec.to_text(state, int(unix_clock.call()))
+	var saved_at: int = maxi(int(unix_clock.call()), _last_saved_at + 1)
+	var text: String = SaveCodec.to_text(state, saved_at)
 	if text == "":
 		return _failed(ERR_INVALID_DATA, "the world holds a value that cannot be saved")
-	var err: Error = SaveFiles.write(store, text)
+	_last_saved_at = saved_at
+	var err: Error = SaveFiles.write(store, text, migrations)
 	if err != OK:
 		return _failed(err, "write failed")
 	_dirty = false
@@ -141,7 +145,9 @@ func tick() -> void:
 ## The game re-seeds the active room afterwards, as on first boot.
 func reset_world() -> Error:
 	_setup_defaults()
-	var err: Error = SaveFiles.set_aside(store)
+	var err: Error = flush() if _loaded else OK
+	if err == OK:
+		err = SaveFiles.set_aside(store)
 	if err != OK:
 		_warn("reset: could not move the save aside (%s); world left as it is" % error_string(err))
 		return err
@@ -149,6 +155,7 @@ func reset_world() -> Error:
 	_dirty = false
 	_deadline = -1.0
 	write_blocked = false
+	_last_saved_at = 0
 	set_process(false)
 	world.call("replace_state", WorldState.new())
 	return OK

@@ -163,9 +163,6 @@ func test_decode_rejects_wrong_types_and_missing_fields() -> void:
 	d = _valid()
 	d["schema"] = "1"
 	cases["schema string"] = d
-	d = _valid()
-	d["next_uid"] = 0
-	cases["next_uid zero"] = d
 	for label: String in cases:
 		assert_null(SaveCodec.decode(cases[label] as Dictionary), "%s must be rejected" % label)
 	assert_not_null(SaveCodec.decode(_valid()), "the unmodified save is accepted")
@@ -178,6 +175,9 @@ func test_decode_rejects_non_finite_numbers() -> void:
 	d = _valid()
 	(d["entities"] as Array)[0]["pos"] = [1.0, INF]
 	assert_null(SaveCodec.decode(d), "INF position")
+	d = _valid()
+	(d["entities"] as Array)[0]["pos"] = [1e100, 0.0]
+	assert_null(SaveCodec.decode(d), "finite double overflows a float32 position")
 	d = _valid()
 	(d["entities"] as Array)[0]["props"] = {"x": NAN}
 	assert_null(SaveCodec.decode(d), "NaN prop")
@@ -213,3 +213,22 @@ func test_newer_schema_is_flagged_not_decoded() -> void:
 	var result: SaveCodec.Decoded = SaveCodec.decode_full(d)
 	assert_null(result.state)
 	assert_true(result.newer)
+
+
+func test_decode_leaves_an_outdated_uid_counter_for_repair() -> void:
+	var d: Dictionary = _valid()
+	d["next_uid"] = 0
+	var world: WorldState = SaveCodec.decode(d)
+	assert_not_null(world)
+	if world == null:
+		return
+	var expected: int = int(world.entities.keys().max()) + 1
+	SaveCodec.repair(world, WorldRig.new().registry)
+	assert_eq(world.next_uid, expected)
+
+
+func test_codec_rejects_uids_that_cannot_keep_their_successor_in_json() -> void:
+	var d: Dictionary = _valid()
+	(d["entities"] as Array)[0]["uid"] = 9007199254740992
+	var parsed: Variant = SaveCodec.parse_text(JSON.stringify(d))
+	assert_null(SaveCodec.decode(parsed as Dictionary))

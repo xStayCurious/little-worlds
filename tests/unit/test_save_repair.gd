@@ -223,3 +223,17 @@ func test_content_drift_after_a_round_trip_is_repaired_through_decode() -> void:
 	var report: PackedStringArray = SaveCodec.repair(back, fresh.registry)
 	assert_true(report.size() >= 2, "both contents fell out: " + "; ".join(report))
 	assert_eq(WorldInvariants.check(back, fresh.registry, false).size(), 0)
+
+
+
+func test_repairs_an_orphan_slot_conflict_without_discarding_records() -> void:
+	var parent: EntityState = _mk(1, "gone:kid", 0, &"", Vector2(300, 100))
+	var left: EntityState = _mk(2, "gone:toy", parent.uid, &"hand", Vector2.ZERO, 0)
+	var right: EntityState = _mk(3, "gone:book", parent.uid, &"hand", Vector2.ZERO, 1)
+	_repair()
+	assert_eq(s.get_entity(parent.uid), parent)
+	assert_eq(s.get_entity(left.uid), left)
+	assert_eq(s.get_entity(right.uid), right)
+	assert_eq(left.parent_uid, parent.uid, "the lower orphan keeps its original relationship")
+	assert_eq(right.parent_uid, 0)
+	assert_eq(right.pos, parent.pos)

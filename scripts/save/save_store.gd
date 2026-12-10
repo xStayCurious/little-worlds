@@ -53,3 +53,7 @@ func write_text(name: String, text: String) -> Error:
 ## Renames over an existing target (POSIX semantics, verified on Linux and what Android uses).
 func rename(from_name: String, to_name: String) -> Error:
 	return DirAccess.rename_absolute(path(from_name), path(to_name))
+
+
+func remove(name: String) -> Error:
+	return DirAccess.remove_absolute(path(name))

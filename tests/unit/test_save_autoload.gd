@@ -269,7 +269,37 @@ func test_reset_twice_replaces_the_previous_undo_generation() -> void:
 
 func test_reset_world_without_a_save_still_gives_a_fresh_world() -> void:
 	var h: Harness = _loaded()
-	_spawn(h)
 	assert_eq(h.save.call("reset_world"), OK)
 	assert_eq(h.state().entities.size(), 0)
 	assert_eq(files(_store(h)), [])
+
+
+func test_reset_archives_changes_still_waiting_for_the_debounce() -> void:
+	var store: SaveFaultStore = new_fault_store()
+	var h: Harness = _loaded(null, store)
+	_spawn(h)
+	assert_eq(h.save.call("save_now"), OK)
+	_spawn(h)
+	store.write_mode = "fail"
+	assert_ne(h.save.call("reset_world"), OK, "a failed flush leaves the current world alone")
+	assert_eq(h.state().entities.size(), 2)
+	assert_false(store.exists(SaveFiles.RESET))
+	store.write_mode = ""
+	assert_eq(h.save.call("reset_world"), OK)
+	assert_eq(h.state().entities.size(), 0)
+	var archive: Variant = SaveCodec.parse_text(store.read_text(SaveFiles.RESET))
+	assert_eq(SaveCodec.decode(archive as Dictionary).entities.size(), 2)
+
+
+func test_interrupted_second_save_loads_the_latest_after_the_clock_moves_back() -> void:
+	var store: SaveFaultStore = new_fault_store()
+	var h: Harness = _loaded(null, store)
+	_spawn(h)
+	assert_eq(h.save.call("save_now"), OK)
+	_spawn(h)
+	h.clock.unix -= 10
+	store.fail_renames["world.json.tmp>world.json"] = true
+	assert_ne(h.save.call("save_now"), OK)
+	var outcome: SaveFiles.LoadOutcome = SaveFiles.load_best(store, SaveMigrations.new(), h.clock.unix)
+	assert_eq(outcome.source, SaveFiles.TMP)
+	assert_eq(outcome.state.entities.size(), 2)
