@@ -23,13 +23,13 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-17 | Content packs loaded from an explicit index | Content | 1 | T03 | done |
 | F-18 | Asset and license validator in the gate | Validation | 1 | T06 | done |
 | F-19 | Bedroom slice room | Content | 1 | T13 | done |
-| F-20 | Door exits and room transitions | Navigation | 2 | T16 | in-progress |
+| F-20 | Door exits and room transitions | Navigation | 2 | T16 | done |
 | F-21 | Carry items between rooms | Navigation | 2 | T18 | deferred |
 | F-22 | Kitchen room (superseded by the location list in PRODUCT.md) | Content | 2 | former T17 | deferred |
-| F-23 | Wordless world map with regions and destinations | Navigation | 2 | T16 | in-progress |
+| F-23 | Wordless world map with regions and destinations | Navigation | 2 | T16 | done |
 | F-24 | Undo | — | — | — | deferred (dragging back is the undo; see ARCHITECTURE §7) |
-| F-25 | Garden destination | Content | 2 | T17 | in-progress |
-| F-26 | Persistent rooms across travel and reopen | Persistence | 2 | T16 | in-progress |
+| F-25 | Garden destination | Content | 2 | T17 | done |
+| F-26 | Persistent rooms across travel and reopen | Persistence | 2 | T16 | done |
 | F-27 | Character-centered dress-up and unlimited clothing copies | Dress-up | Sandbox | T11 | planned |
 | F-28 | Five editable characters, child and adult, and global character tray | Characters | Sandbox | — | planned |
 | F-29 | Dog-first pet creator, pet tray and non-punitive care | Pets | Sandbox | — | planned |

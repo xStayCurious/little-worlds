@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WorldAtlas" format=3]
+
+[ext_resource type="Script" path="res://scripts/navigation/world_atlas.gd" id="1_atlas"]
+[ext_resource type="Script" path="res://scripts/navigation/map_region.gd" id="2_region"]
+[ext_resource type="Script" path="res://scripts/navigation/map_destination.gd" id="3_destination"]
+[ext_resource type="Texture2D" path="res://assets/core/navigation/world_map.svg" id="4_map"]
+[ext_resource type="Texture2D" path="res://assets/core/navigation/map_button.svg" id="5_button"]
+[ext_resource type="Texture2D" path="res://assets/core/navigation/bedroom.svg" id="6_bedroom"]
+[ext_resource type="Texture2D" path="res://assets/core/navigation/garden.svg" id="7_garden"]
+
+[sub_resource type="Resource" id="Bedroom"]
+script = ExtResource("3_destination")
+room_id = &"core:bedroom"
+map_position = Vector2(0.3, 0.57)
+icon = ExtResource("6_bedroom")
+
+[sub_resource type="Resource" id="Garden"]
+script = ExtResource("3_destination")
+room_id = &"core:garden"
+map_position = Vector2(0.7, 0.57)
+icon = ExtResource("7_garden")
+
+[sub_resource type="Resource" id="Home"]
+script = ExtResource("2_region")
+id = &"core:home_region"
+destinations = Array[ExtResource("3_destination")]([SubResource("Bedroom"), SubResource("Garden")])
+
+[resource]
+script = ExtResource("1_atlas")
+background = ExtResource("4_map")
+map_icon = ExtResource("5_button")
+regions = Array[ExtResource("2_region")]([SubResource("Home")])

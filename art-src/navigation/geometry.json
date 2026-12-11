@@ -1,0 +1,65 @@
+{
+ "bedroom": [
+  "navigation",
+  320,
+  320,
+  160.0,
+  160.0
+ ],
+ "bush_round": [
+  "navigation/scenery",
+  150,
+  100,
+  75,
+  92.5
+ ],
+ "flower_patch": [
+  "navigation/scenery",
+  150,
+  70,
+  75,
+  62.5
+ ],
+ "garden": [
+  "navigation",
+  320,
+  320,
+  160.0,
+  160.0
+ ],
+ "map_button": [
+  "navigation",
+  256,
+  256,
+  128,
+  128
+ ],
+ "rock": [
+  "navigation/scenery",
+  100,
+  64,
+  50,
+  58.5
+ ],
+ "tree_pine": [
+  "navigation/scenery",
+  150,
+  260,
+  75,
+  252.5
+ ],
+ "tree_round": [
+  "navigation/scenery",
+  170,
+  230,
+  85,
+  222.5
+ ],
+ "world_map": [
+  "navigation",
+  1920,
+  1080,
+  0,
+  0
+ ]
+}

@@ -112,8 +112,9 @@ Moving a parent moves its whole subtree, including across rooms. Dragging a bed 
 - No separate inventory. "Inventory" means containers plus character hands (D-005).
 - Tapping a container opens a **peek tray built from Node2D** (not UI Controls) and picked by the same `DragController`, so multi-touch and drag-out work identically. The tray clamps to the visible rect and scales items to a grid cell. Dropping onto an open tray counts as dropping into its container.
 
-### 4.7 Room transitions (Phase 2)
-`RoomDef.exits`; only the active room is instantiated; `Navigator.go_to(room, carried_uids)` fades, frees the old `RoomView`, spawns unseen seeds, builds the new one. `RoomGeometry` is pure, so carrying a laden table to a room needs no view of that room. Exit dwell uses `DragController.clock`.
+### 4.7 World navigation
+
+The world map and authored RoomExit connections use the same RoomDef IDs. Room travel switches the active room through WorldCommands and rebuilds the existing RoomView. One WorldState holds every room. A travel request cancels touch previews before activation and does not transfer entities. See CONTRACTS C10 for data and authoring conventions.
 
 ### 4.8 Audio and visual feedback
 `Feedback.play(event, at, def_id)` resolves a material cue, else the default for the event. Cues carry sound variants (±8% pitch jitter), optional particles, optional haptics and squash. Bus layout `Master > SFX, Ambience, Music`, a polyphony cap per event, no loud transients. `Feedback.bind(world, drag)` subscribes to events; gameplay never calls audio players directly. Def-level overrides are deferred.

@@ -2,6 +2,7 @@ extends Node2D
 
 const BEDROOM: StringName = &"core:bedroom"
 const PLACEHOLDER: StringName = &"core:placeholder_room"
+const ATLAS: WorldAtlas = preload("res://content/core/navigation/world_atlas.tres")
 
 @onready var _room: RoomView = $RoomView
 
@@ -26,6 +27,14 @@ func _ready() -> void:
 	drag.name = "DragController"
 	drag.room = _room
 	_room.add_child(drag)
+
+	var navigator := WorldNavigator.new()
+	navigator.name = "WorldNavigator"
+	navigator.room = _room
+	navigator.drag = drag
+	navigator.atlas = ATLAS
+	add_child(navigator)
+
 	if Feedback.has_method("bind"):
 		Feedback.call("bind", World, drag)
 

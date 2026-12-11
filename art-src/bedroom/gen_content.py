@@ -133,8 +133,10 @@ def build_room():
     seed("ball", "beach_ball", (1780, FLOOR_Y))
     seed("juniper", "juniper", (1900, FLOOR_Y))   # characters (T10), standing between the blocks and the wardrobe
     seed("theo", "theo", (2060, FLOOR_Y))
+    garden_exit = d.add("room_exit", rect="Rect2(2365, 530, 180, 180)", to='&"core:garden"', arrive=vec((210, 720)))
     return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": "Vector2(2560, 1440)", "background": d.tex("rooms", "bedroom_bg"),
-                                 "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds)})
+                                 "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds),
+                                 "exits": arr(d, "room_exit", [garden_exit])})
 
 
 for rel, text in (("content/core/sets/bedroom.tres", build_set()), ("content/core/rooms/bedroom.tres", build_room())):

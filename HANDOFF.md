@@ -2,14 +2,13 @@
 
 ## Current · World navigation
 
-- **Authorized** T10 integration, then T16 illustrated map and room travel with T17 garden and map art. Stop with the updated Android Dev APK. PRODUCT.md is authoritative for the revision.
-- **Integrated** `27d72a5` on main at milestone start.
-- **Claims** Codex owns T16, branch `task/T16-world-navigation`, isolated checkout pending. Claude owns T17, branch `task/T17-garden-map`, isolated checkout pending. C10 defines IDs, exits, assets and shared registration.
-- **PRs** #14 is open at `bbfe92f`, reported green and awaiting local reproduction and the older-save regression. #8 is historical review evidence.
-- **Next** Publish C10, coordinate Claude, integrate T10, then implement and test navigation against both rooms.
-- **Technical** Keep per-room seed history and identity. Reuse the local Dev signer; compatibility with the separately signed CI APK is unknown on the owner's installed build. No device installation for the new build yet.
-- **Owner decisions pending** Appearance editor and dress-up layout, later ages, pet transportation, location activities. They are outside this milestone.
-- **Playable APK** First playable Dev build at `27d72a5`, `build/little-worlds-first-playable-dev.apk`. The owner reports it installed and played on physical Android. The exact device and installed signer are unknown.
+- **Authorized scope** T10 characters and T16/T17 bedroom–garden navigation. Stop after the Dev APK. Future product choices remain in PRODUCT.md.
+- **Source** Navigation runtime `45aedd8` includes T10 from main at `247ebef` (PR #14), the product/C10 revision (PR #15), and the garden and map source from PR #17 at `177d6ad`. The earlier garden draft is outside the delivery.
+- **Worktrees** Codex integrated T16 on `task/T16-navigation` from the isolated T16 checkout. Claude's T17 worktree and original source branch are preserved.
+- **Checks** 369 tests, clean validator and public audit. Normal main-scene smoke copied the original Dev save, added both characters, used the illustrated map and both direct exits, and reopened with 29 entities and both rooms' states intact. The integration PR requires exact-head CI.
+- **APK** `build/little-worlds-navigation-dev.apk` from `45aedd8`, Dev 0.0.2 (code 2), package `com.xstaycurious.littleworlds.dev`. Its certificate matches the original local Dev APK. Both ARM ABIs and zero requested permissions verified.
+- **Device status** The owner played the original Dev APK on Android. Navigation hardware testing is pending. Install the local APK over the original local build. If signing conflicts, leave the installed copy in place.
+- **Next authorized check** On hardware, try map travel and both exits, open the map during a drag, then background and reopen with different placements and toggle states in both rooms. Characters stay in their rooms when the player travels.
 
 ## Historical entries
 
@@ -283,6 +282,17 @@
 - The gate passed 329 tests with a clean validator. Desktop smoke exercised mouse-to-touch, placement, toy return, and save/reopen. Run TM-INT-01 through TM-INT-06 and Android background/kill/reopen on hardware.
 - Continue with feedback (T09), character and outfit work (T10/T11), container peek (T12), the parent gate (T14), and the release slice (T15).
 
+---
+
+## 2026-12-09 · Claude (implementer) · T17 garden content and navigation art
+
+**State:** PR from `task/T17-garden-map` is open, not merged. Details in `.agents/tasks/T17-garden-map.md`.
+
+**Done:** `core:garden` (2560x1440, floor 1060) with the C10 exit pad and arrival; 18 SVGs; `assets/core/navigation/` with `world_map`, `bedroom`, `garden`, `map_button` and a scenery kit; generators; tests. With the garden set temporarily registered: 345 passed, validator clean.
+
+**Next (Codex):** register `content/core/sets/garden.tres` in `pack.tres` (this PR's CI fails only on that until you do; bump the set count assertion in `test_content_registry.gd`), add the bedroom's reciprocal exit, build the map screen.
+
+**Unverified:** device touch and performance; hand-played drag in the garden.
 ## T10 characters (Claude, 2026-12-09)
 **State:** done on `task/T10-characters`; `tools/check.sh` 346 passed, validator 0 findings; headless boot of `main.tscn` clean. Not merged. Mali/device untested.
 **Wiring (already in this PR):** `main.gd` calls `CharacterView.register(_room)` before `build`; the bedroom seeds `juniper` and `theo` (x 1900/2060). Existing saves get the new seeds only if the seeder spawns unseeded seed ids on activation; a fresh world always does. Check with a save made before this PR.
