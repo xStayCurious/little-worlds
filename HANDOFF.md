@@ -3,7 +3,7 @@
 ## Current · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
 
 - **Milestone:** character tray and appearance editor, eye-enlargement fix, both rooms 7680 x 1440 with safe migration. Requirements: `.agents/tasks/dev-0.0.4-decisions.md`; task records T24–T26.
-- **State:** T24 merged (#23), T26 merged (#24). T25 (slots, summon, tray, editor, integration fixes, version 0.0.4 code 4) on `task/T25-characters-tray`, PR pending merge after exact-head CI. Dev APK is built from the main checkout so the signing key matches v0.0.3.
+- **State:** T24 (#23), T26 (#24) and T25 (#25) merged; main `beb2eb6`. Dev APK `build/little-worlds-v0.0.4-dev.apk` (local, not committed): package `com.xstaycurious.littleworlds.dev`, 0.0.4 code 4, no permissions, signing certificate identical to the v0.0.3 APK. Delivered for owner playtest.
 - **Saves:** schema 2; the first launch keeps `world.pre-migration-s1.json` beside `world.json`. Slots and looks are added to existing characters on first launch (idempotent).
 - **Next:** owner device checklist (in the T25 PR and the delivery report). Then retire worktrees `lw-wt/{T24,T25,T26,v004-docs,gardening,map-garden}`.
 - **Known:** no Android device here; device behaviour stays unverified. Texture memory for the two rooms is about 41 MB uncompressed (old: 29 MB).
