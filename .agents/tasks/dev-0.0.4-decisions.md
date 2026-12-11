@@ -41,5 +41,18 @@ Claude's notes from reading the code; Codex may change any of them.
 - **Identity:** per the feasibility note (`.agents/tasks/character-management-feasibility.md`, still Proposed): identity is the entity `uid` with `props.slot`, appearance in `props.appearance`, original look in `props.appearance_origin`; uniqueness moves from per `def_id` to per slot; a summon command detaches then calls `move_to_room`.
 - **Tray drop** is a drag from a screen-space overlay into the room; the shared drag controller needs an external-source entry point (Codex).
 
-## 8. Status
-Claude has no implementation for v0.0.4 in a worktree: the initial v0.0.4 assignment text and its eye-enlargement specification were not available to this session. See HANDOFF.md.
+## 8. Orchestration (2026-12-10)
+The original assignment made Claude lead orchestrator while Codex is unavailable (usage limit). Tasks: **T24** eye defect and rig appearance API (subagent B), **T25** identity, tray and editor (lead), **T26** rooms and migration (subagent A). The assignment's provisional 6400 px was superseded by the owner's 7680 px. Where the original assignment asked for a default appearance in empty slots, the owner's later decision (random generation) applies.
+
+## 9. Shared data contract (lead-owned; T24, T25 and T26 all rely on it)
+- **Slot:** `EntityState.props["slot"]` is an int 1 to 5 on every managed character. Juniper is 1, Theo is 2. Slot repair: missing slots are assigned to the lowest free numbers, duplicates keep the lowest `uid` and the rest are reassigned or, if no slot is free, left unmanaged.
+- **Appearance:** `props["appearance"]` is a JSON dictionary `{"skin": "#RRGGBB", "hair": "#RRGGBB", "eyes": "#RRGGBB", "style": "<hairstyle id>"}`. `props["appearance_origin"]` has the same shape and is written once when the slot is initialized; Reset copies it back. Characters without `appearance` render from their def palette.
+- **Hairstyle ids:** `puffs`, `swoop`, `bob`, `topknot` (the existing four). `scripts/character/appearance_options.gd` (T25) holds the allowed skin, hair and eye colour lists and the style list; the rig does not validate against it.
+- **Template def:** new characters use a shared template def (`core:kid`, T24 adds it to the characters set) with the same body and rig. Several characters may share it; uniqueness is per slot, not per `def_id`.
+- **Rig API (T24 delivers):** `CharacterRig.apply_appearance(a: Dictionary)` recolours skin, hair and eyes and swaps the hairstyle textures; `CharacterView.refresh` applies `props.appearance` when present. No other code touches rig parts.
+
+## 10. Ownership (exclusive)
+- **T24:** `scripts/character/**`, `shaders/palette_swap.gdshader`, `animations/character_library.tres`, `tools/gen_character_library.gd`, `art-src/characters/**`, `assets/core/characters/**`, `content/core/sets/characters.tres`, character tests, `.agents/tasks/T24-eye-fix.md`.
+- **T26:** `scripts/content/room_def.gd`, `scripts/view/room_view.gd` and the camera, new room-layout migration code and the save schema step (`scripts/save/save_migrations.gd`, backup in `save_files.gd`/`save_store.gd`), `content/core/rooms/*.tres`, `content/core/sets/{bedroom,garden}.tres`, `art-src/{bedroom,garden,navigation}/**`, `assets/core/{rooms,furniture,toys,garden,gardening,navigation}/**`, room and migration tests, `.agents/tasks/T26-rooms.md`.
+- **T25 (lead):** `scripts/world/**` (summon command, slot repair, seeder uniqueness), `scripts/ui/**` and `scenes/ui/**` (button, tray, editor), `scripts/character/appearance_options.gd`, `scripts/main.gd`, `export_presets.cfg`, docs, integration.
+- Conflicts go through the lead; nobody edits another owner's files.

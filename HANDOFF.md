@@ -1,9 +1,11 @@
 # Handoff
 
-## Current · Dev 0.0.4 owner decisions (recorded by Claude, 2026-12-10)
+## Current · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
 
-- The owner confirmed: bedroom and garden redesigned from scratch at 7680 x 1440 each with safe idempotent migration and a recoverable save backup; a floating character button with a five-slot tray (drag to summon, close on success, stay open on cancel); random generation on empty slots; an editor limited to skin, eyes, hair colour and hairstyle with confirmed reset; eye-enlargement bug still critical. Full list, and the provisional implementation choices kept apart from it, in `.agents/tasks/dev-0.0.4-decisions.md`.
-- No v0.0.4 implementation exists yet in any branch. Codex owns the authoritative handoff. The original v0.0.4 assignment text was not available to Claude, so role split and the eye-enlargement specification need confirming before work starts.
+- **Milestone:** character tray and appearance editor, eye-enlargement fix, both rooms 7680 x 1440 with safe migration. Owner-approved requirements and shared data contract: `.agents/tasks/dev-0.0.4-decisions.md`. Tasks: T24 eye fix and rig API, T25 identity/tray/editor/APK, T26 rooms/migration (files `.agents/tasks/T24..T26*.md`).
+- **State:** baseline main `97eac35` (Dev 0.0.3). Docs recorded in PR #22. Worktrees `~/Projects/lw-wt/{T24,T25,T26}` on `task/T24-eye-fix`, `task/T25-characters-tray`, `task/T26-rooms`. Old PRs #18 (folded into T25) and #20 (superseded by T23) are closed.
+- **Next:** merge T24 and T26 as they pass local checks and exact-head CI, integrate with T25, bump to 0.0.4 (code 4), build the Dev APK in the main checkout so the signing key matches v0.0.3, then run the device checklist.
+- **Known:** no Android device in this environment; device behaviour stays unverified until the owner plays the APK.
 
 ## Previous · Interactive gardening (Dev 0.0.3)
 

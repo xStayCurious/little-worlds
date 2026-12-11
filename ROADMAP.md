@@ -1,9 +1,10 @@
 # Roadmap and Backlog
 
-## Active milestone · Dev 0.0.4 (owner decisions recorded 2026-12-10)
+## Active milestone · Dev 0.0.4 (character management and expanded rooms)
 
-- Owner-approved scope: both rooms become continuous 7680 x 1440 redesigns with safe, idempotent save migration; a floating character button and collapsible tray with five slots; random character creation; a four-option appearance editor with confirmed reset; the eye-enlargement defect fix. Requirements and the routine choices that are not owner-approved are in `.agents/tasks/dev-0.0.4-decisions.md`. Task numbers and owners are assigned by Codex.
-- T22/T23 gardening shipped as Dev 0.0.3 (`97eac35`). Dress-up, wardrobe, pets, new destinations, carry and audio stay future scope.
+- Owner-approved scope and the routine choices kept apart from it: `.agents/tasks/dev-0.0.4-decisions.md`.
+- **T24** eye defect fix and rig appearance API (Claude subagent B). **T25** identity, tray, editor, integration, APK (Claude lead). **T26** both rooms at 7680 x 1440 with safe migration (Claude subagent A). Codex is unavailable (usage limit); Claude is lead orchestrator and may merge under the development policy.
+- Stop at the signed Dev APK. Dress-up, pets, new destinations, Adventure, full physics and audio stay future scope.
 
 ## Previous milestone · Interactive gardening (delivered as Dev 0.0.3)
 
