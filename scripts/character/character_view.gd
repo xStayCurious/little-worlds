@@ -15,6 +15,7 @@ var rig: CharacterRig
 
 var _rigged: CharacterDef
 var _looked: Variant = null   # the appearance last given to the rig; null = the def's own look
+var _look_stale: bool = true
 var _pose: StringName = &"idle"
 var _expression_token: int = 0
 var _reacts: int = 0
@@ -50,10 +51,12 @@ func refresh() -> void:
 	if character != _rigged:
 		rig.setup(character)
 		_rigged = character
-		_looked = ""   # force the look below to be re-applied to the rebuilt rig
+		_look_stale = true
 	# props.appearance (T24 contract) wins over the def's palette and hair; a bad value falls back inside the rig.
 	var wanted: Variant = e.props.get("appearance")
-	if wanted != _looked:
+	# typeof first: comparing a Dictionary with another Variant type is a script error.
+	if _look_stale or typeof(wanted) != typeof(_looked) or wanted != _looked:
+		_look_stale = false
 		_looked = wanted.duplicate(true) if wanted is Dictionary else null
 		rig.apply_appearance(_looked if _looked is Dictionary else {})
 	var anchor: AnchorSpec = _anchor_of(e)

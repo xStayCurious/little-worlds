@@ -182,6 +182,11 @@ func move_to_room(uid: int, room_id: StringName, pos: Vector2) -> Result:
 	return Result.success()
 
 
+## Brings a character to `pos` in `room_id` from anywhere (seated, lying, in another room). See CharacterCommands.
+func summon_character(uid: int, room_id: StringName, pos: Vector2) -> Result:
+	return CharacterCommands.new(self).summon(uid, room_id, pos)
+
+
 func set_active_room(room_id: StringName) -> void:
 	if content.get_room(room_id) == null:
 		reject(&"set_active_room", 0, &"unknown_room", {"to_room": room_id})
