@@ -37,3 +37,7 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-31 | Freely accessible activities and minigames | Sandbox | Sandbox | — | planned |
 | F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | proposed |
 | F-33 | Adventure mode and progression | Adventure | — | — | deferred |
+
+| F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | in-progress |
+| F-35 | Throw momentum, object support and movable furniture | World | Sandbox | — | planned |
+| F-36 | Gentle character falling, carry and tray gestures | Characters | Sandbox | — | planned |

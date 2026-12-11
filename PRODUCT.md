@@ -25,6 +25,13 @@ Little Worlds is an offline, Android-first digital dollhouse for ages 3–10. Ch
 
 There is no separate Little Worlds Studio or content editor. The appearance-editor and dress-up layout, later age categories, pet transportation and specific location activities remain undecided.
 
+## Play and room backlog
+
+Deliver small, polished APKs. Keep improving the bedroom and garden, and favor interactions over decoration. Navigation is satisfactory. Objects should keep finger momentum when thrown, and suitable objects should support each other. Furniture should generally become movable. Characters should fall gently when released and eventually carry objects and pets. The future character tray opens management on tap and summons by drag. General object gravity is undecided.
+
+- **Bedroom:** building blocks, stuffed animals, art supplies, musical toys, interactive wardrobe, decorative lights, toy train, pillows and blankets, opening drawers, books, toy cars and tracks.
+- **Garden:** planting seeds, growing flowers, watering plants, harvesting vegetables, sandbox play area, butterflies, bird feeders, garden decorations, picnic food, pond and fish.
+
 ## Non-negotiables (child safety and trust)
 
 - No network access. The Android build declares **no** `INTERNET` permission.

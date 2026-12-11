@@ -1,14 +1,11 @@
 # Handoff
 
-## Current · World navigation
+## Current · Interactive gardening
 
-- **Authorized scope** T10 characters and T16/T17 bedroom–garden navigation. Stop after the Dev APK. Future product choices remain in PRODUCT.md.
-- **Source** Navigation runtime `45aedd8` includes T10 from main at `247ebef` (PR #14), the product/C10 revision (PR #15), and the garden and map source from PR #17 at `177d6ad`. The earlier garden draft is outside the delivery.
-- **Worktrees** Codex integrated T16 on `task/T16-navigation` from the isolated T16 checkout. Claude's T17 worktree and original source branch are preserved.
-- **Checks** 369 tests, clean validator and public audit. Normal main-scene smoke copied the original Dev save, added both characters, used the illustrated map and both direct exits, and reopened with 29 entities and both rooms' states intact. The integration PR requires exact-head CI.
-- **APK** `build/little-worlds-navigation-dev.apk` from `45aedd8`, Dev 0.0.2 (code 2), package `com.xstaycurious.littleworlds.dev`. Its certificate matches the original local Dev APK. Both ARM ABIs and zero requested permissions verified.
-- **Device status** The owner played the original Dev APK on Android. Navigation hardware testing is pending. Install the local APK over the original local build. If signing conflicts, leave the installed copy in place.
-- **Next authorized check** On hardware, try map travel and both exits, open the map during a drag, then background and reopen with different placements and toggle states in both rooms. Characters stay in their rooms when the player travels.
+- Main baseline `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on physical Android and is satisfied with navigation. Specific device acceptance tests were not reported.
+- T22 Codex owns gardening mechanics, facial animation and the signed Dev update. T23 Claude owns artwork, garden content and bounded bedroom enrichment. Coordinate through C11 and separate worktrees.
+- Latest verified device build is `build/little-worlds-navigation-dev.apk`. Reuse the original local Dev signer for version code 3.
+- Next verify the character defect and C11 through the real scene, test save compatibility, and run the local gate, public audit and exact-head CI. Stop at Dev 0.0.3.
 
 ## Historical entries
 

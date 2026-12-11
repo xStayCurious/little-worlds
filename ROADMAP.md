@@ -1,10 +1,10 @@
 # Roadmap and Backlog
 
-## Active milestone · World navigation
+## Active milestone · Interactive gardening
 
-1. Integrate T10 and prove older saves receive both characters without resetting or duplicating their world.
-2. T16 (Codex) delivers the illustrated map, bedroom–garden travel and persistence integration. T17 (Claude) delivers the garden content and original map artwork in a separate worktree. The interface and ownership are in CONTRACTS C10.
-3. Integrate both tasks, run local checks, public audit and exact-head CI, and deliver a compatible Android Dev update. Stop here.
+- **T22 · Codex** Fix facial animation, implement C11 planting and harvest, integrate saves and inputs, and build Dev 0.0.3. Owns gameplay code, shared pack and main wiring, integration tests, character rig/animation fix, and the Android Dev version.
+- **T23 · Claude** Garden artwork, three crop varieties, garden enrichment and a bounded bedroom enrichment. Owns the new gardening DefSet, art and generators, the garden and bedroom seed additions, and content tests. C11 defines the shared contract.
+- Stop at the signed APK. The owner played v0.0.2 on Android and is satisfied with navigation. Physics expansion, carry, character tray, wardrobe, pets, new destinations, Adventure and audio remain future scope.
 
 ## Later Sandbox milestones · provisional
 

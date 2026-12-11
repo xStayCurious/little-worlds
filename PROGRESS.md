@@ -24,9 +24,12 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T13 | Bedroom content and art | done (merged) | implementer / Claude | PR #11 |
 | T14 | Parent gate and settings | waiting | — | — |
 | T15 | Slice integration and Android build | waiting | — | — |
-| T16 | World map, travel and integration | done (physical smoke pending) | Codex | task/T16-navigation |
+| T16 | World map, travel and integration | done (owner played on Android) | Codex | PR #19 |
 | T17 | Garden and map art | done (integrated with T16) | Claude | PR #17 |
 | T18–T21 | Carry, migration, loading and aspect follow-ups | deferred | — | — |
+| T22 | Gardening loop and facial animation | in-progress | Codex | task/T22-gardening |
+| T23 | Garden artwork and bounded bedroom enrichment | in-progress | Claude | task/T23-garden-art |
+
 
 ## Log (append-only, newest last)
 
