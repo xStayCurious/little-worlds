@@ -1,6 +1,7 @@
 extends SceneTree
 ## Writes animations/character_library.tres. Run: godot --headless --path . --script res://tools/gen_character_library.gd
-## Tracks key ROTATION and SCALE only, plus position on `hip` (ART/ARCH 4.4, validator rule 8). Every animation keys
+## Face parts (eyes, mouth, hair) are NEVER keyed: a cubic blink scale once overshot to 4.4x and ballooned the eyes
+## past the head (T24); blinks are texture swaps in CharacterRig. Tracks key ROTATION and SCALE only, plus position on `hip` (ART/ARCH 4.4, validator rule 8). Every animation keys
 ## every part at t=0 so switching poses never leaves a part stuck. Degrees: positive rotates clockwise, so an arm
 ## on the character's LEFT (x < 0) swings outward with +, the one on the right with -.
 
@@ -35,7 +36,6 @@ func _make(length: float, loop: bool, rot: Dictionary, scl: Dictionary, hip: Arr
 	for part: StringName in PARTS_WITH_ROTATION:
 		_track(a, "%s:rotation" % PartLayout.path_of(part), _deg(rot.get(part, [[0.0, 0.0], [length, 0.0]])), false)
 		_track(a, "%s:scale" % PartLayout.path_of(part), scl.get(part, [[0.0, Vector2.ONE], [length, Vector2.ONE]]), false)
-	_track(a, "%s:scale" % PartLayout.path_of(&"eyes"), scl.get(&"eyes", [[0.0, Vector2.ONE], [length, Vector2.ONE]]), false)
 	return a
 
 
@@ -70,7 +70,6 @@ func _idle() -> Animation:
 		&"arm_lower_l": [[0.0, -4.0], [1.8, -7.0], [L, -4.0]], &"arm_lower_r": [[0.0, 4.0], [1.8, 7.0], [L, 4.0]],
 	}, {
 		&"torso": [[0.0, Vector2.ONE], [1.8, Vector2(0.99, 1.03)], [L, Vector2.ONE]],
-		&"eyes": [[0.0, Vector2.ONE], [3.1, Vector2.ONE], [3.22, Vector2(1, 0.08)], [3.36, Vector2.ONE], [L, Vector2.ONE]],
 	}, [[0.0, REST_HIP], [1.8, REST_HIP + Vector2(0, 1.5)], [L, REST_HIP]])
 
 

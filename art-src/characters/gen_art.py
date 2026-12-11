@@ -111,14 +111,16 @@ def face_layers():
     def eye(cx, kind):
         if kind == "neutral":
             return ell(cx, 82, 11, 13, "#FFFFFF", 3) + ell(cx, 84, 8, 9, "#808080", 0) + ell(cx, 85, 4.5, 5, COCOA, 0) + ell(cx - 3, 80, 2.6, 2.6, "#FFFFFF", 0)
+        if kind == "blink":  # a texture swap, never a scale: scaled eyes can leave the head
+            return p(f"M{cx-11} 83 Q{cx} 90 {cx+11} 83", "none", 5)
         if kind == "happy":
             return p(f"M{cx-11} 86 Q{cx} 68 {cx+11} 86", "none", 5)
         if kind == "surprised":
             return ell(cx, 82, 13, 16, "#FFFFFF", 3) + ell(cx, 83, 8, 9, "#808080", 0) + ell(cx, 84, 4, 4.5, COCOA, 0) + ell(cx - 3, 78, 2.6, 2.6, "#FFFFFF", 0)
         return p(f"M{cx-11} 80 Q{cx} 92 {cx+11} 80", "none", 5) + p(f"M{cx-11} 80 l-4 5 M{cx+11} 80 l4 5", "none", 3)  # sleepy
     def brows(kind):
-        y = {"neutral": 62, "happy": 56, "surprised": 50, "sleepy": 66}[kind]
-        tilt = {"neutral": 0, "happy": -3, "surprised": -2, "sleepy": 4}[kind]
+        y = {"blink": 62, "neutral": 62, "happy": 56, "surprised": 50, "sleepy": 66}[kind]
+        tilt = {"blink": 0, "neutral": 0, "happy": -3, "surprised": -2, "sleepy": 4}[kind]
         return p(f"M50 {y+tilt} Q60 {y-5} 70 {y}", "none", 4) + p(f"M90 {y} Q100 {y-5} 110 {y+tilt}", "none", 4)
     def mouth(kind):
         if kind == "neutral":
@@ -128,9 +130,10 @@ def face_layers():
         if kind == "surprised":
             return ell(80, 112, 8, 10, "#8E3B3B", 4)
         return p("M72 110 L88 110", "none", 4)
-    for kind in ("neutral", "happy", "surprised", "sleepy"):
+    for kind in ("neutral", "happy", "surprised", "sleepy", "blink"):
         put("face", "eyes_" + kind, HW, HH, eye(60, kind) + eye(100, kind) + brows(kind))
-        put("face", "mouth_" + kind, HW, HH, mouth(kind))
+        if kind != "blink":
+            put("face", "mouth_" + kind, HW, HH, mouth(kind))
 
 
 if __name__ == "__main__":

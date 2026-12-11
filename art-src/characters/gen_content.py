@@ -24,8 +24,9 @@ JOINTS = {"hip": (0, -96), "torso": (0, -8), "neck": (0, -84), "head": (0, -18),
 CHARACTERS = [  # id, skin, hair, eyes, hairstyle
     ("juniper", "#8A5A3C", "#2E2A3A", "#6B4226", "puffs"),
     ("theo", "#F0BE9C", "#C7683A", "#4A9AAE", "swoop"),
+    ("kid", "#D9A47F", "#5A4632", "#5B7C99", "bob"),  # template for player-made characters (appearance overrides the look)
 ]
-EXPRESSIONS = ["neutral", "happy", "surprised", "sleepy"]
+EXPRESSIONS = ["neutral", "happy", "surprised", "sleepy", "blink"]  # blink = eyes swap only, mouth stays neutral
 
 
 def color(h):
@@ -60,7 +61,7 @@ def add(script_name, **fields):
 
 
 def build():
-    expr = {e: add("expression_set", eyes=tex("eyes_" + e), mouth=tex("mouth_" + e)) for e in EXPRESSIONS}
+    expr = {e: add("expression_set", eyes=tex("eyes_" + e), mouth=tex("mouth_" + ("neutral" if e == "blink" else e))) for e in EXPRESSIONS}
     chars = []
     for cid, skin, hair, eyes, style in CHARACTERS:
         tex_of = dict(TEX_OF, hair_back="hair_%s_back" % style, hair_front="hair_%s_front" % style)
