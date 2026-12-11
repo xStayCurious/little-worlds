@@ -2,10 +2,12 @@
 
 ## Current · Interactive gardening
 
-- Main baseline `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on physical Android and is satisfied with navigation. Specific device acceptance tests were not reported.
-- T22 Codex owns gardening mechanics, facial animation and the signed Dev update. T23 Claude owns artwork, garden content and bounded bedroom enrichment. Coordinate through C11 and separate worktrees.
-- Latest verified device build is `build/little-worlds-navigation-dev.apk`. Reuse the original local Dev signer for version code 3.
-- Next verify the character defect and C11 through the real scene, test save compatibility, and run the local gate, public audit and exact-head CI. Stop at Dev 0.0.3.
+- T22/T23 gardening runtime is `0903208`. Claude's art is in `47246d0`. Baseline was `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on Android and is satisfied with navigation. Individual device checks were not reported.
+- Plant a carrot, tomato or sunflower packet in empty soil. Drop the can over the plot twice and tap the mature plant. Tools return to their positions; harvests are ordinary movable objects. Plant data uses the existing saved entity state. The bedroom also gains a toy train and stacking rings.
+- A regression reproduced a 46 px eye drift when the blink scaled around the chin and blended into wave or hop. Scaling now pivots at the eye line. All existing poses were sampled and rendered frames checked.
+- Local gate passed 383 tests with zero validator findings. Main-scene smoke upgraded a copy of Dev 0.0.2, exercised touch planting, watering and harvest, and reopened with the garden growth, harvests, room toggles and character identities intact.
+- Verified APK `build/little-worlds-gardening-dev.apk`, Dev 0.0.3, version code 3. The package and signing certificate match the local Dev 0.0.2 APK. Device playtesting for the new APK is pending.
+- Stop after integrating and delivering v0.0.3. On hardware, install over v0.0.2, check both room layouts, grow and harvest each crop, relaunch with a sprout, and tap Juniper and Theo to wave and hop. Future product work remains in PRODUCT.md and ROADMAP.md.
 
 ## Historical entries
 
