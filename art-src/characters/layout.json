@@ -9,6 +9,11 @@
   30,
   54
  ],
+ "eyes_blink": [
+  "face",
+  160,
+  140
+ ],
  "eyes_happy": [
   "face",
   160,

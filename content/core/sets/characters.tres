@@ -9,24 +9,27 @@
 [ext_resource type="Texture2D" path="res://assets/core/characters/face/mouth_surprised.svg" id="7_mouth_surprised"]
 [ext_resource type="Texture2D" path="res://assets/core/characters/face/eyes_sleepy.svg" id="8_eyes_sleepy"]
 [ext_resource type="Texture2D" path="res://assets/core/characters/face/mouth_sleepy.svg" id="9_mouth_sleepy"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/arm_lower.svg" id="10_arm_lower"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/arm_upper.svg" id="11_arm_upper"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/foot.svg" id="12_foot"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_puffs_back.svg" id="13_hair_puffs_back"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_puffs_front.svg" id="14_hair_puffs_front"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/hand.svg" id="15_hand"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/face/head.svg" id="16_head"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/hip.svg" id="17_hip"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/leg_lower.svg" id="18_leg_lower"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/leg_upper.svg" id="19_leg_upper"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/neck.svg" id="20_neck"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/body/torso.svg" id="21_torso"]
-[ext_resource type="Script" path="res://scripts/content/capability.gd" id="22_capability"]
-[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="23_draggable_cap"]
-[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="24_character_def"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_swoop_back.svg" id="25_hair_swoop_back"]
-[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_swoop_front.svg" id="26_hair_swoop_front"]
-[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="27_def_set"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/face/eyes_blink.svg" id="10_eyes_blink"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/arm_lower.svg" id="11_arm_lower"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/arm_upper.svg" id="12_arm_upper"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/foot.svg" id="13_foot"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_puffs_back.svg" id="14_hair_puffs_back"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_puffs_front.svg" id="15_hair_puffs_front"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/hand.svg" id="16_hand"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/face/head.svg" id="17_head"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/hip.svg" id="18_hip"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/leg_lower.svg" id="19_leg_lower"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/leg_upper.svg" id="20_leg_upper"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/neck.svg" id="21_neck"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/body/torso.svg" id="22_torso"]
+[ext_resource type="Script" path="res://scripts/content/capability.gd" id="23_capability"]
+[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="24_draggable_cap"]
+[ext_resource type="Script" path="res://scripts/content/character_def.gd" id="25_character_def"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_swoop_back.svg" id="26_hair_swoop_back"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_swoop_front.svg" id="27_hair_swoop_front"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_bob_back.svg" id="28_hair_bob_back"]
+[ext_resource type="Texture2D" path="res://assets/core/characters/hair/hair_bob_front.svg" id="29_hair_bob_front"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="30_def_set"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("3_expression_set")
@@ -49,32 +52,37 @@ eyes = ExtResource("8_eyes_sleepy")
 mouth = ExtResource("9_mouth_sleepy")
 
 [sub_resource type="Resource" id="R5"]
-script = ExtResource("23_draggable_cap")
+script = ExtResource("3_expression_set")
+eyes = ExtResource("10_eyes_blink")
+mouth = ExtResource("2_mouth_neutral")
 
 [sub_resource type="Resource" id="R6"]
-script = ExtResource("24_character_def")
+script = ExtResource("24_draggable_cap")
+
+[sub_resource type="Resource" id="R7"]
+script = ExtResource("25_character_def")
 body_shape = &"child"
 parts = Dictionary[StringName, Texture2D]({
-&"arm_lower_l": ExtResource("10_arm_lower"),
-&"arm_lower_r": ExtResource("10_arm_lower"),
-&"arm_upper_l": ExtResource("11_arm_upper"),
-&"arm_upper_r": ExtResource("11_arm_upper"),
+&"arm_lower_l": ExtResource("11_arm_lower"),
+&"arm_lower_r": ExtResource("11_arm_lower"),
+&"arm_upper_l": ExtResource("12_arm_upper"),
+&"arm_upper_r": ExtResource("12_arm_upper"),
 &"eyes": ExtResource("1_eyes_neutral"),
-&"foot_l": ExtResource("12_foot"),
-&"foot_r": ExtResource("12_foot"),
-&"hair_back": ExtResource("13_hair_puffs_back"),
-&"hair_front": ExtResource("14_hair_puffs_front"),
-&"hand_l": ExtResource("15_hand"),
-&"hand_r": ExtResource("15_hand"),
-&"head": ExtResource("16_head"),
-&"hip": ExtResource("17_hip"),
-&"leg_lower_l": ExtResource("18_leg_lower"),
-&"leg_lower_r": ExtResource("18_leg_lower"),
-&"leg_upper_l": ExtResource("19_leg_upper"),
-&"leg_upper_r": ExtResource("19_leg_upper"),
+&"foot_l": ExtResource("13_foot"),
+&"foot_r": ExtResource("13_foot"),
+&"hair_back": ExtResource("14_hair_puffs_back"),
+&"hair_front": ExtResource("15_hair_puffs_front"),
+&"hand_l": ExtResource("16_hand"),
+&"hand_r": ExtResource("16_hand"),
+&"head": ExtResource("17_head"),
+&"hip": ExtResource("18_hip"),
+&"leg_lower_l": ExtResource("19_leg_lower"),
+&"leg_lower_r": ExtResource("19_leg_lower"),
+&"leg_upper_l": ExtResource("20_leg_upper"),
+&"leg_upper_r": ExtResource("20_leg_upper"),
 &"mouth": ExtResource("2_mouth_neutral"),
-&"neck": ExtResource("20_neck"),
-&"torso": ExtResource("21_torso")
+&"neck": ExtResource("21_neck"),
+&"torso": ExtResource("22_torso")
 })
 joints = Dictionary[StringName, Vector2]({
 &"arm_lower_l": Vector2(0, 40),
@@ -107,42 +115,43 @@ expressions = Dictionary[StringName, ExpressionSet]({
 &"neutral": SubResource("R1"),
 &"happy": SubResource("R2"),
 &"surprised": SubResource("R3"),
-&"sleepy": SubResource("R4")
+&"sleepy": SubResource("R4"),
+&"blink": SubResource("R5")
 })
 id = &"core:juniper"
 tags = PackedStringArray("character")
 material = &"soft"
 pivot = Vector2(0, 0)
 hitbox = Rect2(-60, -334, 120, 334)
-capabilities = Array[ExtResource("22_capability")]([SubResource("R5")])
-
-[sub_resource type="Resource" id="R7"]
-script = ExtResource("23_draggable_cap")
+capabilities = Array[ExtResource("23_capability")]([SubResource("R6")])
 
 [sub_resource type="Resource" id="R8"]
-script = ExtResource("24_character_def")
+script = ExtResource("24_draggable_cap")
+
+[sub_resource type="Resource" id="R9"]
+script = ExtResource("25_character_def")
 body_shape = &"child"
 parts = Dictionary[StringName, Texture2D]({
-&"arm_lower_l": ExtResource("10_arm_lower"),
-&"arm_lower_r": ExtResource("10_arm_lower"),
-&"arm_upper_l": ExtResource("11_arm_upper"),
-&"arm_upper_r": ExtResource("11_arm_upper"),
+&"arm_lower_l": ExtResource("11_arm_lower"),
+&"arm_lower_r": ExtResource("11_arm_lower"),
+&"arm_upper_l": ExtResource("12_arm_upper"),
+&"arm_upper_r": ExtResource("12_arm_upper"),
 &"eyes": ExtResource("1_eyes_neutral"),
-&"foot_l": ExtResource("12_foot"),
-&"foot_r": ExtResource("12_foot"),
-&"hair_back": ExtResource("25_hair_swoop_back"),
-&"hair_front": ExtResource("26_hair_swoop_front"),
-&"hand_l": ExtResource("15_hand"),
-&"hand_r": ExtResource("15_hand"),
-&"head": ExtResource("16_head"),
-&"hip": ExtResource("17_hip"),
-&"leg_lower_l": ExtResource("18_leg_lower"),
-&"leg_lower_r": ExtResource("18_leg_lower"),
-&"leg_upper_l": ExtResource("19_leg_upper"),
-&"leg_upper_r": ExtResource("19_leg_upper"),
+&"foot_l": ExtResource("13_foot"),
+&"foot_r": ExtResource("13_foot"),
+&"hair_back": ExtResource("26_hair_swoop_back"),
+&"hair_front": ExtResource("27_hair_swoop_front"),
+&"hand_l": ExtResource("16_hand"),
+&"hand_r": ExtResource("16_hand"),
+&"head": ExtResource("17_head"),
+&"hip": ExtResource("18_hip"),
+&"leg_lower_l": ExtResource("19_leg_lower"),
+&"leg_lower_r": ExtResource("19_leg_lower"),
+&"leg_upper_l": ExtResource("20_leg_upper"),
+&"leg_upper_r": ExtResource("20_leg_upper"),
 &"mouth": ExtResource("2_mouth_neutral"),
-&"neck": ExtResource("20_neck"),
-&"torso": ExtResource("21_torso")
+&"neck": ExtResource("21_neck"),
+&"torso": ExtResource("22_torso")
 })
 joints = Dictionary[StringName, Vector2]({
 &"arm_lower_l": Vector2(0, 40),
@@ -175,15 +184,85 @@ expressions = Dictionary[StringName, ExpressionSet]({
 &"neutral": SubResource("R1"),
 &"happy": SubResource("R2"),
 &"surprised": SubResource("R3"),
-&"sleepy": SubResource("R4")
+&"sleepy": SubResource("R4"),
+&"blink": SubResource("R5")
 })
 id = &"core:theo"
 tags = PackedStringArray("character")
 material = &"soft"
 pivot = Vector2(0, 0)
 hitbox = Rect2(-60, -334, 120, 334)
-capabilities = Array[ExtResource("22_capability")]([SubResource("R7")])
+capabilities = Array[ExtResource("23_capability")]([SubResource("R8")])
+
+[sub_resource type="Resource" id="R10"]
+script = ExtResource("24_draggable_cap")
+
+[sub_resource type="Resource" id="R11"]
+script = ExtResource("25_character_def")
+body_shape = &"child"
+parts = Dictionary[StringName, Texture2D]({
+&"arm_lower_l": ExtResource("11_arm_lower"),
+&"arm_lower_r": ExtResource("11_arm_lower"),
+&"arm_upper_l": ExtResource("12_arm_upper"),
+&"arm_upper_r": ExtResource("12_arm_upper"),
+&"eyes": ExtResource("1_eyes_neutral"),
+&"foot_l": ExtResource("13_foot"),
+&"foot_r": ExtResource("13_foot"),
+&"hair_back": ExtResource("28_hair_bob_back"),
+&"hair_front": ExtResource("29_hair_bob_front"),
+&"hand_l": ExtResource("16_hand"),
+&"hand_r": ExtResource("16_hand"),
+&"head": ExtResource("17_head"),
+&"hip": ExtResource("18_hip"),
+&"leg_lower_l": ExtResource("19_leg_lower"),
+&"leg_lower_r": ExtResource("19_leg_lower"),
+&"leg_upper_l": ExtResource("20_leg_upper"),
+&"leg_upper_r": ExtResource("20_leg_upper"),
+&"mouth": ExtResource("2_mouth_neutral"),
+&"neck": ExtResource("21_neck"),
+&"torso": ExtResource("22_torso")
+})
+joints = Dictionary[StringName, Vector2]({
+&"arm_lower_l": Vector2(0, 40),
+&"arm_lower_r": Vector2(0, 40),
+&"arm_upper_l": Vector2(-44, -76),
+&"arm_upper_r": Vector2(44, -76),
+&"eyes": Vector2(0, 0),
+&"foot_l": Vector2(0, 26),
+&"foot_r": Vector2(0, 26),
+&"hair_back": Vector2(0, 0),
+&"hair_front": Vector2(0, 0),
+&"hand_l": Vector2(0, 36),
+&"hand_r": Vector2(0, 36),
+&"head": Vector2(0, -18),
+&"hip": Vector2(0, -96),
+&"leg_lower_l": Vector2(0, 44),
+&"leg_lower_r": Vector2(0, 44),
+&"leg_upper_l": Vector2(-20, 12),
+&"leg_upper_r": Vector2(20, 12),
+&"mouth": Vector2(0, 0),
+&"neck": Vector2(0, -84),
+&"torso": Vector2(0, -8)
+})
+palette = Dictionary[StringName, Color]({
+&"skin": Color(0.8510, 0.6431, 0.4980, 1),
+&"hair": Color(0.3529, 0.2745, 0.1961, 1),
+&"eyes": Color(0.3569, 0.4863, 0.6000, 1)
+})
+expressions = Dictionary[StringName, ExpressionSet]({
+&"neutral": SubResource("R1"),
+&"happy": SubResource("R2"),
+&"surprised": SubResource("R3"),
+&"sleepy": SubResource("R4"),
+&"blink": SubResource("R5")
+})
+id = &"core:kid"
+tags = PackedStringArray("character")
+material = &"soft"
+pivot = Vector2(0, 0)
+hitbox = Rect2(-60, -334, 120, 334)
+capabilities = Array[ExtResource("23_capability")]([SubResource("R10")])
 
 [resource]
-script = ExtResource("27_def_set")
-characters = Array[ExtResource("24_character_def")]([SubResource("R6"), SubResource("R8")])
+script = ExtResource("30_def_set")
+characters = Array[ExtResource("25_character_def")]([SubResource("R7"), SubResource("R9"), SubResource("R11")])
