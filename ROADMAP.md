@@ -1,6 +1,11 @@
 # Roadmap and Backlog
 
-## Active milestone · Interactive gardening
+## Active milestone · Dev 0.0.4 (owner decisions recorded 2026-12-10)
+
+- Owner-approved scope: both rooms become continuous 7680 x 1440 redesigns with safe, idempotent save migration; a floating character button and collapsible tray with five slots; random character creation; a four-option appearance editor with confirmed reset; the eye-enlargement defect fix. Requirements and the routine choices that are not owner-approved are in `.agents/tasks/dev-0.0.4-decisions.md`. Task numbers and owners are assigned by Codex.
+- T22/T23 gardening shipped as Dev 0.0.3 (`97eac35`). Dress-up, wardrobe, pets, new destinations, carry and audio stay future scope.
+
+## Previous milestone · Interactive gardening (delivered as Dev 0.0.3)
 
 - **T22 · Codex** Fix facial animation, implement C11 planting and harvest, integrate saves and inputs, and build Dev 0.0.3. Owns gameplay code, shared pack and main wiring, integration tests, character rig/animation fix, and the Android Dev version.
 - **T23 · Claude** Garden artwork, three crop varieties, garden enrichment and a bounded bedroom enrichment. Owns the new gardening DefSet, art and generators, the garden and bedroom seed additions, and content tests. C11 defines the shared contract.
@@ -10,7 +15,7 @@
 
 1. Character-centered dress-up using the existing characters and unlimited clothing copies (T11). Decide the layout alongside appearance editing when needed.
 2. Expand destinations and direct connections, and develop dogs, pet creation and the pet tray. Bakery, aquarium and fantasy forest are candidates after the bedroom and garden.
-3. Five editable character slots, a global character tray, child and adult appearance editing, cooking, creative activities and world building.
+3. (The slots, tray and a four-option appearance editor moved into Dev 0.0.4.) Child and adult appearance editing, body customization, cooking, creative activities and world building.
 4. Expand simple physics, basic contextual interactions and freely accessible minigames as they support Sandbox play. Priorities live in PRODUCT.md.
 
 T12, T14 and release verification (T15) remain in the backlog. T09 and other low-priority features are deferred. T18 exit-dwell carry is outside the current milestone. T19–T21 remain follow-ups only when needed. Adventure and Studio are outside the roadmap.

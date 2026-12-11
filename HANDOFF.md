@@ -1,6 +1,11 @@
 # Handoff
 
-## Current · Interactive gardening
+## Current · Dev 0.0.4 owner decisions (recorded by Claude, 2026-12-10)
+
+- The owner confirmed: bedroom and garden redesigned from scratch at 7680 x 1440 each with safe idempotent migration and a recoverable save backup; a floating character button with a five-slot tray (drag to summon, close on success, stay open on cancel); random generation on empty slots; an editor limited to skin, eyes, hair colour and hairstyle with confirmed reset; eye-enlargement bug still critical. Full list, and the provisional implementation choices kept apart from it, in `.agents/tasks/dev-0.0.4-decisions.md`.
+- No v0.0.4 implementation exists yet in any branch. Codex owns the authoritative handoff. The original v0.0.4 assignment text was not available to Claude, so role split and the eye-enlargement specification need confirming before work starts.
+
+## Previous · Interactive gardening (Dev 0.0.3)
 
 - T22/T23 gardening runtime is `0903208`. Claude's art is in `47246d0`. Baseline was `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on Android and is satisfied with navigation. Individual device checks were not reported.
 - Plant a carrot, tomato or sunflower packet in empty soil. Drop the can over the plot twice and tap the mature plant. Tools return to their positions; harvests are ordinary movable objects. Plant data uses the existing saved entity state. The bedroom also gains a toy train and stacking rings.
