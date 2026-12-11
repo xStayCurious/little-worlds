@@ -14,6 +14,7 @@ const LIE_BOUNDS := Rect2(-240, -84, 350, 100)
 var rig: CharacterRig
 
 var _rigged: CharacterDef
+var _looked: Variant = null   # the appearance last given to the rig; null = the def's own look
 var _pose: StringName = &"idle"
 var _expression_token: int = 0
 var _reacts: int = 0
@@ -49,6 +50,12 @@ func refresh() -> void:
 	if character != _rigged:
 		rig.setup(character)
 		_rigged = character
+		_looked = ""   # force the look below to be re-applied to the rebuilt rig
+	# props.appearance (T24 contract) wins over the def's palette and hair; a bad value falls back inside the rig.
+	var wanted: Variant = e.props.get("appearance")
+	if wanted != _looked:
+		_looked = wanted.duplicate(true) if wanted is Dictionary else null
+		rig.apply_appearance(_looked if _looked is Dictionary else {})
 	var anchor: AnchorSpec = _anchor_of(e)
 	if anchor != null:
 		visible = true
@@ -121,7 +128,9 @@ func _pose_of_anchor(e: EntityState) -> StringName:
 
 func _apply_pose(anchor_pose: StringName) -> void:
 	var wanted: StringName = &"held_dangle" if is_lifted() else (anchor_pose if anchor_pose != &"" else &"idle")
-	if wanted != _pose or rig.base_pose != wanted:
+	# A fresh rig has no animation yet: without the empty check a standing character never started idling
+	# until its first emote, which is also when its eyes first misbehaved (T24).
+	if wanted != _pose or rig.base_pose != wanted or rig.current_pose() == &"":
 		_pose = wanted
 		rig.play_pose(wanted)
 	if _expression_token == 0:

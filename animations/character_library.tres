@@ -385,18 +385,6 @@ tracks/31/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1, 1)]
 }
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 1
-tracks/32/loop_wrap = true
-tracks/32/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_wmwis"]
 length = 0.8
@@ -780,18 +768,6 @@ tracks/31/path = NodePath("hip/leg_upper_r/leg_lower_r/foot_r:scale")
 tracks/31/interp = 2
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 2
-tracks/32/loop_wrap = true
-tracks/32/keys = {
 "times": PackedFloat32Array(0, 0.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -1185,18 +1161,6 @@ tracks/31/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1, 1)]
 }
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 2
-tracks/32/loop_wrap = true
-tracks/32/keys = {
-"times": PackedFloat32Array(0, 3.1, 3.22, 3.36, 3.6),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.08), Vector2(1, 1), Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_f1p67"]
 length = 4.0
@@ -1580,18 +1544,6 @@ tracks/31/path = NodePath("hip/leg_upper_r/leg_lower_r/foot_r:scale")
 tracks/31/interp = 2
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(0, 4),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 2
-tracks/32/loop_wrap = true
-tracks/32/keys = {
 "times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -1985,18 +1937,6 @@ tracks/31/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1, 1)]
 }
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 2
-tracks/32/loop_wrap = true
-tracks/32/keys = {
-"times": PackedFloat32Array(0, 3.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_uqi00"]
 length = 0.8
@@ -2385,18 +2325,6 @@ tracks/31/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1, 1)]
 }
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 2
-tracks/32/loop_wrap = true
-tracks/32/keys = {
-"times": PackedFloat32Array(0, 0.8),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_osrt4"]
 length = 1.3
@@ -2779,18 +2707,6 @@ tracks/31/path = NodePath("hip/leg_upper_r/leg_lower_r/foot_r:scale")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(0, 1.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1)]
-}
-tracks/32/type = "value"
-tracks/32/imported = false
-tracks/32/enabled = true
-tracks/32/path = NodePath("hip/torso/neck/head/eyes:scale")
-tracks/32/interp = 1
-tracks/32/loop_wrap = true
-tracks/32/keys = {
 "times": PackedFloat32Array(0, 1.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
