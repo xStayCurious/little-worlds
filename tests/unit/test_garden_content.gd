@@ -12,16 +12,7 @@ var _registry: ContentRegistry
 
 func _reg() -> ContentRegistry:
 	if _registry == null:
-		# The garden set is registered in pack.tres by the integration task. Until then (and after), build the index with it
-		# present exactly once, so this test does not depend on that shared edit.
-		var index: ContentIndex = (load("res://content/index.tres") as ContentIndex).duplicate()
-		var pack: PackManifest = index.packs[0].duplicate()
-		var garden: DefSet = load("res://content/core/sets/garden.tres") as DefSet
-		var sets: Array[DefSet] = pack.sets.duplicate()
-		if not sets.has(garden):
-			sets.append(garden)
-		pack.sets = sets
-		index.packs = [pack]
+		var index: ContentIndex = load("res://content/index.tres") as ContentIndex
 		_registry = ContentRegistry.new()
 		_registry.load_index(index)
 	return _registry
