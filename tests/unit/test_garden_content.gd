@@ -38,15 +38,15 @@ func test_content_is_valid_and_defs_resolve() -> void:
 
 func test_room_shape_and_the_way_home() -> void:
 	var room: RoomDef = _room()
-	assert_eq(room.size, Vector2(2560, 1440))
+	assert_eq(room.size, Vector2(7680, 1440), "T26: three times the old width, same height")
 	assert_eq(room.floor_y, 1060.0)
-	assert_eq(room.background.get_size(), room.size, "background matches the room")
+	assert_true(room.background_panels.size() >= 3, "segmented backdrop")
 	assert_eq(room.validate(), PackedStringArray())
 	assert_eq(room.exits.size(), 1, "one transition back to the house")
 	var exit: RoomExit = room.exits[0]
 	assert_eq(exit.to, &"core:bedroom")
 	assert_eq(exit.rect, Rect2(35, 575, 180, 180), "the C10 exit pad")
-	assert_eq(exit.arrive, Vector2(2350, 720), "frames the bedroom's far right")
+	assert_eq(exit.arrive, Vector2(7470, 720), "frames the bedroom's far right")
 	assert_eq(exit.validate(), PackedStringArray())
 
 
@@ -159,4 +159,5 @@ func test_art_licenses_are_registered() -> void:
 	for id: StringName in FURNITURE + SCENERY + PLAY:
 		var def: ItemDef = _reg().get_def(id) as ItemDef
 		assert_true(text.contains(def.texture.resource_path.trim_prefix("res://")), "license row for %s" % def.texture.resource_path)
-	assert_true(text.contains("assets/core/garden/rooms/garden_bg.svg"))
+	for panel: RoomPanel in _room().background_panels:
+		assert_true(text.contains(panel.texture.resource_path.trim_prefix("res://")), "license row for %s" % panel.texture.resource_path)

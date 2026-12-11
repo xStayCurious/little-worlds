@@ -85,7 +85,7 @@ func test_extra_cannot_overwrite_known_keys() -> void:
 	var s := WorldState.new()
 	s.extra = {"schema": 99, "next_uid": 500, "entities": "x"}
 	var d: Dictionary = SaveCodec.encode(s, 1)
-	assert_eq(d["schema"], 1)
+	assert_eq(d["schema"], SaveCodec.SCHEMA)
 	assert_eq(d["next_uid"], 1)
 	assert_true(d["entities"] is Array)
 

@@ -21,6 +21,7 @@ var drag_layer: Node2D
 var camera: RoomCamera
 
 var _background: Sprite2D
+var _panels: Node2D
 var _entities: Node2D
 var _views: Dictionary[int, EntityView] = {}
 var _connected: WorldCommands
@@ -30,6 +31,7 @@ var _tap_handlers: Array[Callable] = []
 
 func _ready() -> void:
 	_background = $Background as Sprite2D
+	_panels = $Panels as Node2D
 	_entities = $Entities as Node2D
 	drag_layer = $DragLayer as Node2D
 	camera = $Camera as RoomCamera
@@ -58,10 +60,33 @@ func build(new_room: StringName) -> void:
 	var size: Vector2 = def.size if def != null else RoomCamera.DEFAULT_ROOM_SIZE
 	var tex_size: Vector2 = _background.texture.get_size() if _background.texture != null else Vector2.ZERO
 	_background.scale = size / tex_size if tex_size.x > 0.0 and tex_size.y > 0.0 else Vector2.ONE
+	_build_panels(def)
 	camera.set_room_size(size)
 	camera.recenter()
 	for e: EntityState in commands.state.in_room(new_room):
 		_sync_subtree(e.uid)
+
+
+## One Sprite2D per RoomPanel, stretched to its rect (a far layer may be authored at lower resolution).
+func _build_panels(def: RoomDef) -> void:
+	for child: Node in _panels.get_children():
+		_panels.remove_child(child)
+		child.queue_free()
+	if def == null:
+		return
+	for panel: RoomPanel in def.background_panels:
+		var tex_size: Vector2 = panel.texture.get_size()
+		var sprite := Sprite2D.new()
+		sprite.texture = panel.texture
+		sprite.centered = false
+		sprite.position = panel.rect.position
+		sprite.scale = panel.rect.size / tex_size
+		_panels.add_child(sprite)
+
+
+## Number of backdrop sprites currently drawn (tests).
+func panel_count() -> int:
+	return _panels.get_child_count()
 
 
 func view_for(uid: int) -> EntityView:

@@ -137,10 +137,10 @@ func test_corruption_matrix_each_kind_is_unusable() -> void:
 		"whitespace": "  \n",
 		"array": "[]",
 		"wrong types": JSON.stringify(bad_dict),
-		"schema string": _text(1, 5).replace("\"schema\":1", "\"schema\":\"1\""),
+		"schema string": _text(1, 5).replace("\"schema\":%d" % SaveCodec.SCHEMA, "\"schema\":\"%d\"" % SaveCodec.SCHEMA),
 		"nan token": _text(1, 5).replace("\"next_uid\":2", "\"next_uid\":NaN"),
 		"infinity token": _text(1, 5).replace("\"next_uid\":2", "\"next_uid\":Infinity"),
-		"no entities": "{\"schema\":1,\"next_uid\":1,\"active_room\":\"\",\"seeded\":[]}",
+		"no entities": "{\"schema\":%d,\"next_uid\":1," % SaveCodec.SCHEMA +"\"active_room\":\"\",\"seeded\":[]}",
 	}
 	for label: String in texts:
 		var store: SaveStore = new_store()
@@ -153,7 +153,7 @@ func test_corruption_matrix_each_kind_is_unusable() -> void:
 
 func test_newer_schema_is_quarantined_never_overwritten() -> void:
 	var store: SaveStore = new_store()
-	var future: String = _text(3, 50).replace("\"schema\":1", "\"schema\":2")
+	var future: String = _text(3, 50).replace("\"schema\":%d" % SaveCodec.SCHEMA, "\"schema\":%d" % (SaveCodec.SCHEMA + 1))
 	put(store, "world.json", future)
 	var out: SaveFiles.LoadOutcome = _load(store)
 	assert_null(out.state)
@@ -164,7 +164,7 @@ func test_newer_schema_is_quarantined_never_overwritten() -> void:
 
 func test_newer_primary_with_an_older_valid_bak_keeps_the_newer_file_aside() -> void:
 	var store: SaveStore = new_store()
-	var future: String = _text(3, 50).replace("\"schema\":1", "\"schema\":9")
+	var future: String = _text(3, 50).replace("\"schema\":%d" % SaveCodec.SCHEMA, "\"schema\":9")
 	put(store, "world.json", future)
 	put(store, "world.json.bak", _text(1, 10))
 	var out: SaveFiles.LoadOutcome = _load(store)

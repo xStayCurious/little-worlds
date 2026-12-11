@@ -9,25 +9,26 @@
 [ext_resource type="Script" path="res://scripts/content/container_cap.gd" id="7_container_cap"]
 [ext_resource type="Texture2D" path="res://assets/core/furniture/wardrobe.svg" id="8_wardrobe"]
 [ext_resource type="Texture2D" path="res://assets/core/furniture/toy_box.svg" id="9_toy_box"]
-[ext_resource type="Texture2D" path="res://assets/core/furniture/shelf.svg" id="10_shelf"]
-[ext_resource type="Texture2D" path="res://assets/core/furniture/lamp_off.svg" id="11_lamp_off"]
-[ext_resource type="Script" path="res://scripts/content/state_spec.gd" id="12_state_spec"]
-[ext_resource type="Texture2D" path="res://assets/core/furniture/lamp_on.svg" id="13_lamp_on"]
-[ext_resource type="Script" path="res://scripts/content/stateful_cap.gd" id="14_stateful_cap"]
-[ext_resource type="Texture2D" path="res://assets/core/furniture/curtains_closed.svg" id="15_curtains_closed"]
-[ext_resource type="Texture2D" path="res://assets/core/furniture/curtains_open.svg" id="16_curtains_open"]
-[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="17_draggable_cap"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/teddy.svg" id="18_teddy"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/book.svg" id="19_book"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/blocks.svg" id="20_blocks"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/toy_ball.svg" id="21_toy_ball"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/toy_car.svg" id="22_toy_car"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/duck.svg" id="23_duck"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/toy_train.svg" id="24_toy_train"]
-[ext_resource type="Texture2D" path="res://assets/core/toys/stacking_rings.svg" id="25_stacking_rings"]
-[ext_resource type="Resource" path="res://content/core/rooms/bedroom.tres" id="26_bedroom"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="27_room_def"]
-[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="28_def_set"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/craft_table.svg" id="10_craft_table"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/shelf.svg" id="11_shelf"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/lamp_off.svg" id="12_lamp_off"]
+[ext_resource type="Script" path="res://scripts/content/state_spec.gd" id="13_state_spec"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/lamp_on.svg" id="14_lamp_on"]
+[ext_resource type="Script" path="res://scripts/content/stateful_cap.gd" id="15_stateful_cap"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/curtains_closed.svg" id="16_curtains_closed"]
+[ext_resource type="Texture2D" path="res://assets/core/furniture/curtains_open.svg" id="17_curtains_open"]
+[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="18_draggable_cap"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/teddy.svg" id="19_teddy"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/book.svg" id="20_book"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/blocks.svg" id="21_blocks"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/toy_ball.svg" id="22_toy_ball"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/toy_car.svg" id="23_toy_car"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/duck.svg" id="24_duck"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/toy_train.svg" id="25_toy_train"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/stacking_rings.svg" id="26_stacking_rings"]
+[ext_resource type="Resource" path="res://content/core/rooms/bedroom.tres" id="27_bedroom"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="28_room_def"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="29_def_set"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_surface_cap")
@@ -90,160 +91,173 @@ capabilities = Array[ExtResource("5_capability")]([SubResource("R8")])
 
 [sub_resource type="Resource" id="R10"]
 script = ExtResource("1_surface_cap")
-segments = PackedVector2Array(-176, -53, 176, -53)
+segments = PackedVector2Array(-120, -235, 120, -235)
 
 [sub_resource type="Resource" id="R11"]
 script = ExtResource("6_item_def")
-texture = ExtResource("10_shelf")
+texture = ExtResource("10_craft_table")
+id = &"core:craft_table"
+tags = PackedStringArray("furniture")
+material = &"wood"
+pivot = Vector2(240, 294.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R10")])
+
+[sub_resource type="Resource" id="R12"]
+script = ExtResource("1_surface_cap")
+segments = PackedVector2Array(-176, -53, 176, -53)
+
+[sub_resource type="Resource" id="R13"]
+script = ExtResource("6_item_def")
+texture = ExtResource("11_shelf")
 id = &"core:shelf"
 tags = PackedStringArray("furniture")
 material = &"wood"
 pivot = Vector2(200, 60.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R10")])
-
-[sub_resource type="Resource" id="R12"]
-script = ExtResource("12_state_spec")
-id = &"off"
-texture = ExtResource("11_lamp_off")
-
-[sub_resource type="Resource" id="R13"]
-script = ExtResource("12_state_spec")
-id = &"on"
-texture = ExtResource("13_lamp_on")
+capabilities = Array[ExtResource("5_capability")]([SubResource("R12")])
 
 [sub_resource type="Resource" id="R14"]
-script = ExtResource("14_stateful_cap")
-states = Array[ExtResource("12_state_spec")]([SubResource("R12"), SubResource("R13")])
+script = ExtResource("13_state_spec")
+id = &"off"
+texture = ExtResource("12_lamp_off")
 
 [sub_resource type="Resource" id="R15"]
+script = ExtResource("13_state_spec")
+id = &"on"
+texture = ExtResource("14_lamp_on")
+
+[sub_resource type="Resource" id="R16"]
+script = ExtResource("15_stateful_cap")
+states = Array[ExtResource("13_state_spec")]([SubResource("R14"), SubResource("R15")])
+
+[sub_resource type="Resource" id="R17"]
 script = ExtResource("6_item_def")
-texture = ExtResource("11_lamp_off")
+texture = ExtResource("12_lamp_off")
 id = &"core:bedside_lamp"
 tags = PackedStringArray("furniture")
 material = &"wood"
 pivot = Vector2(100, 346.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R14")])
-
-[sub_resource type="Resource" id="R16"]
-script = ExtResource("12_state_spec")
-id = &"closed"
-texture = ExtResource("15_curtains_closed")
-
-[sub_resource type="Resource" id="R17"]
-script = ExtResource("12_state_spec")
-id = &"open"
-texture = ExtResource("16_curtains_open")
+capabilities = Array[ExtResource("5_capability")]([SubResource("R16")])
 
 [sub_resource type="Resource" id="R18"]
-script = ExtResource("14_stateful_cap")
-states = Array[ExtResource("12_state_spec")]([SubResource("R16"), SubResource("R17")])
+script = ExtResource("13_state_spec")
+id = &"closed"
+texture = ExtResource("16_curtains_closed")
 
 [sub_resource type="Resource" id="R19"]
+script = ExtResource("13_state_spec")
+id = &"open"
+texture = ExtResource("17_curtains_open")
+
+[sub_resource type="Resource" id="R20"]
+script = ExtResource("15_stateful_cap")
+states = Array[ExtResource("13_state_spec")]([SubResource("R18"), SubResource("R19")])
+
+[sub_resource type="Resource" id="R21"]
 script = ExtResource("6_item_def")
-texture = ExtResource("15_curtains_closed")
+texture = ExtResource("16_curtains_closed")
 id = &"core:curtains"
 tags = PackedStringArray("furniture")
 material = &"cloth"
 pivot = Vector2(230, 552)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R18")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R20")])
 
-[sub_resource type="Resource" id="R20"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R22"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R21"]
+[sub_resource type="Resource" id="R23"]
 script = ExtResource("6_item_def")
-texture = ExtResource("18_teddy")
+texture = ExtResource("19_teddy")
 id = &"core:teddy"
 tags = PackedStringArray("toy", "soft")
 material = &"soft"
 pivot = Vector2(70, 152.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R20")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R22")])
 
-[sub_resource type="Resource" id="R22"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R24"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R23"]
+[sub_resource type="Resource" id="R25"]
 script = ExtResource("6_item_def")
-texture = ExtResource("19_book")
+texture = ExtResource("20_book")
 id = &"core:book"
 tags = PackedStringArray("toy")
 material = &"paper"
 pivot = Vector2(65, 94.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R22")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R24")])
 
-[sub_resource type="Resource" id="R24"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R26"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R25"]
+[sub_resource type="Resource" id="R27"]
 script = ExtResource("6_item_def")
-texture = ExtResource("20_blocks")
+texture = ExtResource("21_blocks")
 id = &"core:blocks"
 tags = PackedStringArray("toy")
 material = &"wood"
 pivot = Vector2(98, 170.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R24")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R26")])
 
-[sub_resource type="Resource" id="R26"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R28"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R27"]
+[sub_resource type="Resource" id="R29"]
 script = ExtResource("6_item_def")
-texture = ExtResource("21_toy_ball")
+texture = ExtResource("22_toy_ball")
 id = &"core:beach_ball"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(48, 90.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R26")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R28")])
 
-[sub_resource type="Resource" id="R28"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R30"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R29"]
+[sub_resource type="Resource" id="R31"]
 script = ExtResource("6_item_def")
-texture = ExtResource("22_toy_car")
+texture = ExtResource("23_toy_car")
 id = &"core:toy_car"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(85, 90)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R28")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R30")])
 
-[sub_resource type="Resource" id="R30"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R32"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R31"]
+[sub_resource type="Resource" id="R33"]
 script = ExtResource("6_item_def")
-texture = ExtResource("23_duck")
+texture = ExtResource("24_duck")
 id = &"core:rubber_duck"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(62, 112.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R30")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R32")])
 
-[sub_resource type="Resource" id="R32"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R34"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R33"]
+[sub_resource type="Resource" id="R35"]
 script = ExtResource("6_item_def")
-texture = ExtResource("24_toy_train")
+texture = ExtResource("25_toy_train")
 id = &"core:toy_train"
 tags = PackedStringArray("toy")
 material = &"plastic"
 pivot = Vector2(125, 112.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R32")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R34")])
 
-[sub_resource type="Resource" id="R34"]
-script = ExtResource("17_draggable_cap")
+[sub_resource type="Resource" id="R36"]
+script = ExtResource("18_draggable_cap")
 
-[sub_resource type="Resource" id="R35"]
+[sub_resource type="Resource" id="R37"]
 script = ExtResource("6_item_def")
-texture = ExtResource("25_stacking_rings")
+texture = ExtResource("26_stacking_rings")
 id = &"core:stacking_rings"
 tags = PackedStringArray("toy")
 material = &"wood"
 pivot = Vector2(55, 184.5)
-capabilities = Array[ExtResource("5_capability")]([SubResource("R34")])
+capabilities = Array[ExtResource("5_capability")]([SubResource("R36")])
 
 [resource]
-script = ExtResource("28_def_set")
-items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R11"), SubResource("R15"), SubResource("R19"), SubResource("R21"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R33"), SubResource("R35")])
-rooms = Array[ExtResource("27_room_def")]([ExtResource("26_bedroom")])
+script = ExtResource("29_def_set")
+items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R11"), SubResource("R13"), SubResource("R17"), SubResource("R21"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R33"), SubResource("R35"), SubResource("R37")])
+rooms = Array[ExtResource("28_room_def")]([ExtResource("27_bedroom")])

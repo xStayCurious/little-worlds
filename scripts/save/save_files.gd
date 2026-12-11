@@ -7,6 +7,8 @@ const BAK: String = "world.json.bak"
 const TMP: String = "world.json.tmp"
 const RESET: String = "world.reset.json"
 const PARKED_BAK: String = "world.json.bak.rotate"
+## Copy of a save as it was before a schema migration; "world.pre-migration-s<schema>.json". Never overwritten.
+const PRE_MIGRATION_FORMAT: String = "world.pre-migration-s%d.json"
 const LOAD_ORDER: Array[String] = [PRIMARY, BAK, TMP]
 
 
@@ -20,6 +22,9 @@ class LoadOutcome:
 	var quarantined: Array[String] = []
 	## True when a bad file could not be moved aside: writing now could overwrite it.
 	var write_blocked: bool = false
+	## Schema the loaded file was migrated from (0 = none) and the backup file that keeps it as it was.
+	var migrated_from: int = 0
+	var pre_migration_backup: String = ""
 
 
 static func write(store: SaveStore, text: String, migrations: SaveMigrations = null) -> Error:
@@ -105,6 +110,7 @@ static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: in
 		out.write_blocked = true
 		out.notes.append("could not recover the previous backup rotation")
 	var best_name: String = ""
+	var best_from: int = 0
 	var bad: Array[String] = []
 	var newer: Array[String] = []
 	for name: String in LOAD_ORDER:
@@ -116,10 +122,19 @@ static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: in
 			out.notes.append("%s unusable: %s" % [name, decoded.error])
 		elif best_name == "" or decoded.saved_at > out.saved_at:
 			best_name = name
+			best_from = decoded.migrated_from
 			out.state = decoded.state
 			out.saved_at = decoded.saved_at
 			out.notes.append_array(decoded.notes)
 	out.source = best_name
+	if best_from > 0:
+		out.migrated_from = best_from
+		out.pre_migration_backup = keep_pre_migration_copy(store, best_name, best_from)
+		if out.pre_migration_backup != "":
+			out.notes.append("kept the pre-migration save as %s" % out.pre_migration_backup)
+		else:
+			out.write_blocked = true
+			out.notes.append("could not keep a pre-migration copy of %s; not saving over it" % best_name)
 	var to_move: Array[String] = newer.duplicate()
 	for name: String in bad:
 		if best_name == "" or name != TMP:
@@ -134,6 +149,21 @@ static func load_best(store: SaveStore, migrations: SaveMigrations, now_unix: in
 	if best_name == TMP and not out.write_blocked and _install_tmp(store, migrations, now_unix) != OK:
 		out.notes.append("could not promote the tmp to the primary")
 	return out
+
+
+## Copies `name` (a file just read as schema `schema`) to world.pre-migration-s<schema>.json before anything
+## writes the migrated form. An existing copy is kept as it is: it is the oldest known state. "" on failure.
+static func keep_pre_migration_copy(store: SaveStore, name: String, schema: int) -> String:
+	var target: String = PRE_MIGRATION_FORMAT % schema
+	if store.exists(target):
+		return target
+	var text: String = store.read_text(name)
+	if text == "" or store.write_text(target + ".part", text) != OK:
+		return ""
+	if store.read_text(target + ".part") != text or store.rename(target + ".part", target) != OK:
+		store.remove(target + ".part")
+		return ""
+	return target
 
 
 static func _read_candidate(store: SaveStore, name: String, migrations: SaveMigrations) -> SaveCodec.Decoded:

@@ -169,3 +169,9 @@ Depth, multiple locations, dress-up and dog-first pets set the Sandbox direction
 ### D-027: Room-keyed navigation and compatible dev updates
 
 Use RoomDef IDs as destination keys and RoomExit for direct connections. Keep navigation data independent of saves. Travel activates a room through WorldCommands and leaves entities in their rooms. Add new seeds through existing room/seed keys. Shared core registration can grow under the integration task's ownership. Reuse the existing local Android Dev signer for install-over updates, and advance only the Dev version code.
+
+### D-028: Segmented 7680 px rooms and schema 2 layout migration (T26, owner decision)
+
+- **Decision:** Rooms are 7680×1440, drawn from `RoomDef.background_panels` (`RoomPanel` = texture + rect, back to front, must cover the room; the single `background` stays optional). `SaveCodec.SCHEMA` is 2; `_migrate_1_to_2` re-lays out saved entities as described in CONTRACTS C4 "Schema 2" and a copy of the loaded v1 file is kept as `world.pre-migration-s1.json`. C10 exits and arrivals changed (see CONTRACTS C10).
+- **Consequences:** A new seed id (`craft_table`) appears in existing saves through the normal seeding rule. The v0.0.3 default positions live in `RoomLayoutTables.OLD` and must never change.
+

@@ -5,7 +5,9 @@ Run after gen_art.py, from the repo root:  python3 art-src/bedroom/gen_content.p
 Pivots come from geometry.json (written by gen_art.py), so art and defs cannot drift. Geometry in the tables below
 is relative to each def's pivot, which sits on the outer edge of the object's outline (ART_GUIDE).
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import layout as L
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -14,8 +16,8 @@ GEO = json.load(open(os.path.join(HERE, "geometry.json")))
 SCRIPTS = ["item_def", "capability", "draggable_cap", "surface_cap", "container_cap", "stateful_cap", "state_spec",
            "anchor_cap", "anchor_spec", "def_set", "room_def", "entity_seed"]
 
-ROOM_ID, FLOOR_Y = "core:bedroom", 1060.0
-SHELF_POS = (1985.0, 720.0)
+ROOM_ID, FLOOR_Y = "core:bedroom", float(L.FLOOR_Y)
+PANELS = json.load(open(os.path.join(HERE, "panels.json")))["panels"]
 
 
 def vec(p):
@@ -93,6 +95,7 @@ def build_set():
         anchors(("sit", (150, -237), "sit"), ("lie", (-40, -237), "lie"))])
     item("wardrobe", "wardrobe", "furniture", "wardrobe", ["furniture"], "wood", [container(8, "clothing")])
     item("toy_box", "toy_box", "furniture", "toy_box", ["furniture"], "wood", [container(8, "toy")])
+    item("craft_table", "craft_table", "furniture", "craft_table", ["furniture"], "wood", [surf(-120, -235, 120, -235)])
     item("shelf", "shelf", "furniture", "shelf", ["furniture"], "wood", [surf(-176, -53, 176, -53)])
     item("bedside_lamp", "bedside_lamp", "furniture", "lamp_off", ["furniture"], "wood", [stateful(("off", "lamp_off"), ("on", "lamp_on"))], geo="lamp_off")
     item("curtains", "curtains", "furniture", "curtains_closed", ["furniture"], "cloth", [stateful(("closed", "curtains_closed"), ("open", "curtains_open"))], geo="curtains_closed")
@@ -121,27 +124,32 @@ def build_room():
             f["props"] = "{\n%s\n}" % ",\n".join('"%s": "%s"' % kv for kv in props.items())
         seeds.append(d.add("entity_seed", **f))
 
-    # Back to front: wall pieces, big furniture, then loose things (later seeds draw on top).
-    seed("curtains", "curtains", (1570, 782), props={"state": "open"})
-    seed("shelf", "shelf", SHELF_POS)
-    seed("wardrobe", "wardrobe", (2370, FLOOR_Y))
-    seed("bed", "bed", (560, FLOOR_Y))
-    seed("lamp", "bedside_lamp", (985, FLOOR_Y), props={"state": "off"})
-    seed("toy_box", "toy_box", (1260, FLOOR_Y))
+    # Back to front: wall pieces, big furniture, then loose things (later seeds draw on top). Positions: layout.py.
+    def top(sid, props=None):
+        def_, x, y = L.SEEDS[sid]
+        seed(sid, def_, (x, y), props=props)
+
+    top("curtains", {"state": "open"})
+    top("shelf")
+    top("wardrobe")
+    top("craft_table")      # T26: new seed id, new furniture
+    top("bed")
+    top("lamp", {"state": "off"})
+    top("toy_box")
     seed("teddy", "teddy", (-115, -275), "bed", "surface")
     seed("car", "toy_car", (130, -237), "bed", "surface")
     seed("book", "book", (-80, -53), "shelf", "surface")
     seed("duck", "rubber_duck", (90, -53), "shelf", "surface")
-    seed("blocks", "blocks", (1560, FLOOR_Y))
-    seed("ball", "beach_ball", (1780, FLOOR_Y))
-    seed("juniper", "juniper", (1900, FLOOR_Y))   # characters (T10), standing between the blocks and the wardrobe
-    seed("theo", "theo", (2060, FLOOR_Y))
-    seed("train", "toy_train", (150, FLOOR_Y))             # T23: left of the bed
-    seed("rings", "stacking_rings", (1685, FLOOR_Y))       # T23: between the blocks and the ball
-    garden_exit = d.add("room_exit", rect="Rect2(2365, 530, 180, 180)", to='&"core:garden"', arrive=vec((210, 720)))
-    return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": "Vector2(2560, 1440)", "background": d.tex("rooms", "bedroom_bg"),
-                                 "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds),
-                                 "exits": arr(d, "room_exit", [garden_exit])})
+    for sid in ("blocks", "ball", "juniper", "theo", "train", "rings"):   # characters (T10) wait in the middle of the room
+        top(sid)
+    panels = []
+    for p in PANELS:
+        panels.append(d.add("room_panel", texture=d.tex("rooms/bedroom", p["file"]), rect="Rect2(%d, %d, %d, %d)" % (p["x"], p["y"], p["w"], p["h"])))
+    ex = "Rect2(%d, %d, %d, %d)" % L.EXIT_RECT
+    garden_exit = d.add("room_exit", rect=ex, to='&"core:garden"', arrive=vec(L.GARDEN_ARRIVE))
+    return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": "Vector2(%d, %d)" % (L.ROOM_W, L.ROOM_H),
+                                 "background_panels": arr(d, "room_panel", panels), "floor_y": "%.1f" % FLOOR_Y,
+                                 "seeds": arr(d, "entity_seed", seeds), "exits": arr(d, "room_exit", [garden_exit])})
 
 
 for rel, text in (("content/core/sets/bedroom.tres", build_set()), ("content/core/rooms/bedroom.tres", build_room())):

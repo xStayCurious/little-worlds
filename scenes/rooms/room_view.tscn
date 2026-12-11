@@ -9,6 +9,8 @@ script = ExtResource("1_room")
 [node name="Background" type="Sprite2D" parent="."]
 centered = false
 
+[node name="Panels" type="Node2D" parent="."]
+
 [node name="Entities" type="Node2D" parent="."]
 
 [node name="DragLayer" type="Node2D" parent="."]
