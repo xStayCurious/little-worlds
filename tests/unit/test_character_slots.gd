@@ -154,3 +154,17 @@ func test_a_partial_edit_keeps_the_rest_of_the_look() -> void:
 	var after: Dictionary = rig.get_e(a).props["appearance"]
 	assert_eq(after["hair"], AppearanceOptions.HAIR[3])
 	assert_eq([after["skin"], after["eyes"], after["style"]], [before["skin"], before["eyes"], before["style"]])
+
+
+func test_style_options_match_the_rig_and_shipped_looks_are_authored() -> void:
+	var ids: Array[String] = []
+	for id: StringName in HairStyles.IDS:
+		ids.append(String(id))
+	assert_eq(AppearanceOptions.STYLES, ids)
+	var juniper: CharacterDef = Content.registry.get_def(&"core:juniper") as CharacterDef
+	var theo: CharacterDef = Content.registry.get_def(&"core:theo") as CharacterDef
+	var kid: CharacterDef = Content.registry.get_def(&"core:kid") as CharacterDef
+	assert_eq(AppearanceOptions.from_def(juniper)["style"], "puffs")
+	assert_eq(AppearanceOptions.from_def(theo)["style"], "swoop")
+	assert_eq(AppearanceOptions.from_def(kid)["style"], "bob")
+	assert_true(AppearanceOptions.is_complete(AppearanceOptions.from_def(juniper)))

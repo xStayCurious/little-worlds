@@ -8,6 +8,7 @@ const KEYS: Array[String] = ["skin", "hair", "eyes", "style"]
 const SKIN: Array[String] = ["#F0BE9C", "#E8B08A", "#D69A6B", "#B7794E", "#8A5A3C", "#5E3B28"]
 const HAIR: Array[String] = ["#2E2A3A", "#5B3B2E", "#8B5A2B", "#C7683A", "#E8C15A", "#E5598A", "#7A5CC0", "#3F8FD0"]
 const EYES: Array[String] = ["#6B4226", "#4A9AAE", "#4F8F5E", "#3F6FB0", "#8A6A3A", "#7A5CC0"]
+## Mirrors HairStyles.IDS (T24); a test keeps them equal.
 const STYLES: Array[String] = ["puffs", "swoop", "bob", "topknot"]
 ## The predefined characters keep their authored looks as origin; the shared template gets a neutral look.
 const DEFAULT_STYLE_BY_DEF: Dictionary = {"core:juniper": "puffs", "core:theo": "swoop"}
@@ -70,6 +71,9 @@ static func is_complete(value: Variant) -> bool:
 ## The authored look of a character def (palette keys are base colours), with the hairstyle from DEFAULT_STYLE_BY_DEF.
 static func from_def(def: CharacterDef) -> Dictionary:
 	var style: String = DEFAULT_STYLE_BY_DEF.get(String(def.id), "bob")
+	for id: StringName in HairStyles.IDS:
+		if def.parts.get(&"hair_front") == HairStyles.textures(id)[1]:
+			style = String(id)
 	return {
 		"skin": hex_of(def.palette.get(&"skin", Color.html(SKIN[0]))), "hair": hex_of(def.palette.get(&"hair", Color.html(HAIR[0]))),
 		"eyes": hex_of(def.palette.get(&"eyes", Color.html(EYES[0]))), "style": style,

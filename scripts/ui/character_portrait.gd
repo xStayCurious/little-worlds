@@ -26,8 +26,8 @@ func show_look(def: CharacterDef, look: Dictionary) -> void:
 		add_child(rig)
 		rig.position = Vector2(SIZE * 0.5, 6.0 - FRAME_TOP)
 	rig.setup(def)
-	if not look.is_empty() and rig.has_method("apply_appearance"):
-		rig.call("apply_appearance", look)  # T24 API; dynamic until T24 merges
+	if not look.is_empty():
+		rig.apply_appearance(look)
 	rig.player.stop()
 	shown_look = look.duplicate()
 	render_target_update_mode = SubViewport.UPDATE_ONCE
