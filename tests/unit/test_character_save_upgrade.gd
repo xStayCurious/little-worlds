@@ -14,7 +14,7 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 	var legacy_room: RoomDef = bedroom_set.rooms[0].duplicate() as RoomDef
 	var seeds: Array[EntitySeed] = []
 	for entry: EntitySeed in legacy_room.seeds:
-		if entry.def not in [JUNIPER, THEO, &"core:toy_train", &"core:stacking_rings"]:
+		if entry.def not in [JUNIPER, THEO, &"core:toy_train", &"core:stacking_rings", &"core:craft_table"]:
 			seeds.append(entry)
 	legacy_room.seeds = seeds
 	legacy_set.rooms = [legacy_room]

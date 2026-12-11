@@ -29,6 +29,7 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T18–T21 | Carry, migration, loading and aspect follow-ups | deferred | — | — |
 | T22 | Gardening loop and facial animation | done (device smoke pending) | Codex | task/T22-gardening |
 | T23 | Garden artwork and bounded bedroom enrichment | done (integrated with T22) | Claude | task/T23-garden-art |
+| T26 | Expanded 7680 px rooms and safe save migration | in review (PR open, device check pending) | Claude (subagent) | task/T26-rooms |
 
 
 ## Log (append-only, newest last)
@@ -59,3 +60,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-10 · Codex and Claude · T22/T23 delivered gardening, eye pivot fix, garden detail and two bedroom toys. The owner played Dev 0.0.2 on Android and is satisfied with navigation. No specific v0.0.2 device checks were reported.
 - 2026-12-10 · Claude (implementer) · Recorded the owner-approved Dev 0.0.4 decisions (`.agents/tasks/dev-0.0.4-decisions.md`, ROADMAP, HANDOFF, PRODUCT). Docs only; no implementation started.
 - 2026-12-10 · Claude (lead) · Dev 0.0.4 milestone recorded; tasks T24 (eye fix, subagent), T25 (tray, lead), T26 (rooms, subagent) claimed with exclusive file ownership.
+- 2026-12-10 · Claude (T26) · Bedroom and garden redesigned as continuous 7680 x 1440 rooms with segmented backdrops, new exits and a schema 2 save migration with a pre-migration copy; previews and migration regression tests added. Device check pending.

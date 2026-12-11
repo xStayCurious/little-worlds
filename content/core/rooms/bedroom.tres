@@ -1,15 +1,32 @@
 [gd_resource type="Resource" script_class="RoomDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/content/entity_seed.gd" id="1_entity_seed"]
-[ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="2_room_exit"]
-[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom_bg.svg" id="3_bedroom_bg"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="4_room_def"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_far_1.svg" id="2_bedroom_far_1"]
+[ext_resource type="Script" path="res://scripts/content/room_panel.gd" id="3_room_panel"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_far_2.svg" id="4_bedroom_far_2"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_far_3.svg" id="5_bedroom_far_3"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_garland.svg" id="6_bedroom_garland"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_window.svg" id="7_bedroom_window"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_pic_sun.svg" id="8_bedroom_pic_sun"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_pic_moon.svg" id="9_bedroom_pic_moon"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_rainbow.svg" id="10_bedroom_rainbow"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_castle.svg" id="11_bedroom_castle"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_rug_sleep.svg" id="12_bedroom_rug_sleep"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_rug_play.svg" id="13_bedroom_rug_play"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_mat.svg" id="14_bedroom_mat"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_easel.svg" id="15_bedroom_easel"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_gallery.svg" id="16_bedroom_gallery"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_mirror.svg" id="17_bedroom_mirror"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_chart.svg" id="18_bedroom_chart"]
+[ext_resource type="Texture2D" path="res://assets/core/rooms/bedroom/bedroom_door.svg" id="19_bedroom_door"]
+[ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="20_room_exit"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="21_room_def"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_entity_seed")
 seed_id = &"curtains"
 def = &"core:curtains"
-pos = Vector2(1570, 782)
+pos = Vector2(1560, 782)
 props = {
 "state": "open"
 }
@@ -18,36 +35,42 @@ props = {
 script = ExtResource("1_entity_seed")
 seed_id = &"shelf"
 def = &"core:shelf"
-pos = Vector2(1985, 720)
+pos = Vector2(2330, 720)
 
 [sub_resource type="Resource" id="R3"]
 script = ExtResource("1_entity_seed")
 seed_id = &"wardrobe"
 def = &"core:wardrobe"
-pos = Vector2(2370, 1060)
+pos = Vector2(4600, 1060)
 
 [sub_resource type="Resource" id="R4"]
 script = ExtResource("1_entity_seed")
-seed_id = &"bed"
-def = &"core:bed"
-pos = Vector2(560, 1060)
+seed_id = &"craft_table"
+def = &"core:craft_table"
+pos = Vector2(5700, 1060)
 
 [sub_resource type="Resource" id="R5"]
 script = ExtResource("1_entity_seed")
+seed_id = &"bed"
+def = &"core:bed"
+pos = Vector2(620, 1060)
+
+[sub_resource type="Resource" id="R6"]
+script = ExtResource("1_entity_seed")
 seed_id = &"lamp"
 def = &"core:bedside_lamp"
-pos = Vector2(985, 1060)
+pos = Vector2(1090, 1060)
 props = {
 "state": "off"
 }
 
-[sub_resource type="Resource" id="R6"]
+[sub_resource type="Resource" id="R7"]
 script = ExtResource("1_entity_seed")
 seed_id = &"toy_box"
 def = &"core:toy_box"
-pos = Vector2(1260, 1060)
+pos = Vector2(2700, 1060)
 
-[sub_resource type="Resource" id="R7"]
+[sub_resource type="Resource" id="R8"]
 script = ExtResource("1_entity_seed")
 seed_id = &"teddy"
 def = &"core:teddy"
@@ -55,7 +78,7 @@ pos = Vector2(-115, -275)
 parent_seed = &"bed"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R8"]
+[sub_resource type="Resource" id="R9"]
 script = ExtResource("1_entity_seed")
 seed_id = &"car"
 def = &"core:toy_car"
@@ -63,7 +86,7 @@ pos = Vector2(130, -237)
 parent_seed = &"bed"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R9"]
+[sub_resource type="Resource" id="R10"]
 script = ExtResource("1_entity_seed")
 seed_id = &"book"
 def = &"core:book"
@@ -71,7 +94,7 @@ pos = Vector2(-80, -53)
 parent_seed = &"shelf"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R10"]
+[sub_resource type="Resource" id="R11"]
 script = ExtResource("1_entity_seed")
 seed_id = &"duck"
 def = &"core:rubber_duck"
@@ -79,53 +102,153 @@ pos = Vector2(90, -53)
 parent_seed = &"shelf"
 slot = &"surface"
 
-[sub_resource type="Resource" id="R11"]
+[sub_resource type="Resource" id="R12"]
 script = ExtResource("1_entity_seed")
 seed_id = &"blocks"
 def = &"core:blocks"
-pos = Vector2(1560, 1060)
-
-[sub_resource type="Resource" id="R12"]
-script = ExtResource("1_entity_seed")
-seed_id = &"ball"
-def = &"core:beach_ball"
-pos = Vector2(1780, 1060)
+pos = Vector2(3000, 1060)
 
 [sub_resource type="Resource" id="R13"]
 script = ExtResource("1_entity_seed")
-seed_id = &"juniper"
-def = &"core:juniper"
-pos = Vector2(1900, 1060)
+seed_id = &"ball"
+def = &"core:beach_ball"
+pos = Vector2(3640, 1060)
 
 [sub_resource type="Resource" id="R14"]
 script = ExtResource("1_entity_seed")
-seed_id = &"theo"
-def = &"core:theo"
-pos = Vector2(2060, 1060)
+seed_id = &"juniper"
+def = &"core:juniper"
+pos = Vector2(3860, 1060)
 
 [sub_resource type="Resource" id="R15"]
 script = ExtResource("1_entity_seed")
-seed_id = &"train"
-def = &"core:toy_train"
-pos = Vector2(150, 1060)
+seed_id = &"theo"
+def = &"core:theo"
+pos = Vector2(4040, 1060)
 
 [sub_resource type="Resource" id="R16"]
 script = ExtResource("1_entity_seed")
-seed_id = &"rings"
-def = &"core:stacking_rings"
-pos = Vector2(1685, 1060)
+seed_id = &"train"
+def = &"core:toy_train"
+pos = Vector2(3400, 1060)
 
 [sub_resource type="Resource" id="R17"]
-script = ExtResource("2_room_exit")
-rect = Rect2(2365, 530, 180, 180)
+script = ExtResource("1_entity_seed")
+seed_id = &"rings"
+def = &"core:stacking_rings"
+pos = Vector2(3190, 1060)
+
+[sub_resource type="Resource" id="R18"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("2_bedroom_far_1")
+rect = Rect2(0, 0, 2564, 1440)
+
+[sub_resource type="Resource" id="R19"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("4_bedroom_far_2")
+rect = Rect2(2560, 0, 2564, 1440)
+
+[sub_resource type="Resource" id="R20"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("5_bedroom_far_3")
+rect = Rect2(5120, 0, 2560, 1440)
+
+[sub_resource type="Resource" id="R21"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("6_bedroom_garland")
+rect = Rect2(0, 0, 1280, 240)
+
+[sub_resource type="Resource" id="R22"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("7_bedroom_window")
+rect = Rect2(1300, 220, 520, 600)
+
+[sub_resource type="Resource" id="R23"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("8_bedroom_pic_sun")
+rect = Rect2(470, 290, 220, 170)
+
+[sub_resource type="Resource" id="R24"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_bedroom_pic_moon")
+rect = Rect2(1890, 240, 150, 190)
+
+[sub_resource type="Resource" id="R25"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("10_bedroom_rainbow")
+rect = Rect2(2110, 410, 440, 250)
+
+[sub_resource type="Resource" id="R26"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("11_bedroom_castle")
+rect = Rect2(3000, 290, 500, 360)
+
+[sub_resource type="Resource" id="R27"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("12_bedroom_rug_sleep")
+rect = Rect2(280, 1112, 1440, 156)
+
+[sub_resource type="Resource" id="R28"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("13_bedroom_rug_play")
+rect = Rect2(2430, 1112, 1440, 156)
+
+[sub_resource type="Resource" id="R29"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("14_bedroom_mat")
+rect = Rect2(6310, 1080, 1000, 200)
+
+[sub_resource type="Resource" id="R30"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("15_bedroom_easel")
+rect = Rect2(5150, 360, 280, 700)
+
+[sub_resource type="Resource" id="R31"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("16_bedroom_gallery")
+rect = Rect2(5500, 250, 900, 340)
+
+[sub_resource type="Resource" id="R32"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("17_bedroom_mirror")
+rect = Rect2(4915, 345, 180, 660)
+
+[sub_resource type="Resource" id="R33"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("18_bedroom_chart")
+rect = Rect2(6490, 320, 130, 660)
+
+[sub_resource type="Resource" id="R34"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_bedroom_door")
+rect = Rect2(7400, 290, 272, 800)
+
+[sub_resource type="Resource" id="R35"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("6_bedroom_garland")
+rect = Rect2(1280, 0, 1280, 240)
+
+[sub_resource type="Resource" id="R36"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("6_bedroom_garland")
+rect = Rect2(2560, 0, 1280, 240)
+
+[sub_resource type="Resource" id="R37"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("6_bedroom_garland")
+rect = Rect2(6400, 0, 1280, 240)
+
+[sub_resource type="Resource" id="R38"]
+script = ExtResource("20_room_exit")
+rect = Rect2(7446, 530, 180, 180)
 to = &"core:garden"
 arrive = Vector2(210, 720)
 
 [resource]
-script = ExtResource("4_room_def")
+script = ExtResource("21_room_def")
 id = &"core:bedroom"
-size = Vector2(2560, 1440)
-background = ExtResource("3_bedroom_bg")
+size = Vector2(7680, 1440)
+background_panels = Array[ExtResource("3_room_panel")]([SubResource("R18"), SubResource("R19"), SubResource("R20"), SubResource("R21"), SubResource("R22"), SubResource("R23"), SubResource("R24"), SubResource("R25"), SubResource("R26"), SubResource("R27"), SubResource("R28"), SubResource("R29"), SubResource("R30"), SubResource("R31"), SubResource("R32"), SubResource("R33"), SubResource("R34"), SubResource("R35"), SubResource("R36"), SubResource("R37")])
 floor_y = 1060.0
-seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15"), SubResource("R16")])
-exits = Array[ExtResource("2_room_exit")]([SubResource("R17")])
+seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15"), SubResource("R16"), SubResource("R17")])
+exits = Array[ExtResource("20_room_exit")]([SubResource("R38")])

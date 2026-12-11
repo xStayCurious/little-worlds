@@ -4,7 +4,7 @@ extends TestCase
 
 const ROOM: StringName = &"core:bedroom"
 const TOYS: Array[StringName] = [&"core:teddy", &"core:book", &"core:blocks", &"core:beach_ball", &"core:toy_car", &"core:rubber_duck"]
-const FURNITURE: Array[StringName] = [&"core:bed", &"core:wardrobe", &"core:toy_box", &"core:shelf", &"core:bedside_lamp", &"core:curtains"]
+const FURNITURE: Array[StringName] = [&"core:bed", &"core:wardrobe", &"core:toy_box", &"core:shelf", &"core:bedside_lamp", &"core:curtains", &"core:craft_table"]
 
 var _registry: ContentRegistry
 
@@ -38,11 +38,16 @@ func test_registry_is_valid_and_defs_resolve() -> void:
 
 func test_room_shape() -> void:
 	var room: RoomDef = _room()
-	assert_eq(room.size, Vector2(2560, 1440))
+	assert_eq(room.size, Vector2(7680, 1440), "T26: three times the old width, same height")
 	assert_eq(room.floor_y, 1060.0)
-	assert_not_null(room.background)
-	assert_eq(room.background.get_size(), Vector2(2560, 1440), "background is 2560x1440 with bleed")
+	assert_null(room.background, "the backdrop is segmented, not one texture")
+	assert_true(room.background_panels.size() >= 3)
 	assert_eq(room.validate(), PackedStringArray())
+	assert_eq(room.exits.size(), 1)
+	var exit: RoomExit = room.exits[0]
+	assert_eq(exit.to, &"core:garden")
+	assert_eq(exit.rect, Rect2(7446, 530, 180, 180), "the garden door at the far right")
+	assert_eq(exit.arrive, Vector2(210, 720))
 
 
 func test_every_seed_resolves_and_every_parent_exists() -> void:
@@ -173,4 +178,5 @@ func test_art_licenses_are_registered() -> void:
 	for id: StringName in TOYS + FURNITURE:
 		var def: ItemDef = _reg().get_def(id) as ItemDef
 		assert_true(text.contains(def.texture.resource_path.trim_prefix("res://")), "license row for %s" % def.texture.resource_path)
-	assert_true(text.contains("assets/core/rooms/bedroom_bg.svg"))
+	for panel: RoomPanel in _room().background_panels:
+		assert_true(text.contains(panel.texture.resource_path.trim_prefix("res://")), "license row for %s" % panel.texture.resource_path)

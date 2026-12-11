@@ -1,0 +1,718 @@
+{
+ "active_room": "core:garden",
+ "entities": [
+  {
+   "def": "core:curtains",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1570.0,
+    782.0
+   ],
+   "props": {
+    "state": "open"
+   },
+   "room": "core:bedroom",
+   "seed": "curtains",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 1,
+   "z": 0
+  },
+  {
+   "def": "core:shelf",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1985.0,
+    720.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "shelf",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 2,
+   "z": 1
+  },
+  {
+   "def": "core:wardrobe",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    2370.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "wardrobe",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 3,
+   "z": 2
+  },
+  {
+   "def": "core:bed",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    560.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "bed",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 4,
+   "z": 3
+  },
+  {
+   "def": "core:bedside_lamp",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    985.0,
+    1060.0
+   ],
+   "props": {
+    "state": "off"
+   },
+   "room": "core:bedroom",
+   "seed": "lamp",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 5,
+   "z": 4
+  },
+  {
+   "def": "core:toy_box",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1260.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "toy_box",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 6,
+   "z": 5
+  },
+  {
+   "def": "core:teddy",
+   "flip": false,
+   "parent": 4,
+   "pos": [
+    -115.0,
+    -275.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "teddy",
+   "seed_room": "core:bedroom",
+   "slot": "surface",
+   "uid": 7,
+   "z": 0
+  },
+  {
+   "def": "core:toy_car",
+   "flip": false,
+   "parent": 4,
+   "pos": [
+    130.0,
+    -237.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "car",
+   "seed_room": "core:bedroom",
+   "slot": "surface",
+   "uid": 8,
+   "z": 1
+  },
+  {
+   "def": "core:book",
+   "flip": false,
+   "parent": 2,
+   "pos": [
+    -80.0,
+    -53.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "book",
+   "seed_room": "core:bedroom",
+   "slot": "surface",
+   "uid": 9,
+   "z": 0
+  },
+  {
+   "def": "core:rubber_duck",
+   "flip": false,
+   "parent": 2,
+   "pos": [
+    90.0,
+    -53.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "duck",
+   "seed_room": "core:bedroom",
+   "slot": "surface",
+   "uid": 10,
+   "z": 1
+  },
+  {
+   "def": "core:blocks",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1560.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "blocks",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 11,
+   "z": 6
+  },
+  {
+   "def": "core:beach_ball",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1780.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "ball",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 12,
+   "z": 7
+  },
+  {
+   "def": "core:juniper",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1900.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "juniper",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 13,
+   "z": 8
+  },
+  {
+   "def": "core:theo",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    2060.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "theo",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 14,
+   "z": 9
+  },
+  {
+   "def": "core:toy_train",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    150.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "train",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 15,
+   "z": 10
+  },
+  {
+   "def": "core:stacking_rings",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1685.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:bedroom",
+   "seed": "rings",
+   "seed_room": "core:bedroom",
+   "slot": "",
+   "uid": 16,
+   "z": 11
+  },
+  {
+   "def": "core:sunflowers",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    900.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "sunflowers",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 17,
+   "z": 0
+  },
+  {
+   "def": "core:bird_bath",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    350.0,
+    1060.0
+   ],
+   "props": {
+    "state": "off"
+   },
+   "room": "core:garden",
+   "seed": "bird_bath",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 18,
+   "z": 1
+  },
+  {
+   "def": "core:bench",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    680.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "bench",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 19,
+   "z": 2
+  },
+  {
+   "def": "core:garden_lantern",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1000.0,
+    1060.0
+   ],
+   "props": {
+    "state": "off"
+   },
+   "room": "core:garden",
+   "seed": "lantern",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 20,
+   "z": 3
+  },
+  {
+   "def": "core:planter_box",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1220.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "planter",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 21,
+   "z": 4
+  },
+  {
+   "def": "core:picnic_table",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    2090.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "picnic_table",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 22,
+   "z": 5
+  },
+  {
+   "def": "core:pot_red",
+   "flip": false,
+   "parent": 21,
+   "pos": [
+    -70.0,
+    -141.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "pot_red",
+   "seed_room": "core:garden",
+   "slot": "surface",
+   "uid": 23,
+   "z": 0
+  },
+  {
+   "def": "core:pot_yellow",
+   "flip": false,
+   "parent": 21,
+   "pos": [
+    60.0,
+    -141.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "pot_yellow",
+   "seed_room": "core:garden",
+   "slot": "surface",
+   "uid": 24,
+   "z": 1
+  },
+  {
+   "def": "core:gnome",
+   "flip": false,
+   "parent": 19,
+   "pos": [
+    110.0,
+    -131.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "gnome",
+   "seed_room": "core:garden",
+   "slot": "surface",
+   "uid": 25,
+   "z": 0
+  },
+  {
+   "def": "core:watering_can",
+   "flip": false,
+   "parent": 22,
+   "pos": [
+    -100.0,
+    -233.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "watering_can",
+   "seed_room": "core:garden",
+   "slot": "surface",
+   "uid": 26,
+   "z": 0
+  },
+  {
+   "def": "core:garden_ball",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    2300.0,
+    1100.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "garden_ball",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 27,
+   "z": 6
+  },
+  {
+   "def": "core:bucket",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1480.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "bucket",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 28,
+   "z": 7
+  },
+  {
+   "def": "core:wheelbarrow",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1900.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "wheelbarrow",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 29,
+   "z": 8
+  },
+  {
+   "def": "core:bowl_food",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    520.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "bowl_food",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 30,
+   "z": 9
+  },
+  {
+   "def": "core:bowl_water",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    410.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "bowl_water",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 31,
+   "z": 10
+  },
+  {
+   "def": "core:garden_plot",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1240.0,
+    1250.0
+   ],
+   "props": {
+    "state": "carrot_sprout"
+   },
+   "room": "core:garden",
+   "seed": "plot_a",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 32,
+   "z": 11
+  },
+  {
+   "def": "core:garden_plot",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1490.0,
+    1250.0
+   ],
+   "props": {
+    "state": "tomato_mature"
+   },
+   "room": "core:garden",
+   "seed": "plot_b",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 33,
+   "z": 12
+  },
+  {
+   "def": "core:garden_plot",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1740.0,
+    1250.0
+   ],
+   "props": {
+    "state": "sunflower_planted"
+   },
+   "room": "core:garden",
+   "seed": "plot_c",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 34,
+   "z": 13
+  },
+  {
+   "def": "core:carrot_seed_packet",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    900.0,
+    1100.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "carrot_packet",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 35,
+   "z": 14
+  },
+  {
+   "def": "core:tomato_seed_packet",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    835.0,
+    1215.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "tomato_packet",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 36,
+   "z": 15
+  },
+  {
+   "def": "core:sunflower_seed_packet",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1000.0,
+    1215.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "sunflower_packet",
+   "seed_room": "core:garden",
+   "slot": "",
+   "uid": 37,
+   "z": 16
+  },
+  {
+   "def": "core:harvest_carrot",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1390.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "",
+   "seed_room": "",
+   "slot": "",
+   "uid": 38,
+   "z": 17
+  },
+  {
+   "def": "core:harvest_carrot",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    1430.0,
+    1060.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "",
+   "seed_room": "",
+   "slot": "",
+   "uid": 39,
+   "z": 18
+  },
+  {
+   "def": "core:harvest_tomato",
+   "flip": false,
+   "parent": 28,
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "",
+   "seed_room": "",
+   "slot": "contents",
+   "uid": 40,
+   "z": 0
+  },
+  {
+   "def": "core:harvest_sunflower",
+   "flip": false,
+   "parent": 0,
+   "pos": [
+    200.0,
+    1180.0
+   ],
+   "props": {},
+   "room": "core:garden",
+   "seed": "",
+   "seed_room": "",
+   "slot": "",
+   "uid": 41,
+   "z": 19
+  }
+ ],
+ "game_version": "0.0.3",
+ "next_uid": 42,
+ "saved_at": 1765000000,
+ "schema": 1,
+ "seeded": [
+  "core:bedroom/curtains",
+  "core:bedroom/shelf",
+  "core:bedroom/wardrobe",
+  "core:bedroom/bed",
+  "core:bedroom/lamp",
+  "core:bedroom/toy_box",
+  "core:bedroom/teddy",
+  "core:bedroom/car",
+  "core:bedroom/book",
+  "core:bedroom/duck",
+  "core:bedroom/blocks",
+  "core:bedroom/ball",
+  "core:bedroom/juniper",
+  "core:bedroom/theo",
+  "core:bedroom/train",
+  "core:bedroom/rings",
+  "core:garden/sunflowers",
+  "core:garden/bird_bath",
+  "core:garden/bench",
+  "core:garden/lantern",
+  "core:garden/planter",
+  "core:garden/picnic_table",
+  "core:garden/pot_red",
+  "core:garden/pot_yellow",
+  "core:garden/gnome",
+  "core:garden/watering_can",
+  "core:garden/garden_ball",
+  "core:garden/bucket",
+  "core:garden/wheelbarrow",
+  "core:garden/bowl_food",
+  "core:garden/bowl_water",
+  "core:garden/plot_a",
+  "core:garden/plot_b",
+  "core:garden/plot_c",
+  "core:garden/carrot_packet",
+  "core:garden/tomato_packet",
+  "core:garden/sunflower_packet"
+ ]
+}

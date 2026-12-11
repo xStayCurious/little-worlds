@@ -55,10 +55,101 @@
   48,
   90.5
  ],
- "garden_bg": [
+ "garden_bed_a": [
   "garden/rooms",
-  2560,
-  1440,
+  300,
+  90,
+  0,
+  0
+ ],
+ "garden_bed_b": [
+  "garden/rooms",
+  400,
+  90,
+  0,
+  0
+ ],
+ "garden_birdhouse": [
+  "garden/rooms",
+  140,
+  290,
+  0,
+  0
+ ],
+ "garden_blanket": [
+  "garden/rooms",
+  620,
+  270,
+  0,
+  0
+ ],
+ "garden_bush": [
+  "garden/rooms",
+  240,
+  170,
+  0,
+  0
+ ],
+ "garden_butterfly_0": [
+  "garden/rooms",
+  120,
+  90,
+  0,
+  0
+ ],
+ "garden_butterfly_1": [
+  "garden/rooms",
+  120,
+  90,
+  0,
+  0
+ ],
+ "garden_butterfly_2": [
+  "garden/rooms",
+  120,
+  90,
+  0,
+  0
+ ],
+ "garden_door": [
+  "garden/rooms",
+  270,
+  470,
+  0,
+  0
+ ],
+ "garden_far_1": [
+  "garden/rooms",
+  1282,
+  720,
+  0,
+  0
+ ],
+ "garden_far_2": [
+  "garden/rooms",
+  1282,
+  720,
+  0,
+  0
+ ],
+ "garden_far_3": [
+  "garden/rooms",
+  1280,
+  720,
+  0,
+  0
+ ],
+ "garden_fence_a": [
+  "garden/rooms",
+  892,
+  230,
+  0,
+  0
+ ],
+ "garden_fence_b": [
+  "garden/rooms",
+  670,
+  230,
   0,
   0
  ],
@@ -75,6 +166,69 @@
   340,
   60,
   334.5
+ ],
+ "garden_lawn": [
+  "garden/rooms",
+  1280,
+  360,
+  0,
+  0
+ ],
+ "garden_mushrooms": [
+  "garden/rooms",
+  160,
+  80,
+  0,
+  0
+ ],
+ "garden_patch": [
+  "garden/rooms",
+  1060,
+  150,
+  0,
+  0
+ ],
+ "garden_rocks": [
+  "garden/rooms",
+  300,
+  100,
+  0,
+  0
+ ],
+ "garden_roof": [
+  "garden/rooms",
+  780,
+  130,
+  0,
+  0
+ ],
+ "garden_stone_a": [
+  "garden/rooms",
+  140,
+  74,
+  0,
+  0
+ ],
+ "garden_tree_big": [
+  "garden/rooms",
+  740,
+  890,
+  0,
+  0
+ ],
+ "garden_tree_small": [
+  "garden/rooms",
+  540,
+  690,
+  0,
+  0
+ ],
+ "garden_window": [
+  "garden/rooms",
+  220,
+  260,
+  0,
+  0
  ],
  "gnome": [
   "garden/toys",
