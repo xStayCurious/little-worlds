@@ -1,21 +1,44 @@
 [gd_resource type="Resource" script_class="RoomDef" format=3]
 
 [ext_resource type="Script" path="res://scripts/content/entity_seed.gd" id="1_entity_seed"]
-[ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="2_room_exit"]
-[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_bg.svg" id="3_garden_bg"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="4_room_def"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_far_1.svg" id="2_garden_far_1"]
+[ext_resource type="Script" path="res://scripts/content/room_panel.gd" id="3_room_panel"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_far_2.svg" id="4_garden_far_2"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_far_3.svg" id="5_garden_far_3"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_roof.svg" id="6_garden_roof"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_door.svg" id="7_garden_door"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_window.svg" id="8_garden_window"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_fence_a.svg" id="9_garden_fence_a"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_fence_b.svg" id="10_garden_fence_b"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_tree_big.svg" id="11_garden_tree_big"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_tree_small.svg" id="12_garden_tree_small"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_bush.svg" id="13_garden_bush"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_bed_a.svg" id="14_garden_bed_a"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_bed_b.svg" id="15_garden_bed_b"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_patch.svg" id="16_garden_patch"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_birdhouse.svg" id="17_garden_birdhouse"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_blanket.svg" id="18_garden_blanket"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_stone_a.svg" id="19_garden_stone_a"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_lawn.svg" id="20_garden_lawn"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_rocks.svg" id="21_garden_rocks"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_mushrooms.svg" id="22_garden_mushrooms"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_butterfly_0.svg" id="23_garden_butterfly_0"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_butterfly_1.svg" id="24_garden_butterfly_1"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_butterfly_2.svg" id="25_garden_butterfly_2"]
+[ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="26_room_exit"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="27_room_def"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_entity_seed")
 seed_id = &"sunflowers"
 def = &"core:sunflowers"
-pos = Vector2(900, 1060)
+pos = Vector2(1230, 1060)
 
 [sub_resource type="Resource" id="R2"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bird_bath"
 def = &"core:bird_bath"
-pos = Vector2(350, 1060)
+pos = Vector2(850, 1060)
 props = {
 "state": "on"
 }
@@ -24,13 +47,13 @@ props = {
 script = ExtResource("1_entity_seed")
 seed_id = &"bench"
 def = &"core:bench"
-pos = Vector2(680, 1060)
+pos = Vector2(5700, 1060)
 
 [sub_resource type="Resource" id="R4"]
 script = ExtResource("1_entity_seed")
 seed_id = &"lantern"
 def = &"core:garden_lantern"
-pos = Vector2(1000, 1060)
+pos = Vector2(1960, 1060)
 props = {
 "state": "off"
 }
@@ -39,13 +62,13 @@ props = {
 script = ExtResource("1_entity_seed")
 seed_id = &"planter"
 def = &"core:planter_box"
-pos = Vector2(1220, 1060)
+pos = Vector2(1620, 1060)
 
 [sub_resource type="Resource" id="R6"]
 script = ExtResource("1_entity_seed")
 seed_id = &"picnic_table"
 def = &"core:picnic_table"
-pos = Vector2(2090, 1060)
+pos = Vector2(4850, 1060)
 
 [sub_resource type="Resource" id="R7"]
 script = ExtResource("1_entity_seed")
@@ -91,73 +114,338 @@ slot = &"surface"
 script = ExtResource("1_entity_seed")
 seed_id = &"bucket"
 def = &"core:bucket"
-pos = Vector2(1480, 1060)
+pos = Vector2(4330, 1060)
 
 [sub_resource type="Resource" id="R13"]
 script = ExtResource("1_entity_seed")
 seed_id = &"wheelbarrow"
 def = &"core:wheelbarrow"
-pos = Vector2(1740, 1060)
+pos = Vector2(2270, 1060)
 
 [sub_resource type="Resource" id="R14"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bowl_food"
 def = &"core:bowl_food"
-pos = Vector2(520, 1060)
+pos = Vector2(6970, 1060)
 
 [sub_resource type="Resource" id="R15"]
 script = ExtResource("1_entity_seed")
 seed_id = &"bowl_water"
 def = &"core:bowl_water"
-pos = Vector2(410, 1060)
+pos = Vector2(6850, 1060)
 
 [sub_resource type="Resource" id="R16"]
 script = ExtResource("1_entity_seed")
 seed_id = &"plot_a"
 def = &"core:garden_plot"
-pos = Vector2(1240, 1250)
+pos = Vector2(3300, 1200)
 
 [sub_resource type="Resource" id="R17"]
 script = ExtResource("1_entity_seed")
 seed_id = &"plot_b"
 def = &"core:garden_plot"
-pos = Vector2(1490, 1250)
+pos = Vector2(3650, 1200)
 
 [sub_resource type="Resource" id="R18"]
 script = ExtResource("1_entity_seed")
 seed_id = &"plot_c"
 def = &"core:garden_plot"
-pos = Vector2(1740, 1250)
+pos = Vector2(4000, 1200)
 
 [sub_resource type="Resource" id="R19"]
 script = ExtResource("1_entity_seed")
 seed_id = &"carrot_packet"
 def = &"core:carrot_seed_packet"
-pos = Vector2(670, 1215)
+pos = Vector2(2650, 1165)
 
 [sub_resource type="Resource" id="R20"]
 script = ExtResource("1_entity_seed")
 seed_id = &"tomato_packet"
 def = &"core:tomato_seed_packet"
-pos = Vector2(835, 1215)
+pos = Vector2(2810, 1165)
 
 [sub_resource type="Resource" id="R21"]
 script = ExtResource("1_entity_seed")
 seed_id = &"sunflower_packet"
 def = &"core:sunflower_seed_packet"
-pos = Vector2(1000, 1215)
+pos = Vector2(2970, 1165)
 
 [sub_resource type="Resource" id="R22"]
-script = ExtResource("2_room_exit")
+script = ExtResource("3_room_panel")
+texture = ExtResource("2_garden_far_1")
+rect = Rect2(0, 0, 2564, 1440)
+
+[sub_resource type="Resource" id="R23"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("4_garden_far_2")
+rect = Rect2(2560, 0, 2564, 1440)
+
+[sub_resource type="Resource" id="R24"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("5_garden_far_3")
+rect = Rect2(5120, 0, 2560, 1440)
+
+[sub_resource type="Resource" id="R25"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("6_garden_roof")
+rect = Rect2(0, 100, 780, 130)
+
+[sub_resource type="Resource" id="R26"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("7_garden_door")
+rect = Rect2(0, 480, 270, 470)
+
+[sub_resource type="Resource" id="R27"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("8_garden_window")
+rect = Rect2(280, 450, 220, 260)
+
+[sub_resource type="Resource" id="R28"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(756, 690, 892, 230)
+
+[sub_resource type="Resource" id="R29"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(1644, 690, 892, 230)
+
+[sub_resource type="Resource" id="R30"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(2532, 690, 892, 230)
+
+[sub_resource type="Resource" id="R31"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(3420, 690, 892, 230)
+
+[sub_resource type="Resource" id="R32"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(4308, 690, 892, 230)
+
+[sub_resource type="Resource" id="R33"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(5196, 690, 892, 230)
+
+[sub_resource type="Resource" id="R34"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("9_garden_fence_a")
+rect = Rect2(6084, 690, 892, 230)
+
+[sub_resource type="Resource" id="R35"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("10_garden_fence_b")
+rect = Rect2(6972, 690, 670, 230)
+
+[sub_resource type="Resource" id="R36"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("11_garden_tree_big")
+rect = Rect2(5620, 60, 740, 890)
+
+[sub_resource type="Resource" id="R37"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("12_garden_tree_small")
+rect = Rect2(1680, 260, 540, 690)
+
+[sub_resource type="Resource" id="R38"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("12_garden_tree_small")
+rect = Rect2(7120, 260, 540, 690)
+
+[sub_resource type="Resource" id="R39"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("13_garden_bush")
+rect = Rect2(2400, 770, 240, 170)
+
+[sub_resource type="Resource" id="R40"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("13_garden_bush")
+rect = Rect2(4180, 770, 240, 170)
+
+[sub_resource type="Resource" id="R41"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("13_garden_bush")
+rect = Rect2(6180, 770, 240, 170)
+
+[sub_resource type="Resource" id="R42"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("13_garden_bush")
+rect = Rect2(7060, 770, 240, 170)
+
+[sub_resource type="Resource" id="R43"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("14_garden_bed_a")
+rect = Rect2(2800, 850, 300, 90)
+
+[sub_resource type="Resource" id="R44"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("14_garden_bed_a")
+rect = Rect2(5240, 850, 300, 90)
+
+[sub_resource type="Resource" id="R45"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("15_garden_bed_b")
+rect = Rect2(2060, 850, 400, 90)
+
+[sub_resource type="Resource" id="R46"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("15_garden_bed_b")
+rect = Rect2(6560, 850, 400, 90)
+
+[sub_resource type="Resource" id="R47"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("16_garden_patch")
+rect = Rect2(3120, 1100, 1060, 150)
+
+[sub_resource type="Resource" id="R48"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("17_garden_birdhouse")
+rect = Rect2(2490, 560, 140, 290)
+
+[sub_resource type="Resource" id="R49"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("18_garden_blanket")
+rect = Rect2(5040, 1000, 620, 270)
+
+[sub_resource type="Resource" id="R50"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(0, 1000, 140, 74)
+
+[sub_resource type="Resource" id="R51"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(190, 970, 140, 74)
+
+[sub_resource type="Resource" id="R52"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(270, 1050, 140, 74)
+
+[sub_resource type="Resource" id="R53"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(400, 1120, 140, 74)
+
+[sub_resource type="Resource" id="R54"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(580, 1155, 140, 74)
+
+[sub_resource type="Resource" id="R55"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(800, 1170, 140, 74)
+
+[sub_resource type="Resource" id="R56"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(1030, 1165, 140, 74)
+
+[sub_resource type="Resource" id="R57"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(1270, 1175, 140, 74)
+
+[sub_resource type="Resource" id="R58"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(1520, 1160, 140, 74)
+
+[sub_resource type="Resource" id="R59"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(1770, 1170, 140, 74)
+
+[sub_resource type="Resource" id="R60"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(2030, 1155, 140, 74)
+
+[sub_resource type="Resource" id="R61"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(2270, 1165, 140, 74)
+
+[sub_resource type="Resource" id="R62"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(4500, 1165, 140, 74)
+
+[sub_resource type="Resource" id="R63"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(4710, 1150, 140, 74)
+
+[sub_resource type="Resource" id="R64"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("19_garden_stone_a")
+rect = Rect2(4920, 1170, 140, 74)
+
+[sub_resource type="Resource" id="R65"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("20_garden_lawn")
+rect = Rect2(0, 1000, 1280, 360)
+
+[sub_resource type="Resource" id="R66"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("20_garden_lawn")
+rect = Rect2(2560, 1000, 1280, 360)
+
+[sub_resource type="Resource" id="R67"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("20_garden_lawn")
+rect = Rect2(4480, 1000, 1280, 360)
+
+[sub_resource type="Resource" id="R68"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("20_garden_lawn")
+rect = Rect2(5760, 1000, 1280, 360)
+
+[sub_resource type="Resource" id="R69"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("20_garden_lawn")
+rect = Rect2(6400, 1000, 1280, 360)
+
+[sub_resource type="Resource" id="R70"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("21_garden_rocks")
+rect = Rect2(6300, 960, 300, 100)
+
+[sub_resource type="Resource" id="R71"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("22_garden_mushrooms")
+rect = Rect2(6660, 970, 160, 80)
+
+[sub_resource type="Resource" id="R72"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("23_garden_butterfly_0")
+rect = Rect2(4240, 590, 120, 90)
+
+[sub_resource type="Resource" id="R73"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("24_garden_butterfly_1")
+rect = Rect2(2940, 690, 120, 90)
+
+[sub_resource type="Resource" id="R74"]
+script = ExtResource("3_room_panel")
+texture = ExtResource("25_garden_butterfly_2")
+rect = Rect2(6140, 550, 120, 90)
+
+[sub_resource type="Resource" id="R75"]
+script = ExtResource("26_room_exit")
 rect = Rect2(35, 575, 180, 180)
 to = &"core:bedroom"
-arrive = Vector2(2350, 720)
+arrive = Vector2(7470, 720)
 
 [resource]
-script = ExtResource("4_room_def")
+script = ExtResource("27_room_def")
 id = &"core:garden"
-size = Vector2(2560, 1440)
-background = ExtResource("3_garden_bg")
+size = Vector2(7680, 1440)
+background_panels = Array[ExtResource("3_room_panel")]([SubResource("R22"), SubResource("R23"), SubResource("R24"), SubResource("R25"), SubResource("R26"), SubResource("R27"), SubResource("R28"), SubResource("R29"), SubResource("R30"), SubResource("R31"), SubResource("R32"), SubResource("R33"), SubResource("R34"), SubResource("R35"), SubResource("R36"), SubResource("R37"), SubResource("R38"), SubResource("R39"), SubResource("R40"), SubResource("R41"), SubResource("R42"), SubResource("R43"), SubResource("R44"), SubResource("R45"), SubResource("R46"), SubResource("R47"), SubResource("R48"), SubResource("R49"), SubResource("R50"), SubResource("R51"), SubResource("R52"), SubResource("R53"), SubResource("R54"), SubResource("R55"), SubResource("R56"), SubResource("R57"), SubResource("R58"), SubResource("R59"), SubResource("R60"), SubResource("R61"), SubResource("R62"), SubResource("R63"), SubResource("R64"), SubResource("R65"), SubResource("R66"), SubResource("R67"), SubResource("R68"), SubResource("R69"), SubResource("R70"), SubResource("R71"), SubResource("R72"), SubResource("R73"), SubResource("R74")])
 floor_y = 1060.0
 seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15"), SubResource("R16"), SubResource("R17"), SubResource("R18"), SubResource("R19"), SubResource("R20"), SubResource("R21")])
-exits = Array[ExtResource("2_room_exit")]([SubResource("R22")])
+exits = Array[ExtResource("26_room_exit")]([SubResource("R75")])

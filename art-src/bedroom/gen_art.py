@@ -7,6 +7,8 @@ one highlight, one shadow shape). Every object canvas is cropped with 8 px paddi
 of the ground contact; PIVOTS below is read by gen_content.py so art and defs cannot drift apart.
 """
 import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "shared"))
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 COCOA, CREAM, PEACH, CORAL, SUN, MINT, SKY, LAV, WOOD, WOOD_D, NIGHT = (
@@ -137,6 +139,17 @@ def curtains(open_: bool):
     write("furniture", "curtains_" + ("open" if open_ else "closed"), w, h, 230, 552, "\n".join(b))
 
 
+def craft_table():
+    w, h = 480, 300  # T26: low table for drawing; pivot (240, 294.5); the clear middle of the top is the surface
+    b = [rect(30, 96, 30, 196, WOOD_D, 10), rect(420, 96, 30, 196, WOOD_D, 10),
+         rect(8, 62, 464, 40, WOOD, 14), rect(8, 94, 464, 10, WOOD_D, 4, 4), hl(24, 70, 150, 6, 0.55),
+         rect(36, 20, 70, 44, "#F5B93F", 10), rect(44, 4, 8, 22, CORAL, 3, 3), rect(60, 8, 8, 20, SKY, 3, 3), rect(76, 2, 8, 24, MINT, 3, 3),
+         rect(92, 10, 8, 18, LAV, 3, 3), hl(42, 28, 40, 5, 0.6),
+         rect(340, 40, 110, 22, CREAM, 5, 4), path("M356 52 q14 -10 28 0 t28 0", "none", 4, CORAL), circ(436, 51, 5, SKY, 0),
+         rect(20, 292, 40, 4, WOOD_D, 2, 0), rect(420, 292, 40, 4, WOOD_D, 2, 0)]
+    write("furniture", "craft_table", w, h, 240, 294.5, "\n".join(b))
+
+
 # ---------------------------------------------------------------- toys
 def teddy():
     w, h = 140, 160  # pivot (70, 152)
@@ -217,62 +230,10 @@ def stacking_rings():
     write("toys", "stacking_rings", w, h, 55, 184.5, "\n".join(b))
 
 
-# ---------------------------------------------------------------- room background
-def room():
-    W_, H_ = 2560, 1440
-    FLOOR = 1060
-    b = []
-    # wall: soft cream with a pale-peach wainscot; kept low contrast so props stand out
-    b.append(f'<rect width="{W_}" height="{FLOOR}" fill="#FDEFD8"/>')
-    b.append(f'<rect y="{FLOOR-280}" width="{W_}" height="280" fill="#F9E0C4"/>')
-    b.append(f'<rect y="{FLOOR-284}" width="{W_}" height="8" fill="#E8C7A0"/>')
-    for x in range(40, W_, 160):                                          # tiny wallpaper stars above the wainscot
-        for y, dx in ((140, 0), (300, 80), (480, 0), (640, 80)):
-            cx = x + dx
-            b.append(f'<path d="M{cx} {y-10} l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1 z" fill="#F4D9B0"/>')
-    # window (bay) behind the curtains: x 1350..1790 (curtains item is centred at 1570)
-    b.append(rect(1350, 250, 440, 520, "#BFE3F7", 18, 8, "#C98B5B"))
-    b.append(circ(1470, 410, 54, "#FFF1B8", 0))                            # sun
-    b.append('<path d="M1360 700 q60 -80 130 -30 t140 -20 t150 10 l0 100 l-420 0 z" fill="#CFE9C8"/>')
-    b.append(rect(1350, 250, 440, 520, "none", 18, 8, "#C98B5B"))
-    b.append(f'<rect x="1566" y="250" width="8" height="520" fill="#C98B5B"/><rect x="1350" y="500" width="440" height="8" fill="#C98B5B"/>')
-    b.append(rect(1330, 772, 480, 26, "#D9A070", 10, 5))                    # sill
-    # pictures
-    b.append(rect(330, 300, 200, 150, "#FFF4E0", 12, 6, "#C98B5B"))
-    b.append('<circle cx="430" cy="372" r="30" fill="#FFD15C"/><path d="M340 440 l50 -50 l40 36 l40 -46 l50 60 z" fill="#8FD6B4"/>')
-    b.append(rect(2020, 250, 130, 170, "#FFF4E0", 12, 6, "#C98B5B"))
-    b.append('<path d="M2085 290 q-34 40 0 96 q-50 -10 -50 -48 q0 -36 50 -48 z" fill="#B9A3E3"/>')
-    # pennant garland across the top
-    b.append('<path d="M0 90 Q640 288 1280 90 Q1920 288 2560 90" fill="none" stroke="#C98B5B" stroke-width="5"/>')
-    cols = [CORAL, SUN, MINT, SKY, LAV]
-    for i in range(32):                                                   # two sagging arcs, 16 pennants each
-        x = (i + 0.5) * 80
-        u = (x % 1280) / 1280
-        y = 90 + 110 * math.sin(math.pi * u) * 0.9
-        b.append(f'<path d="M{x-24:.0f} {y:.0f} l48 0 l-24 52 z" fill="{cols[i % 5]}" stroke="{COCOA}" stroke-width="4" stroke-linejoin="round"/>')
-    # floor: warm wood planks with a long soft rug under the play area
-    b.append(f'<rect y="{FLOOR}" width="{W_}" height="{H_-FLOOR}" fill="#F2BF8F"/>')
-    for y in (1150, 1250, 1350):
-        b.append(f'<rect y="{y}" width="{W_}" height="4" fill="#E2A874"/>')
-    for x in range(0, W_, 320):
-        for y0 in (FLOOR, 1150, 1250, 1350):
-            off = 160 if (y0 // 100) % 2 else 0
-            b.append(f'<rect x="{x+off}" y="{y0}" width="4" height="100" fill="#E2A874"/>')
-    b.append(f'<rect y="{FLOOR-14}" width="{W_}" height="18" fill="#C98B5B"/>')        # baseboard
-    b.append(f'<rect y="{FLOOR+4}" width="{W_}" height="6" fill="#B87A4B" fill-opacity="0.45"/>')  # floor shadow line
-    b.append('<ellipse cx="1280" cy="1250" rx="680" ry="96" fill="#B9A3E3" fill-opacity="0.55" stroke="#5B3B2E" stroke-opacity="0.35" stroke-width="5"/>')
-    b.append('<ellipse cx="1280" cy="1250" rx="540" ry="70" fill="none" stroke="#FFF4E0" stroke-opacity="0.8" stroke-width="8" stroke-dasharray="26 18"/>')
-    b.append('<ellipse cx="1280" cy="1250" rx="360" ry="44" fill="#F27C6B" fill-opacity="0.35"/>')
-    d = os.path.join(ROOT, "assets", "core", "rooms")
-    os.makedirs(d, exist_ok=True)
-    with open(os.path.join(d, "bedroom_bg.svg"), "w") as f:
-        f.write(svg(W_, H_, "\n".join(b)))
-    PIVOTS["bedroom_bg"] = ["rooms", W_, H_, 0, 0]
-
-
 if __name__ == "__main__":
     bed(); wardrobe(); toy_box(); shelf(); lamp(False); lamp(True); curtains(False); curtains(True)
-    teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); toy_train(); stacking_rings(); room()
+    craft_table(); teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); toy_train(); stacking_rings()
+    import gen_room; gen_room.build(PIVOTS)
     with open(os.path.join(os.path.dirname(__file__), "geometry.json"), "w") as f:
         json.dump(PIVOTS, f, indent=1, sort_keys=True)
     print("wrote", len(PIVOTS), "svgs")

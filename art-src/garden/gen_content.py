@@ -5,15 +5,17 @@ Run after gen_art.py, from the repo root:  python3 art-src/garden/gen_content.py
 Pivots come from geometry.json (written by gen_art.py). Surface/anchor geometry below is relative to each def's pivot,
 which sits on the outer edge of the outline, so a resting object touches its surface exactly.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import layout as L
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GEO = json.load(open(os.path.join(HERE, "geometry.json")))
-ROOM_ID, FLOOR_Y = "core:garden", 1060.0
-ROOM_SIZE = (2560, 1440)
-EXIT_PAD = (35, 575, 180, 180)   # CONTRACTS C10: the door home; arrival frames the bedroom at (2350, 720)
-BEDROOM_ARRIVE = (2350, 720)
+ROOM_ID, FLOOR_Y = "core:garden", float(L.FLOOR_Y)
+ROOM_SIZE = (L.ROOM_W, L.ROOM_H)
+EXIT_PAD, BEDROOM_ARRIVE = L.EXIT_PAD, L.BEDROOM_ARRIVE   # CONTRACTS C10
+PANELS = json.load(open(os.path.join(HERE, "panels.json")))["panels"]
 
 
 def vec(p):
@@ -155,31 +157,28 @@ def build_room():
             f["props"] = "{\n%s\n}" % ",\n".join('"%s": "%s"' % kv for kv in props.items())
         seeds.append(d.add("entity_seed", **f))
 
-    # Back to front (later seeds draw on top). Centre x of each item; floor items stand on floor_y.
-    seed("sunflowers", "sunflowers", (900, FLOOR_Y))
-    seed("bird_bath", "bird_bath", (350, FLOOR_Y), props={"state": "on"})
-    seed("bench", "bench", (680, FLOOR_Y))
-    seed("lantern", "garden_lantern", (1000, FLOOR_Y), props={"state": "off"})
-    seed("planter", "planter_box", (1220, FLOOR_Y))
-    seed("picnic_table", "picnic_table", (2090, FLOOR_Y))
+    # Back to front (later seeds draw on top). Positions come from layout.py.
+    def top(sid, props=None):
+        def_, x, y = L.SEEDS[sid]
+        seed(sid, def_, (x, y), props=props)
+
+    top("sunflowers")
+    top("bird_bath", {"state": "on"})
+    top("bench")
+    top("lantern", {"state": "off"})
+    top("planter")
+    top("picnic_table")
     seed("pot_red", "pot_red", (-70, -141), "planter", "surface")
     seed("pot_yellow", "pot_yellow", (60, -141), "planter", "surface")
     seed("gnome", "gnome", (110, -131), "bench", "surface")
     seed("watering_can", "watering_can", (-100, -233), "picnic_table", "surface")
     seed("garden_ball", "garden_ball", (80, -233), "picnic_table", "surface")
-    seed("bucket", "bucket", (1480, FLOOR_Y))
-    seed("wheelbarrow", "wheelbarrow", (1740, FLOOR_Y))
-    seed("bowl_food", "bowl_food", (520, FLOOR_Y))
-    seed("bowl_water", "bowl_water", (410, FLOOR_Y))
-    # T23 (C11): three soil plots, one packet of each variety; new seed ids only. Plots sit on the lawn in front of the
-    # fence-foot items, packets to their left within easy reach of the middle of the garden.
-    for sid, x in (("plot_a", 1240), ("plot_b", 1490), ("plot_c", 1740)):
-        seed(sid, "garden_plot", (x, 1250))
-    for crop, x in (("carrot", 670), ("tomato", 835), ("sunflower", 1000)):
-        seed("%s_packet" % crop, "%s_seed_packet" % crop, (x, 1215))
+    for sid in ("bucket", "wheelbarrow", "bowl_food", "bowl_water", "plot_a", "plot_b", "plot_c", "carrot_packet", "tomato_packet", "sunflower_packet"):
+        top(sid)
+    panels = [d.add("room_panel", texture=d.tex("rooms", p["file"]), rect="Rect2(%d, %d, %d, %d)" % (p["x"], p["y"], p["w"], p["h"])) for p in PANELS]
     # The way home (CONTRACTS C10): the door pad at the left; arrive frames the bedroom's far right.
     door = d.add("room_exit", rect="Rect2(%d, %d, %d, %d)" % EXIT_PAD, to='&"core:bedroom"', arrive=vec(BEDROOM_ARRIVE))
-    return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": vec(ROOM_SIZE), "background": d.tex("rooms", "garden_bg"),
+    return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": vec(ROOM_SIZE), "background_panels": arr(d, "room_panel", panels),
                                  "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds), "exits": arr(d, "room_exit", [door])})
 
 

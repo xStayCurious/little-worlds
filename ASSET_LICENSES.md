@@ -60,6 +60,7 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/characters/hair/hair_topknot_back.svg | Original-Project | Claude (generated) | art-src/characters/gen_art.py | generated SVG, deterministic, no seed; greyscale regions are recoloured by shaders/palette_swap.gdshader |
 | assets/core/characters/hair/hair_topknot_front.svg | Original-Project | Claude (generated) | art-src/characters/gen_art.py | generated SVG, deterministic, no seed; greyscale regions are recoloured by shaders/palette_swap.gdshader |
 | assets/core/furniture/bed.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
+| assets/core/furniture/craft_table.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; T26 bedroom furniture, pivot per ART_GUIDE |
 | assets/core/furniture/curtains_closed.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/furniture/curtains_open.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/furniture/lamp_off.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
@@ -75,7 +76,29 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/garden/furniture/picnic_table.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/furniture/planter_box.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/plants/sunflowers.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
-| assets/core/garden/rooms/garden_bg.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/garden/rooms/garden_bed_a.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_bed_b.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_birdhouse.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_blanket.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_bush.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_butterfly_0.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_butterfly_1.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_butterfly_2.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_door.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_far_1.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_far_2.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_far_3.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_fence_a.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_fence_b.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_lawn.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_mushrooms.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_patch.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_rocks.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_roof.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_stone_a.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_tree_big.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_tree_small.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/garden/rooms/garden_window.svg | Original-Project | Claude (generated) | art-src/garden/gen_room.py | T26 garden backdrop panel (full resolution); generated SVG, deterministic, no seed |
 | assets/core/garden/toys/bowl_food.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/toys/bowl_water.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/toys/bucket.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
@@ -94,7 +117,23 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/navigation/scenery/tree_pine.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
 | assets/core/navigation/scenery/tree_round.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
 | assets/core/navigation/world_map.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
-| assets/core/rooms/bedroom_bg.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | background 2560x1440 with 180 px bleed; generated by art-src/bedroom/gen_art.py (deterministic, no seed) |
+| assets/core/rooms/bedroom/bedroom_castle.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_chart.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_door.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_easel.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_far_1.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_far_2.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_far_3.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (half-resolution far layer, flat fills); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_gallery.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_garland.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_mat.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_mirror.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_pic_moon.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_pic_sun.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_rainbow.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_rug_play.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_rug_sleep.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
+| assets/core/rooms/bedroom/bedroom_window.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_room.py | T26 bedroom backdrop panel (full resolution); generated SVG, deterministic, no seed |
 | assets/core/toys/blocks.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/book.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/duck.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |

@@ -6,10 +6,122 @@
   280,
   394.5
  ],
- "bedroom_bg": [
-  "rooms",
-  2560,
+ "bedroom_castle": [
+  "rooms/bedroom",
+  500,
+  360,
+  0,
+  0
+ ],
+ "bedroom_chart": [
+  "rooms/bedroom",
+  130,
+  660,
+  0,
+  0
+ ],
+ "bedroom_door": [
+  "rooms/bedroom",
+  272,
+  800,
+  0,
+  0
+ ],
+ "bedroom_easel": [
+  "rooms/bedroom",
+  280,
+  700,
+  0,
+  0
+ ],
+ "bedroom_far_1": [
+  "rooms/bedroom",
+  1282,
+  720,
+  0,
+  0
+ ],
+ "bedroom_far_2": [
+  "rooms/bedroom",
+  1282,
+  720,
+  0,
+  0
+ ],
+ "bedroom_far_3": [
+  "rooms/bedroom",
+  1280,
+  720,
+  0,
+  0
+ ],
+ "bedroom_gallery": [
+  "rooms/bedroom",
+  900,
+  340,
+  0,
+  0
+ ],
+ "bedroom_garland": [
+  "rooms/bedroom",
+  1280,
+  240,
+  0,
+  0
+ ],
+ "bedroom_mat": [
+  "rooms/bedroom",
+  1000,
+  200,
+  0,
+  0
+ ],
+ "bedroom_mirror": [
+  "rooms/bedroom",
+  180,
+  660,
+  0,
+  0
+ ],
+ "bedroom_pic_moon": [
+  "rooms/bedroom",
+  150,
+  190,
+  0,
+  0
+ ],
+ "bedroom_pic_sun": [
+  "rooms/bedroom",
+  220,
+  170,
+  0,
+  0
+ ],
+ "bedroom_rainbow": [
+  "rooms/bedroom",
+  440,
+  250,
+  0,
+  0
+ ],
+ "bedroom_rug_play": [
+  "rooms/bedroom",
   1440,
+  156,
+  0,
+  0
+ ],
+ "bedroom_rug_sleep": [
+  "rooms/bedroom",
+  1440,
+  156,
+  0,
+  0
+ ],
+ "bedroom_window": [
+  "rooms/bedroom",
+  520,
+  600,
   0,
   0
  ],
@@ -26,6 +138,13 @@
   100,
   65,
   94.5
+ ],
+ "craft_table": [
+  "furniture",
+  480,
+  300,
+  240,
+  294.5
  ],
  "curtains_closed": [
   "furniture",

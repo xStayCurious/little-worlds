@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hqakd53sil6a"
-path="res://.godot/imported/bedroom_bg.svg-fe13908d40f734b206644096de79dde7.ctex"
+uid="uid://beja4ylrsoxv2"
+path="res://.godot/imported/garden_window.svg-94a84b6837e54e37b45f9313598eb85e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/core/rooms/bedroom_bg.svg"
-dest_files=["res://.godot/imported/bedroom_bg.svg-fe13908d40f734b206644096de79dde7.ctex"]
+source_file="res://assets/core/garden/rooms/garden_window.svg"
+dest_files=["res://.godot/imported/garden_window.svg-94a84b6837e54e37b45f9313598eb85e.ctex"]
 
 [params]
 

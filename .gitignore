@@ -26,3 +26,4 @@ local.properties
 editor_settings-*.tres
 .sandbox/
 build/
+__pycache__/

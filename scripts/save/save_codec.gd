@@ -6,7 +6,7 @@ extends RefCounted
 ## `repair`). JSON reads every number back as a float, so integers are converted explicitly; integral
 ## numbers inside `props` come back as int (the only ambiguity JSON leaves, documented in C4).
 
-const SCHEMA: int = 1
+const SCHEMA: int = 2
 const KNOWN_KEYS: Array[String] = ["schema", "game_version", "saved_at", "next_uid", "active_room", "seeded", "entities"]
 const MAX_EXACT_INT: int = 9007199254740991
 
@@ -18,6 +18,8 @@ class Decoded:
 	var error: String = ""
 	var newer: bool = false
 	var saved_at: int = 0
+	## The file's schema when it had to be migrated on the way in, else 0.
+	var migrated_from: int = 0
 	var notes: Array[String] = []
 
 
@@ -88,6 +90,7 @@ static func decode_full(d: Dictionary, migrations: SaveMigrations = null) -> Dec
 			out.error = String(migrated["error"])
 			return out
 		data = migrated["data"]
+		out.migrated_from = int(schema)
 		out.notes.append("migrated schema %d -> %d" % [int(schema), SCHEMA])
 	out.error = _fill(out, data)
 	if out.error != "":

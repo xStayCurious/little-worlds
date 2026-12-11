@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="470" viewBox="0 480 270 470">
+<g><rect x="28" y="500" width="194" height="392" rx="12" fill="#F5E6C8" stroke="#C98B5B" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="520" width="154" height="372" rx="10" fill="#F27C6B" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="66" y="540" width="118" height="160" rx="8" fill="#F4A090" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="66" y="720" width="118" height="150" rx="8" fill="#F4A090" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="180" cy="700" r="11" fill="#FFD15C" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="74" y="552" width="56" height="6" rx="3.0" fill="#FFFFFF" fill-opacity="0.5"/>
+<rect x="14" y="892" width="230" height="26" rx="8" fill="#E3D5C0" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-6" y="912" width="270" height="22" rx="8" fill="#D4C4AC" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

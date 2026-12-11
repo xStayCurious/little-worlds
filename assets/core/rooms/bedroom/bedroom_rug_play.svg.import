@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://11et0u86evno"
-path="res://.godot/imported/garden_bg.svg-fdc6b6e647fae2793c7f4de0fb114ffe.ctex"
+uid="uid://7uatgxlouymr"
+path="res://.godot/imported/bedroom_rug_play.svg-01d0b80cd92d5eecd2e89289557a36ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/core/garden/rooms/garden_bg.svg"
-dest_files=["res://.godot/imported/garden_bg.svg-fdc6b6e647fae2793c7f4de0fb114ffe.ctex"]
+source_file="res://assets/core/rooms/bedroom/bedroom_rug_play.svg"
+dest_files=["res://.godot/imported/bedroom_rug_play.svg-01d0b80cd92d5eecd2e89289557a36ca.ctex"]
 
 [params]
 

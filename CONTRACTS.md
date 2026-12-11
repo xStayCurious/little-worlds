@@ -92,10 +92,15 @@ class_name WearPiece extends Resource
 class_name HoldableCap extends Capability
 @export var grip_offset: Vector2
 
+class_name RoomPanel extends Resource        # T26: `texture` is scaled to fill `rect` (room space); a far layer may be half resolution
+@export var texture: Texture2D
+@export var rect: Rect2
+
 class_name RoomDef extends Resource
 @export var id: StringName
 @export var size: Vector2                    # >= 1920 x 1440 (see ART_GUIDE bleed rule)
-@export var background: Texture2D
+@export var background: Texture2D            # optional when background_panels is set (T26)
+@export var background_panels: Array[RoomPanel]  # ordered back to front; must cover the room (T26)
 @export var floor_y: float
 @export var surfaces: PackedVector2Array     # room-level segments, same encoding as SurfaceCap
 @export var seeds: Array[EntitySeed]
@@ -249,11 +254,11 @@ static func repair(s: WorldState, content: ContentRegistry) -> PackedStringArray
 
 Write sequence (D-007 amended): write `world.json.tmp` → check every `store_*` result and `get_error()` → close → **re-open and parse the tmp** (abort, keep old files, retry later, on any failure) → rename `world.json` → `world.json.bak` → rename tmp → `world.json`. **No fsync exists in GDScript**, so a power loss can lose at most the last write. Hence the `.bak` rotation by rename (no new data blocks) and the quarantine rule: if no file parses, every existing file is renamed `world.json.corrupt-<unix>` **before** a fresh world starts. A newer-schema file is quarantined the same way and never overwritten.
 
-Save file JSON (schema 1):
+Save file JSON (schema 2; schema 1 is the Dev 0.0.3 format and is migrated on load, see **Schema 2** below):
 
 ```json
 {
-  "schema": 1,
+  "schema": 2,
   "game_version": "0.1.0",
   "saved_at": 1765300000,
   "next_uid": 42,
@@ -265,6 +270,8 @@ Save file JSON (schema 1):
   ]
 }
 ```
+
+**Schema 2 (T26).** The step `_migrate_1_to_2` (`RoomLayoutMigration`, tables in `RoomLayoutTables`) re-lays both rooms out at 7680 px. For every top-level entity: still at its old default seed position in its home room, it moves to the seed's new default; anything else keeps its relative place through the room's piecewise-linear x remap (`ANCHORS`), is pushed out of furniture footprints and clamped to the room. Children (surface, container, held, seated, worn) store relative data and follow. `uid`, `seed`, `def`, `room`, `props`, `z` and `seeded` are never touched; new seeds spawn through the normal `seeded` rule. The migrated dictionary carries `room_layout: 2` (an unknown key, kept in `extra`). Before anything writes the migrated form, `SaveFiles.load_best` copies the loaded file to `world.pre-migration-s1.json` beside `world.json` (`SaveFiles.keep_pre_migration_copy`; an existing copy is never overwritten; if the copy cannot be made, saving is blocked). Migration runs on the raw dictionary, tolerates malformed rows (they are left for the codec to reject and quarantine) and is idempotent by schema and marker.
 
 **Additions made by T05:** the codec is `SaveCodec` (`encode(state, saved_at = -1)`, `decode(d, migrations = null) -> WorldState` or null when the file is unusable, `decode_full` for the reason, `to_text` which returns `""` for non-finite data, `repair`); unknown top-level keys live in `WorldState.extra`. `reset_world()` returns `Error`, renames `world.json`, `.bak` and `.tmp` to `world.reset.json`, `world.reset.json.bak`, `.tmp` (replacing the previous generation) and then calls `World.replace_state(WorldState.new())`; the game re-seeds the active room afterwards. `load_world()` returns the decoded and repaired world. It enables saves and queues any repaired snapshot only after `World` adopts that state through `load_into_world()` or `World.replace_state(Save.load_world())`. Load picks the valid file with the highest `saved_at` (ties: primary, `.bak`, `.tmp`); a valid newer `.tmp` is promoted by finishing the rotation. Quarantine keeps the file's suffix (`world.json.bak.corrupt-<unix>`) and appends `-N` rather than overwrite; a failed quarantine rename blocks saving. A newer-schema or corrupt file is quarantined even when an older file loads. `save_now()` returns `ERR_UNAVAILABLE` until the world is adopted. Save timestamps advance past the last loaded or attempted save even when the system clock moves backwards. Pause/focus-out/back/close save only when something changed since the last save (a no-op save would rotate the `.bak` onto itself). The debounce is a window opened by the first request (not extended by later ones), polled from `_process`; a failed save retries with growing delay. `repair` raises `next_uid` to `max(uid)+1` but never lowers it (ids are never reused), keeps the lowest-`z` entity when a slot or capacity is contested, and also fixes room mismatches, top-level slots and invalid `props.state`. Numbers inside `props` that are integral come back as `int` (JSON cannot tell `3` from `3.0`). Unknown per-entity keys are not preserved.
 
@@ -400,7 +407,7 @@ Runner rules (D-008 amended):
 
 - Destination keys are `core:bedroom` and `core:garden`, equal to their RoomDef IDs. The provisional region is `core:home_region`. No map or region keys are written into saves.
 - Codex owns shared registration in `content/core/pack.tres`, navigation Resources and UI, `bedroom.tres` exits, world/save integration and main scene. Claude owns `content/core/sets/garden.tres`, `content/core/rooms/garden.tres`, `assets/core/garden/`, `assets/core/navigation/`, corresponding generators under `art-src/`, and garden-only tests. Claude appends license rows. Codex registers the garden set at integration. For a standalone gate Claude can register it temporarily in the isolated checkout and restore the manifest before committing.
-- Garden background uses room pixels, 2560×1440, with the 1920×1080 center safe band and floor at y=1060. Leave the left exit pad clear at `Rect2(35, 575, 180, 180)`. Garden's RoomExit points to `core:bedroom` and frames the bedroom arrival area at `Vector2(2350, 720)`. The bedroom's reciprocal exit lives at its far right and frames the garden near `Vector2(210, 720)`. Rectangles and arrival points are in room space. Arrival frames the camera.
+- **T26 (Dev 0.0.4):** both rooms are 7680×1440 room pixels, floor at y=1060, drawn from `RoomDef.background_panels` (three half-resolution far panels plus outlined decor panels). The garden keeps its left exit pad `Rect2(35, 575, 180, 180)` and now frames the bedroom at `Vector2(7470, 720)`. The bedroom's exit is the door at its far right, `Rect2(7446, 530, 180, 180)`, framing the garden at `Vector2(210, 720)`. Camera bounds are the room rect (pans the full 7680 and stops at both ends). Keep both pads free of seeds. Rectangles and arrival points are in room space. Arrival frames the camera. (Before T26 the rooms were 2560 wide with pad/arrival `Rect2(2365, 530, 180, 180)` / `(2350, 720)`.)
 - Map assets are original SVGs with no text in `assets/core/navigation/`: `world_map.svg` at 1920×1080, `bedroom.svg` and `garden.svg` with transparent padding and a square 256–384 px viewport, and `map_button.svg` as a square pictogram. Design the map for destination centers at (0.30, 0.57) and (0.70, 0.57), fractions of the art rectangle. Leave visual breathing room around the icons. Codex owns their generous input areas and the close/back treatment.
 - Navigator validates the target, cancels previews, and uses `set_active_room`. Existing rooms and subtrees stay intact. The model's `move_to_room` remains the identity-preserving path for future trays and carry. No tray or carry gesture ships in this milestone.
 
