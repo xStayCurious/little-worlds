@@ -23,9 +23,14 @@
 [ext_resource type="Texture2D" path="res://assets/core/toys/toy_ball.svg" id="21_toy_ball"]
 [ext_resource type="Texture2D" path="res://assets/core/toys/toy_car.svg" id="22_toy_car"]
 [ext_resource type="Texture2D" path="res://assets/core/toys/duck.svg" id="23_duck"]
-[ext_resource type="Resource" path="res://content/core/rooms/bedroom.tres" id="24_bedroom"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="25_room_def"]
-[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="26_def_set"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/plush_bunny.svg" id="24_plush_bunny"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/plush_elephant.svg" id="25_plush_elephant"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/plush_penguin.svg" id="26_plush_penguin"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/pillow_star.svg" id="27_pillow_star"]
+[ext_resource type="Texture2D" path="res://assets/core/toys/book_stack.svg" id="28_book_stack"]
+[ext_resource type="Resource" path="res://content/core/rooms/bedroom.tres" id="29_bedroom"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="30_room_def"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="31_def_set"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_surface_cap")
@@ -217,7 +222,67 @@ material = &"plastic"
 pivot = Vector2(62, 112.5)
 capabilities = Array[ExtResource("5_capability")]([SubResource("R30")])
 
+[sub_resource type="Resource" id="R32"]
+script = ExtResource("17_draggable_cap")
+
+[sub_resource type="Resource" id="R33"]
+script = ExtResource("6_item_def")
+texture = ExtResource("24_plush_bunny")
+id = &"core:plush_bunny"
+tags = PackedStringArray("toy", "soft")
+material = &"soft"
+pivot = Vector2(65, 182.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R32")])
+
+[sub_resource type="Resource" id="R34"]
+script = ExtResource("17_draggable_cap")
+
+[sub_resource type="Resource" id="R35"]
+script = ExtResource("6_item_def")
+texture = ExtResource("25_plush_elephant")
+id = &"core:plush_elephant"
+tags = PackedStringArray("toy", "soft")
+material = &"soft"
+pivot = Vector2(95, 162.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R34")])
+
+[sub_resource type="Resource" id="R36"]
+script = ExtResource("17_draggable_cap")
+
+[sub_resource type="Resource" id="R37"]
+script = ExtResource("6_item_def")
+texture = ExtResource("26_plush_penguin")
+id = &"core:plush_penguin"
+tags = PackedStringArray("toy", "soft")
+material = &"soft"
+pivot = Vector2(55, 142.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R36")])
+
+[sub_resource type="Resource" id="R38"]
+script = ExtResource("17_draggable_cap")
+
+[sub_resource type="Resource" id="R39"]
+script = ExtResource("6_item_def")
+texture = ExtResource("27_pillow_star")
+id = &"core:pillow_star"
+tags = PackedStringArray("toy", "soft")
+material = &"soft"
+pivot = Vector2(70, 72.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R38")])
+
+[sub_resource type="Resource" id="R40"]
+script = ExtResource("17_draggable_cap")
+
+[sub_resource type="Resource" id="R41"]
+script = ExtResource("6_item_def")
+texture = ExtResource("28_book_stack")
+id = &"core:book_stack"
+tags = PackedStringArray("toy")
+material = &"paper"
+pivot = Vector2(75, 102.5)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R40")])
+
 [resource]
-script = ExtResource("26_def_set")
-items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R11"), SubResource("R15"), SubResource("R19"), SubResource("R21"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31")])
-rooms = Array[ExtResource("25_room_def")]([ExtResource("24_bedroom")])
+script = ExtResource("31_def_set")
+items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R11"), SubResource("R15"), SubResource("R19"), SubResource("R21"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R33"), SubResource("R35"), SubResource("R37"), SubResource("R39"), SubResource("R41")])
+rooms = Array[ExtResource("30_room_def")]([ExtResource("29_bedroom")])

@@ -27,7 +27,7 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 	var commands := WorldCommands.new(before, registry)
 	commands.set_active_room(BEDROOM)
 	var count: int = before.entities.size()
-	assert_eq(count, 12)
+	assert_eq(count, seeds.size(), "the pre-character world is every non-character seed")
 	var lamp: EntityState = _find(before, &"core:bedside_lamp")
 	var box: EntityState = _find(before, &"core:toy_box")
 	var ball: EntityState = _find(before, &"core:beach_ball")

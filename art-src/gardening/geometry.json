@@ -1,0 +1,261 @@
+{
+ "carrot_growing": [
+  "gardening/plants",
+  170,
+  180,
+  85,
+  174.5
+ ],
+ "carrot_mature": [
+  "gardening/plants",
+  170,
+  180,
+  85,
+  174.5
+ ],
+ "carrot_sprout": [
+  "gardening/plants",
+  170,
+  180,
+  85,
+  174.5
+ ],
+ "daisy_growing": [
+  "gardening/plants",
+  160,
+  240,
+  80,
+  234.5
+ ],
+ "daisy_mature": [
+  "gardening/plants",
+  160,
+  240,
+  80,
+  234.5
+ ],
+ "daisy_sprout": [
+  "gardening/plants",
+  160,
+  240,
+  80,
+  234.5
+ ],
+ "garden_bed": [
+  "gardening/containers",
+  440,
+  150,
+  220,
+  144.5
+ ],
+ "garden_bed_wet": [
+  "gardening/containers",
+  440,
+  150,
+  220,
+  144.5
+ ],
+ "harvest_basket": [
+  "gardening/containers",
+  240,
+  190,
+  120,
+  184.5
+ ],
+ "harvest_carrot": [
+  "gardening/harvest",
+  120,
+  200,
+  60,
+  194.5
+ ],
+ "harvest_daisy": [
+  "gardening/harvest",
+  120,
+  190,
+  60,
+  184.5
+ ],
+ "harvest_strawberry": [
+  "gardening/harvest",
+  100,
+  110,
+  50,
+  104.5
+ ],
+ "harvest_sunflower": [
+  "gardening/harvest",
+  150,
+  260,
+  75,
+  254.5
+ ],
+ "harvest_tomato": [
+  "gardening/harvest",
+  110,
+  110,
+  55,
+  104.5
+ ],
+ "packet_carrot": [
+  "gardening/packets",
+  150,
+  204,
+  75,
+  198.5
+ ],
+ "packet_daisy": [
+  "gardening/packets",
+  150,
+  204,
+  75,
+  198.5
+ ],
+ "packet_strawberry": [
+  "gardening/packets",
+  150,
+  204,
+  75,
+  198.5
+ ],
+ "packet_sunflower": [
+  "gardening/packets",
+  150,
+  204,
+  75,
+  198.5
+ ],
+ "packet_tomato": [
+  "gardening/packets",
+  150,
+  204,
+  75,
+  198.5
+ ],
+ "plant_pot": [
+  "gardening/containers",
+  150,
+  160,
+  75,
+  154.5
+ ],
+ "plant_pot_wet": [
+  "gardening/containers",
+  150,
+  160,
+  75,
+  154.5
+ ],
+ "seed_carrot": [
+  "gardening/seeds",
+  80,
+  64,
+  40,
+  58.5
+ ],
+ "seed_daisy": [
+  "gardening/seeds",
+  80,
+  64,
+  40,
+  58.5
+ ],
+ "seed_strawberry": [
+  "gardening/seeds",
+  80,
+  64,
+  40,
+  58.5
+ ],
+ "seed_sunflower": [
+  "gardening/seeds",
+  80,
+  64,
+  40,
+  58.5
+ ],
+ "seed_tomato": [
+  "gardening/seeds",
+  80,
+  64,
+  40,
+  58.5
+ ],
+ "soil_patch": [
+  "gardening/containers",
+  170,
+  56,
+  85,
+  50.5
+ ],
+ "soil_patch_wet": [
+  "gardening/containers",
+  170,
+  56,
+  85,
+  50.5
+ ],
+ "strawberry_growing": [
+  "gardening/plants",
+  200,
+  190,
+  100,
+  184.5
+ ],
+ "strawberry_mature": [
+  "gardening/plants",
+  200,
+  190,
+  100,
+  184.5
+ ],
+ "strawberry_sprout": [
+  "gardening/plants",
+  200,
+  190,
+  100,
+  184.5
+ ],
+ "sunflower_growing": [
+  "gardening/plants",
+  220,
+  340,
+  110,
+  334.5
+ ],
+ "sunflower_mature": [
+  "gardening/plants",
+  220,
+  340,
+  110,
+  334.5
+ ],
+ "sunflower_sprout": [
+  "gardening/plants",
+  220,
+  340,
+  110,
+  334.5
+ ],
+ "tomato_growing": [
+  "gardening/plants",
+  200,
+  300,
+  100,
+  294.5
+ ],
+ "tomato_mature": [
+  "gardening/plants",
+  200,
+  300,
+  100,
+  294.5
+ ],
+ "tomato_sprout": [
+  "gardening/plants",
+  200,
+  300,
+  100,
+  294.5
+ ]
+}

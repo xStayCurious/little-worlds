@@ -182,6 +182,15 @@ def background():
     for i in range(0, 15):
         b.append(rect(0, BASE + i * 38, W_, 19, GRASS_D, 0, 0, op=0.55))
     b.append(path(f"M0 {BASE} Q120 {BASE-12} 260 {BASE} T520 {BASE} T780 {BASE} T1040 {BASE} T1300 {BASE} T1560 {BASE} T1820 {BASE} T2080 {BASE} T2340 {BASE} T2600 {BASE} L2600 {BASE+20} L0 {BASE+20} Z", GRASS_L, 0, op=0.9))
+    # soft ground shadows under the (fixed) furniture and the tree, then clover and dandelions for lawn texture
+    for cx, rx in ((350, 100), (680, 200), (900, 150), (1000, 60), (1220, 195), (2090, 245), (2400, 150)):
+        b.append(ell(cx, 1064 if cx != 2400 else 918, rx, 13 if cx != 2400 else 20, "#4F8F5E", 0, op=0.22))
+    for i in range(70):
+        x, y = (i * 389) % 2480 + 40, 930 + (i * 211) % 480
+        if y > 1000 and i % 3 == 0:
+            b.append(circ(x, y, 6, "#A6D88F", 0) + circ(x + 9, y + 3, 5, "#A6D88F", 0) + circ(x + 3, y - 7, 5, "#A6D88F", 0))
+        elif i % 7 == 0:
+            b.append(path(f"M{x} {y+10} L{x} {y-2}", "none", 3, LEAF_D) + circ(x, y - 6, 6, "#FFFFFF", 2.5) + circ(x, y - 6, 2.4, SUN, 0))
     # planting beds at the fence foot
     for x0, x1 in ((660, 900), (1300, 1560), (1900, 2160)):
         b.append(ell((x0 + x1) / 2, BASE + 16, (x1 - x0) / 2, 26, "#8A5A3C", 4))
@@ -199,6 +208,25 @@ def background():
         b.append(tuft(x, y))
     for x, y, c in ((260, 1330, CREAM), (790, 1300, SUN), (1300, 1360, CORAL), (1640, 1330, CREAM), (2160, 1300, LAV), (2400, 1250, CREAM), (500, 1060, SUN), (1100, 1080, LAV)):
         b.append(flower(x, y, 7, c, SUN, 5, 2))
+    # shrubs hugging the fence foot (kept behind the play line), a hedge by the house and a berry bush
+    def shrub(x, y, sc, berries=False):
+        out = [ell(x, y + 6 * sc, 74 * sc, 12 * sc, "#4F8F5E", 0, op=0.25), circ(x - 38 * sc, y - 22 * sc, 34 * sc, LEAF), circ(x + 38 * sc, y - 20 * sc, 32 * sc, LEAF),
+               circ(x, y - 38 * sc, 42 * sc, LEAF), ell(x, y - 8 * sc, 76 * sc, 22 * sc, LEAF, 0), circ(x - 14 * sc, y - 50 * sc, 9 * sc, "#9ADAB0", 0), circ(x + 26 * sc, y - 30 * sc, 7 * sc, "#9ADAB0", 0)]
+        for dx, dy in ((-30, -26), (6, -52), (34, -34), (-6, -14), (46, -12)):
+            out.append(circ(x + dx * sc, y + dy * sc, 6 * sc, CORAL if berries else (SUN, LAV, CORAL)[int(dx) % 3], 2.5))
+        return "".join(out)
+    for x, sc, ber in ((600, 0.9, False), (1560, 1.0, True), (1790, 0.8, False), (2250, 1.0, False), (2520, 0.8, True)):
+        b.append(shrub(x, BASE + 4, sc, ber))
+    b.append(path("M1480 872 Q1500 800 1540 790 T1620 770 T1700 790 T1760 850", "none", 9, LEAF_D) + path("M1480 872 Q1500 800 1540 790 T1620 770 T1700 790 T1760 850", "none", 4, LEAF))
+    for x, y, c in ((1520, 800, CORAL), (1590, 776, SUN), (1660, 778, LAV), (1730, 818, CORAL)):
+        b.append(leaf(x, y, 26, 9, -140, LEAF, 3) + flower(x + 4, y - 4, 9, c, CREAM, 5, 2.5))
+    b.append(rect(290, 690, 190, 34, WOOD_L, 8, 5) + rect(290, 690, 190, 10, "#E3B58A", 6, 0))                  # window flower box
+    for i, c in enumerate((CORAL, SUN, LAV, CORAL, SKY)):
+        b.append(path(f"M{312 + i * 38} 692 L{312 + i * 38} 670", "none", 4, LEAF_D) + flower(312 + i * 38, 660, 11, c, CREAM, 5, 2.5))
+    b.append(rect(30, 930, 190, 26, CORAL, 10, 5) + path("M46 943 L204 943", "none", 4, "#FFF4E0", op=None) + rect(30, 930, 190, 8, "#F4A090", 6, 0))    # welcome mat
+    for x, y in ((2500, 945), (2540, 953), (2470, 957)):                                                          # mushrooms by the tree
+        b.append(rect(x - 4, y - 4, 8, 16, CREAM, 3, 3) + path(f"M{x-15} {y-2} Q{x} {y-24} {x+15} {y-2} Z", CORAL, 3.5) + circ(x - 5, y - 10, 2.5, CREAM, 0) + circ(x + 6, y - 8, 2.2, CREAM, 0))
+    b.append(path("M2210 440 L2210 520", "none", 4, COCOA) + rect(2178, 520, 64, 56, "#F5C58E", 6, 5) + path("M2170 524 L2210 492 L2250 524 Z", CORAL, 5) + circ(2210, 552, 9, "#5B3B2E", 0) + hl(2188, 530, 26, 5, 0.6))  # birdhouse
     # tree at the right edge (canopy runs off the top)
     b.append(path("M2340 910 Q2360 700 2330 480 L2430 480 Q2410 720 2460 910 Z", "#B87A4B", 5) + path("M2380 910 Q2392 760 2380 560", "none", 3, "#8A5A3C"))
     for cx, cy, r in ((2220, 380, 150), (2400, 300, 190), (2560, 410, 170), (2340, 190, 170), (2150, 220, 120)):

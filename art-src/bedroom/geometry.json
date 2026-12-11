@@ -27,6 +27,13 @@
   65,
   94.5
  ],
+ "book_stack": [
+  "toys",
+  150,
+  110,
+  75,
+  102.5
+ ],
  "curtains_closed": [
   "furniture",
   460,
@@ -61,6 +68,34 @@
   360,
   100,
   346.5
+ ],
+ "pillow_star": [
+  "toys",
+  140,
+  80,
+  70,
+  72.5
+ ],
+ "plush_bunny": [
+  "toys",
+  130,
+  190,
+  65,
+  182.5
+ ],
+ "plush_elephant": [
+  "toys",
+  190,
+  170,
+  95,
+  162.5
+ ],
+ "plush_penguin": [
+  "toys",
+  110,
+  150,
+  55,
+  142.5
  ],
  "shelf": [
   "furniture",

@@ -301,3 +301,15 @@
 **Art model:** skin/hair/eyes art is GREY (0.5 = base colour, white stays white); coloured pixels (cocoa outlines, shorts, shoes, mouth) pass through. Never use semi-transparent coloured pixels in recoloured parts (blush is opaque on purpose). The shader divides the tint back out of `COLOR` because this Godot version delivers `COLOR` already multiplied by the texture.
 **Regenerate:** the three commands in `.agents/tasks/T10-characters.md`. Animation tracks are absolute: `hip:position` assumes `joints[hip] = (0,-96)`; another body shape needs its own tracks.
 **Known limits:** front-view cutout only (seated legs are foreshortened, lying is a rotated front view); no walk yet (`walk_in_place` exists, unused); both characters share the same body and clothing placeholders (cream top, mint shorts, coral shoes) until T11; no character creator (hair/palette are data fields it can set).
+
+---
+
+## 2026-12-10 · Claude (implementer) · Gardening art and room enrichment
+
+**State:** PR from `task/gardening-assets`, not merged. Details in `.agents/tasks/gardening-content.md`.
+
+**Done:** 37 gardening SVGs (five plants, packets, pots, beds, soil, basket), `plants.json` manifest, garden background enrichment, five new bedroom toys plus a second shelf and wall decor. Check: 375 passed, validator clean, audit clean.
+
+**Next (Codex):** publish the gardening contract; I will then add the plant, seed, packet and container defs (or you can consume `plants.json` directly). Bedroom count tests were updated for the new seeds.
+
+**Unverified:** device performance; plants in play.

@@ -62,12 +62,14 @@ func test_inventory_matches_the_slice() -> void:
 	var counts: Dictionary = {}
 	for s: EntitySeed in _room().seeds:
 		counts[s.def] = counts.get(s.def, 0) + 1
+	# The enrichment pass adds a second wall shelf carrying a second book; every other original def stays unique.
+	var doubled: Array[StringName] = [&"core:book", &"core:shelf"]
 	for id: StringName in TOYS + FURNITURE:
-		assert_eq(counts.get(id, 0), 1, "exactly one %s" % id)
+		assert_eq(counts.get(id, 0), 2 if id in doubled else 1, "expected count of %s" % id)
 	var toys: int = 0
 	for id: StringName in TOYS:
 		toys += counts.get(id, 0)
-	assert_eq(toys, 6, "six loose toys")
+	assert_eq(toys, 7, "six original loose toys plus the second book")
 
 
 func test_capabilities_per_def() -> void:
@@ -141,14 +143,14 @@ func test_toys_rest_exactly_on_their_parent_surface() -> void:
 		if hit != null:
 			assert_eq(hit.owner_uid, e.parent_uid, "seed %s rests on its own parent" % e.seed_id)
 			assert_almost_eq(hit.a.y, pos.y, 0.01)
-	assert_eq(resting, 4, "teddy and car on the bed, book and duck on the shelf")
+	assert_eq(resting, 7, "teddy, car and pillow on the bed; book and duck on the shelf; book stack and book on the wall shelf")
 
 
 func test_floor_items_stand_on_the_floor_line() -> void:
 	var state: WorldState = _seeded()[0]
 	var room: RoomDef = _room()
 	for e: EntityState in state.in_room(ROOM):
-		if e.parent_uid == 0 and e.seed_id not in [&"curtains", &"shelf"]:
+		if e.parent_uid == 0 and e.seed_id not in [&"curtains", &"shelf", &"shelf_books"]:
 			assert_eq(e.pos.y, room.floor_y, "%s stands on floor_y" % e.seed_id)
 		if e.parent_uid == 0:
 			assert_true(e.pos.x > 100.0 and e.pos.x < room.size.x - 100.0, "%s is inside the room" % e.seed_id)
@@ -174,3 +176,15 @@ func test_art_licenses_are_registered() -> void:
 		var def: ItemDef = _reg().get_def(id) as ItemDef
 		assert_true(text.contains(def.texture.resource_path.trim_prefix("res://")), "license row for %s" % def.texture.resource_path)
 	assert_true(text.contains("assets/core/rooms/bedroom_bg.svg"))
+
+
+func test_enrichment_defs_seed_and_are_additive() -> void:
+	for id: StringName in [&"core:plush_bunny", &"core:plush_elephant", &"core:plush_penguin", &"core:pillow_star", &"core:book_stack"]:
+		var def: EntityDef = _reg().get_def(id)
+		assert_not_null(def, String(id))
+		assert_not_null(_reg().get_cap(def, DraggableCap), "%s is draggable" % id)
+	var ids: Array[StringName] = []
+	for s: EntitySeed in _room().seeds:
+		ids.append(s.seed_id)
+	for original: StringName in [&"curtains", &"shelf", &"wardrobe", &"bed", &"lamp", &"toy_box", &"teddy", &"car", &"book", &"duck", &"blocks", &"ball", &"juniper", &"theo"]:
+		assert_true(ids.has(original), "original seed %s keeps its id" % original)

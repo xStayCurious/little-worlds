@@ -66,3 +66,15 @@ class Sheet:
 
     def save(self, path_):
         json.dump(self.geo, open(path_, "w"), indent=1, sort_keys=True)
+
+
+def leaf(cx, cy, ln, wd, ang, fill=LEAF, sw=4):
+    """A pointed leaf whose base is at (cx, cy), pointing along `ang` degrees (0 = right, -90 = up)."""
+    d = f"M0 0 Q{ln*0.45} {-wd} {ln} 0 Q{ln*0.45} {wd} 0 0 Z"
+    mid = f'<path d="M{ln*0.12} 0 L{ln*0.8} 0" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" fill="none"/>'
+    return f'<g transform="translate({cx},{cy}) rotate({ang})">{path(d, fill, sw)}{mid}</g>'
+
+
+def stem(d, w=9, col=LEAF_D):
+    """Stem with a cocoa outline."""
+    return path(d, "none", w + 6, COCOA) + path(d, "none", w, col)

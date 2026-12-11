@@ -197,6 +197,57 @@ def duck():
     write("toys", "duck", w, h, 62, 112.5, "\n".join(b))
 
 
+# ---------------------------------------------------------------- enrichment pass: plush toys, pillow, books
+def bunny():
+    w, h = 130, 190  # pivot (65, 182.5)
+    f, ear = "#F7E4EE", "#F4B6C8"
+    b = [rect(30, 6, 26, 78, f, 13), rect(74, 6, 26, 78, f, 13), rect(37, 16, 12, 56, ear, 6, 0), rect(81, 16, 12, 56, ear, 6, 0),
+         rect(22, 116, 86, 66, f, 32), circ(65, 98, 40, f), ell_(65, 112, 18, 12, "#FFFFFF"),
+         circ(51, 92, 5, COCOA, 0), circ(79, 92, 5, COCOA, 0), circ(65, 106, 6, CORAL, 0), path("M58 114 q7 7 14 0", "none", 4),
+         circ(40, 108, 7, "#F9C4D2", 0), circ(90, 108, 7, "#F9C4D2", 0),
+         circ(28, 160, 16, f), circ(102, 160, 16, f), hl(50, 70, 30, 6, 0.7)]
+    write("toys", "plush_bunny", w, h, 65, 182.5, "\n".join(b))
+
+
+def ell_(cx, cy, rx, ry, fill, sw=W):
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{fill}" stroke="{COCOA}" stroke-width="{sw}"/>'
+
+
+def elephant():
+    w, h = 190, 170  # pivot (95, 162.5)
+    f, dk = "#C7D3F0", "#A9B9E3"
+    b = [circ(40, 70, 36, dk), circ(150, 70, 36, dk), circ(40, 70, 20, "#F4B6C8", 0), circ(150, 70, 20, "#F4B6C8", 0),
+         rect(30, 90, 130, 70, f, 34), circ(95, 70, 46, f),
+         path("M80 86 Q70 140 96 144 Q116 146 112 126", "none", 22, COCOA), path("M80 86 Q70 140 96 144 Q116 146 112 126", "none", 14, f),
+         circ(78, 64, 5.5, COCOA, 0), circ(112, 64, 5.5, COCOA, 0), circ(66, 80, 7, "#F9C4D2", 0), circ(124, 80, 7, "#F9C4D2", 0),
+         rect(38, 140, 34, 22, dk, 10), rect(118, 140, 34, 22, dk, 10), hl(76, 36, 30, 6, 0.7)]
+    write("toys", "plush_elephant", w, h, 95, 162.5, "\n".join(b))
+
+
+def penguin():
+    w, h = 110, 150  # pivot (55, 142.5)
+    b = [ell_(55, 88, 40, 54, "#4B5B8C"), ell_(55, 98, 26, 40, "#FFF4E0", 4), circ(55, 44, 30, "#4B5B8C"),
+         circ(44, 40, 5, "#FFFFFF", 3), circ(66, 40, 5, "#FFFFFF", 3), circ(44, 40, 2.4, COCOA, 0), circ(66, 40, 2.4, COCOA, 0),
+         path("M45 52 L65 52 L55 66 Z", "#F5A53C", 4), ell_(30, 132, 16, 8, "#F5A53C", 4), ell_(80, 132, 16, 8, "#F5A53C", 4),
+         path("M18 82 q-14 20 -4 40 q14 -8 14 -34", "#3E4A78", 4), path("M92 82 q14 20 4 40 q-14 -8 -14 -34", "#3E4A78", 4), hl(40, 20, 20, 5, 0.5)]
+    write("toys", "plush_penguin", w, h, 55, 142.5, "\n".join(b))
+
+
+def pillow():
+    w, h = 140, 80  # pivot (70, 72.5)
+    b = [path("M14 40 Q10 14 40 12 Q70 8 100 12 Q130 14 126 40 Q130 66 100 70 Q70 74 40 70 Q10 66 14 40 Z", "#D6C8F0"),
+         path("M70 24 l7 15 l16 2 l-12 11 l4 16 l-15 -9 l-15 9 l4 -16 l-12 -11 l16 -2 z", SUN, 4), hl(26, 18, 40, 6, 0.6)]
+    write("toys", "pillow_star", w, h, 70, 72.5, "\n".join(b))
+
+
+def book_stack():
+    w, h = 150, 110  # pivot (75, 102.5)
+    b = []
+    for (x, y, ww, c, band) in ((10, 66, 126, CORAL, SUN), (22, 38, 112, MINT, CREAM), (4, 10, 120, SKY, CORAL)):
+        b += [rect(x, y, ww, 30, c, 8), rect(x + ww - 24, y + 2, 22, 26, CREAM, 5, 3), rect(x + 8, y + 8, 22, 14, band, 4, 0), hl(x + 36, y + 6, 40, 5, 0.6)]
+    write("toys", "book_stack", w, h, 75, 102.5, "\n".join(b))
+
+
 # ---------------------------------------------------------------- room background
 def room():
     W_, H_ = 2560, 1440
@@ -222,6 +273,16 @@ def room():
     b.append('<circle cx="430" cy="372" r="30" fill="#FFD15C"/><path d="M340 440 l50 -50 l40 36 l40 -46 l50 60 z" fill="#8FD6B4"/>')
     b.append(rect(2020, 250, 130, 170, "#FFF4E0", 12, 6, "#C98B5B"))
     b.append('<path d="M2085 290 q-34 40 0 96 q-50 -10 -50 -48 q0 -36 50 -48 z" fill="#B9A3E3"/>')
+    # enrichment: a wall clock and a little rainbow frame (static decoration)
+    b.append(circ(1060, 360, 62, "#FFF4E0", 7, "#C98B5B") + circ(1060, 360, 52, "#FFFFFF", 0))
+    for a in range(12):
+        ang = a * math.pi / 6
+        b.append(f'<circle cx="{1060 + math.sin(ang) * 42:.1f}" cy="{360 - math.cos(ang) * 42:.1f}" r="4" fill="#C98B5B"/>')
+    b.append('<path d="M1060 360 L1060 326 M1060 360 L1086 372" stroke="#5B3B2E" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="1060" cy="360" r="6" fill="#F27C6B"/>')
+    b.append(rect(720, 300, 150, 120, "#FFF4E0", 12, 6, "#C98B5B"))
+    for i, c in enumerate((CORAL, SUN, MINT, SKY)):                       # four concentric arcs
+        r = 52 - i * 9
+        b.append(f'<path d="M{795 - r} 404 A{r} {r} 0 0 1 {795 + r} 404" fill="none" stroke="{c}" stroke-width="8" stroke-linecap="round"/>')
     # pennant garland across the top
     b.append('<path d="M0 90 Q640 288 1280 90 Q1920 288 2560 90" fill="none" stroke="#C98B5B" stroke-width="5"/>')
     cols = [CORAL, SUN, MINT, SKY, LAV]
@@ -251,6 +312,7 @@ def room():
 
 
 if __name__ == "__main__":
+    bunny(); elephant(); penguin(); pillow(); book_stack()
     bed(); wardrobe(); toy_box(); shelf(); lamp(False); lamp(True); curtains(False); curtains(True)
     teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); room()
     with open(os.path.join(os.path.dirname(__file__), "geometry.json"), "w") as f:

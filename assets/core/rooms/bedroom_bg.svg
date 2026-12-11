@@ -76,6 +76,25 @@
 <circle cx="430" cy="372" r="30" fill="#FFD15C"/><path d="M340 440 l50 -50 l40 36 l40 -46 l50 60 z" fill="#8FD6B4"/>
 <rect x="2020" y="250" width="130" height="170" rx="12" fill="#FFF4E0" stroke="#C98B5B" stroke-width="6"/>
 <path d="M2085 290 q-34 40 0 96 q-50 -10 -50 -48 q0 -36 50 -48 z" fill="#B9A3E3"/>
+<circle cx="1060" cy="360" r="62" fill="#FFF4E0" stroke="#C98B5B" stroke-width="7"/><circle cx="1060" cy="360" r="52" fill="#FFFFFF"/>
+<circle cx="1060.0" cy="318.0" r="4" fill="#C98B5B"/>
+<circle cx="1081.0" cy="323.6" r="4" fill="#C98B5B"/>
+<circle cx="1096.4" cy="339.0" r="4" fill="#C98B5B"/>
+<circle cx="1102.0" cy="360.0" r="4" fill="#C98B5B"/>
+<circle cx="1096.4" cy="381.0" r="4" fill="#C98B5B"/>
+<circle cx="1081.0" cy="396.4" r="4" fill="#C98B5B"/>
+<circle cx="1060.0" cy="402.0" r="4" fill="#C98B5B"/>
+<circle cx="1039.0" cy="396.4" r="4" fill="#C98B5B"/>
+<circle cx="1023.6" cy="381.0" r="4" fill="#C98B5B"/>
+<circle cx="1018.0" cy="360.0" r="4" fill="#C98B5B"/>
+<circle cx="1023.6" cy="339.0" r="4" fill="#C98B5B"/>
+<circle cx="1039.0" cy="323.6" r="4" fill="#C98B5B"/>
+<path d="M1060 360 L1060 326 M1060 360 L1086 372" stroke="#5B3B2E" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="1060" cy="360" r="6" fill="#F27C6B"/>
+<rect x="720" y="300" width="150" height="120" rx="12" fill="#FFF4E0" stroke="#C98B5B" stroke-width="6"/>
+<path d="M743 404 A52 52 0 0 1 847 404" fill="none" stroke="#F27C6B" stroke-width="8" stroke-linecap="round"/>
+<path d="M752 404 A43 43 0 0 1 838 404" fill="none" stroke="#FFD15C" stroke-width="8" stroke-linecap="round"/>
+<path d="M761 404 A34 34 0 0 1 829 404" fill="none" stroke="#8FD6B4" stroke-width="8" stroke-linecap="round"/>
+<path d="M770 404 A25 25 0 0 1 820 404" fill="none" stroke="#7CC3F0" stroke-width="8" stroke-linecap="round"/>
 <path d="M0 90 Q640 288 1280 90 Q1920 288 2560 90" fill="none" stroke="#C98B5B" stroke-width="5"/>
 <path d="M16 100 l48 0 l-24 52 z" fill="#F27C6B" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round"/>
 <path d="M96 119 l48 0 l-24 52 z" fill="#FFD15C" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round"/>

@@ -84,6 +84,43 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/garden/toys/pot_yellow.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/toys/watering_can.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/garden/toys/wheelbarrow.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/garden_bed.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/garden_bed_wet.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/harvest_basket.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/plant_pot.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/plant_pot_wet.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/soil_patch.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/containers/soil_patch_wet.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/harvest/harvest_carrot.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/harvest/harvest_daisy.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/harvest/harvest_strawberry.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/harvest/harvest_sunflower.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/harvest/harvest_tomato.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/packets/packet_carrot.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/packets/packet_daisy.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/packets/packet_strawberry.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/packets/packet_sunflower.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/packets/packet_tomato.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/carrot_growing.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/carrot_mature.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/carrot_sprout.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/daisy_growing.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/daisy_mature.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/daisy_sprout.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/strawberry_growing.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/strawberry_mature.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/strawberry_sprout.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/sunflower_growing.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/sunflower_mature.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/sunflower_sprout.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/tomato_growing.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/tomato_mature.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/plants/tomato_sprout.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/seeds/seed_carrot.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/seeds/seed_daisy.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/seeds/seed_strawberry.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/seeds/seed_sunflower.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/gardening/seeds/seed_tomato.svg | Original-Project | Claude (generated) | art-src/gardening/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/navigation/bedroom.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
 | assets/core/navigation/garden.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
 | assets/core/navigation/map_button.svg | Original-Project | Claude (generated) | art-src/navigation/gen_art.py | generated SVG, deterministic, no text |
@@ -96,7 +133,12 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/rooms/bedroom_bg.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | background 2560x1440 with 180 px bleed; generated by art-src/bedroom/gen_art.py (deterministic, no seed) |
 | assets/core/toys/blocks.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/book.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
+| assets/core/toys/book_stack.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/toys/duck.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
+| assets/core/toys/pillow_star.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/toys/plush_bunny.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/toys/plush_elephant.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
+| assets/core/toys/plush_penguin.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic; pivot per ART_GUIDE |
 | assets/core/toys/teddy.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/toy_ball.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/toy_car.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
