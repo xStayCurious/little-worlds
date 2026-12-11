@@ -10,7 +10,9 @@
 
 [ext_resource type="Resource" path="res://content/core/sets/garden.tres" id="8_garden"]
 
+[ext_resource type="Resource" path="res://content/core/sets/gardening.tres" id="9_gardening"]
+
 [resource]
 script = ExtResource("1_55coo")
 id = &"core"
-sets = Array[ExtResource("2_ak1b0")]([ExtResource("3_7ugvi"), ExtResource("4_rqwvt"), ExtResource("5_06h35"), ExtResource("6_ups1g"), ExtResource("7_tnm02"), ExtResource("8_garden")])
+sets = Array[ExtResource("2_ak1b0")]([ExtResource("3_7ugvi"), ExtResource("4_rqwvt"), ExtResource("5_06h35"), ExtResource("6_ups1g"), ExtResource("7_tnm02"), ExtResource("8_garden"), ExtResource("9_gardening")])

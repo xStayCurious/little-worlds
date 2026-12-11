@@ -104,6 +104,18 @@ def = &"core:theo"
 pos = Vector2(2060, 1060)
 
 [sub_resource type="Resource" id="R15"]
+script = ExtResource("1_entity_seed")
+seed_id = &"train"
+def = &"core:toy_train"
+pos = Vector2(150, 1060)
+
+[sub_resource type="Resource" id="R16"]
+script = ExtResource("1_entity_seed")
+seed_id = &"rings"
+def = &"core:stacking_rings"
+pos = Vector2(1685, 1060)
+
+[sub_resource type="Resource" id="R17"]
 script = ExtResource("2_room_exit")
 rect = Rect2(2365, 530, 180, 180)
 to = &"core:garden"
@@ -115,5 +127,5 @@ id = &"core:bedroom"
 size = Vector2(2560, 1440)
 background = ExtResource("3_bedroom_bg")
 floor_y = 1060.0
-seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14")])
-exits = Array[ExtResource("2_room_exit")]([SubResource("R15")])
+seeds = Array[ExtResource("1_entity_seed")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10"), SubResource("R11"), SubResource("R12"), SubResource("R13"), SubResource("R14"), SubResource("R15"), SubResource("R16")])
+exits = Array[ExtResource("2_room_exit")]([SubResource("R17")])

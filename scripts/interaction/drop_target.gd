@@ -1,7 +1,7 @@
 class_name DropTarget
 extends RefCounted
 
-enum Kind { WEAR, HOLD, ANCHOR, CONTAINER, SURFACE, FLOOR }
+enum Kind { WEAR, HOLD, ANCHOR, CONTAINER, SURFACE, FLOOR, GARDEN }
 
 var kind: Kind
 var parent_uid: int

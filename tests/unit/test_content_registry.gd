@@ -181,10 +181,11 @@ func test_real_index_is_valid() -> void:
 	assert_eq(index.packs.size(), 1)
 	assert_eq(index.packs[0].id, &"core")
 	assert_true(registry.room_ids().has(&"core:garden"), "garden is registered by the core manifest")
+	assert_true(registry.has_def(&"core:garden_plot"), "gardening is registered by the core manifest")
 
 
 func test_real_pack_set_files_load_cleanly() -> void:
-	for name: String in ["placeholder", "feedback", "characters", "clothing", "bedroom", "garden"]:
+	for name: String in ["placeholder", "feedback", "characters", "clothing", "bedroom", "garden", "gardening"]:
 		var path: String = "res://content/core/sets/%s.tres" % name
 		var loaded: Dictionary = LoadLogger.load_capturing(path)
 		assert_eq(loaded["errors"], [] as Array[String], path)

@@ -24,9 +24,12 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T13 | Bedroom content and art | done (merged) | implementer / Claude | PR #11 |
 | T14 | Parent gate and settings | waiting | — | — |
 | T15 | Slice integration and Android build | waiting | — | — |
-| T16 | World map, travel and integration | done (physical smoke pending) | Codex | task/T16-navigation |
+| T16 | World map, travel and integration | done (owner played on Android) | Codex | PR #19 |
 | T17 | Garden and map art | done (integrated with T16) | Claude | PR #17 |
 | T18–T21 | Carry, migration, loading and aspect follow-ups | deferred | — | — |
+| T22 | Gardening loop and facial animation | done (device smoke pending) | Codex | task/T22-gardening |
+| T23 | Garden artwork and bounded bedroom enrichment | done (integrated with T22) | Claude | task/T23-garden-art |
+
 
 ## Log (append-only, newest last)
 
@@ -53,3 +56,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T10 on `task/T10-characters`: shared cutout rig, palette shader, 7 poses, 4 expressions, two characters, seated/lying/held/tap behaviour, 22 tests; the bedroom now seeds both kids. Previews in `.agents/previews/T10/`. Not merged (Codex integrates).
 - 2026-12-09 · Codex · Verified T10 upgrades pre-character bedroom saves by adding exactly two unseen seeds while preserving placements, payloads and character identity.
 - 2026-12-10 · Codex · Integrated PR #17 garden and map art with T16. Device checks for the navigation update remain pending.
+- 2026-12-10 · Codex and Claude · T22/T23 delivered gardening, eye pivot fix, garden detail and two bedroom toys. The owner played Dev 0.0.2 on Android and is satisfied with navigation. No specific v0.0.2 device checks were reported.

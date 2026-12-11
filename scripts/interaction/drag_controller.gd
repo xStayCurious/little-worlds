@@ -177,7 +177,11 @@ func _release(finger: int, screen: Vector2) -> void:
 		var result: Result = resolver.apply(touch.uid, target)
 		room.drop_view(touch.uid)
 		if result.ok:
-			if is_instance_valid(touch.view) and touch.view.is_visible_in_tree():
+			if target.kind == DropTarget.Kind.GARDEN:
+				var plot: EntityView = room.view_for(target.parent_uid)
+				if plot != null:
+					plot.play_squash(0.07)
+			elif is_instance_valid(touch.view) and touch.view.is_visible_in_tree():
 				_animate_landing(touch.view, preview_pos)
 			drag_ended.emit(touch.uid, finger, target)
 		else:

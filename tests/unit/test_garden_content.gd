@@ -122,7 +122,11 @@ func test_ground_items_stand_on_the_lawn_inside_the_room_and_clear_of_the_door()
 	for e: EntityState in _seeded().entities.values():
 		if e.parent_uid != 0:
 			continue
-		assert_eq(e.pos.y, room.floor_y, "%s stands on floor_y" % e.seed_id)
+		var front_lawn: bool = e.def_id == &"core:garden_plot" or String(e.def_id).ends_with("_seed_packet")   # T23: the planting row sits in front
+		if front_lawn:
+			assert_true(e.pos.y > room.floor_y and e.pos.y <= 1260.0, "%s sits on the front lawn inside the safe band" % e.seed_id)
+		else:
+			assert_eq(e.pos.y, room.floor_y, "%s stands on floor_y" % e.seed_id)
 		var def: ItemDef = _reg().get_def(e.def_id) as ItemDef
 		var left: float = e.pos.x - def.pivot.x
 		var right: float = left + def.texture.get_size().x

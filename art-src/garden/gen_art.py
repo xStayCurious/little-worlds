@@ -199,6 +199,23 @@ def background():
         b.append(tuft(x, y))
     for x, y, c in ((260, 1330, CREAM), (790, 1300, SUN), (1300, 1360, CORAL), (1640, 1330, CREAM), (2160, 1300, LAV), (2400, 1250, CREAM), (500, 1060, SUN), (1100, 1080, LAV)):
         b.append(flower(x, y, 7, c, SUN, 5, 2))
+    # T23 enrichment: a tilled vegetable patch behind the three plots, a birdhouse, mushrooms, rocks, butterflies, a ladybird
+    b.append(rect(1100, 1190, 750, 90, "#9C6A47", 30, 5) + rect(1116, 1200, 718, 24, "#B07A52", 12, 0, op=0.7))
+    for x in range(1140, 1820, 56):
+        b.append(path(f"M{x} 1252 q14 -10 28 0", "none", 4, "#7B4F36"))
+    for x in (1118, 1832):
+        b.append(rect(x - 8, 1176, 16, 104, WOOD_D, 6, 4) + circ(x, 1176, 11, WOOD_L, 4))
+    b.append(path("M1180 1182 Q1475 1160 1770 1182", "none", 4, CREAM))
+    b.append(rect(1794, 770, 18, 138, WOOD_D, 6) + rect(1766, 690, 74, 80, SKY, 12) + path("M1754 696 L1803 646 L1852 696 Z", CORAL, 5) +
+             circ(1803, 732, 15, COCOA, 0) + rect(1788, 770, 30, 8, WOOD_L, 4, 3) + hl(1774, 702, 20, 5, 0.7))
+    for x, y, c in ((2060, 1090, CORAL), (2130, 1100, SUN), (560, 1140, CORAL)):
+        b.append(rect(x - 5, y, 10, 22, CREAM, 4, 3) + ell(x, y, 24, 15, c, 4) + circ(x - 9, y - 3, 3.5, CREAM, 0) + circ(x + 8, y - 5, 3, CREAM, 0))
+    for x, y, rx in ((1000, 1300, 38), (2360, 1250, 44), (300, 1230, 30)):
+        b.append(path(f"M{x-rx} {y} Q{x-rx} {y-rx*0.9} {x} {y-rx*0.9} Q{x+rx} {y-rx*0.9} {x+rx} {y} Z", "#D4C4AC", 4) + hl(x - rx * 0.5, y - rx * 0.7, rx * 0.5, 5, 0.6))
+    for x, y, c in ((900, 560, CORAL), (1500, 520, LAV), (2000, 600, SUN)):
+        b.append(f'<g transform="translate({x},{y})">' + path("M0 0 q-34 -40 -40 -4 q4 30 40 4 Z", c, 3.5) + path("M0 0 q34 -40 40 -4 q-4 30 -40 4 Z", c, 3.5) +
+                 rect(-3, -10, 6, 26, COCOA, 3, 0) + path("M-2 -10 q-8 -14 -14 -14 M2 -10 q8 -14 14 -14", "none", 3) + "</g>")
+    b.append(circ(1640, 1330, 12, CORAL, 3.5) + path("M1640 1318 L1640 1342", "none", 3) + circ(1635, 1325, 2.5, COCOA, 0) + circ(1646, 1334, 2.5, COCOA, 0) + circ(1640, 1312, 5, COCOA, 2))
     # tree at the right edge (canopy runs off the top)
     b.append(path("M2340 910 Q2360 700 2330 480 L2430 480 Q2410 720 2460 910 Z", "#B87A4B", 5) + path("M2380 910 Q2392 760 2380 560", "none", 3, "#8A5A3C"))
     for cx, cy, r in ((2220, 380, 150), (2400, 300, 190), (2560, 410, 170), (2340, 190, 170), (2150, 220, 120)):
@@ -212,7 +229,107 @@ def background():
     S.geo["garden_bg"] = ["garden/rooms", W_, H_, 0, 0]
 
 
+# ------------------------------------------------------------------ gardening (C11): plot stages, seed packets, harvest
+# Every plot stage shares one canvas and pivot so the touch area covers soil and the tallest mature plant.
+PLOT_W, PLOT_H, PLOT_PX, PLOT_PY = 200, 250, 100, 244.5
+CARROT, CARROT_D, TOMATO, TOMATO_D, SOIL, SOIL_D = "#F6A04D", "#E58A2F", "#EF5B4B", "#D44636", "#8A5A3C", "#6E4631"
+CROPS = {"carrot": CARROT, "tomato": TOMATO, "sunflower": SUN}
+
+
+def _soil():
+    return [ell(100, 214, 88, 28, SOIL), ell(100, 206, 70, 16, SOIL_D, 0), path("M42 214 q22 8 40 0 M118 214 q22 8 40 0", "none", 4, SOIL_D),
+            hl(52, 200, 36, 5, 0.35)]
+
+
+def _stake(col):
+    """A little marker stake with a mini packet in the crop colour (no text)."""
+    return path("M150 214 L150 150", "none", 6, WOOD_D) + rect(134, 120, 32, 40, CREAM, 6, 4) + rect(134, 120, 32, 14, col, 6, 4) + circ(150, 148, 6, col, 2.5)
+
+
+def _crop_art(crop, stage):
+    col = CROPS[crop]
+    b = _soil()
+    if stage == "empty":
+        b += [circ(70, 208, 5, SOIL_D, 0), circ(130, 210, 5, SOIL_D, 0), circ(100, 220, 5, SOIL_D, 0), path("M60 196 q40 -14 80 0", "none", 4, "#A87450")]
+    elif stage == "planted":
+        b += [circ(86, 204, 6, "#F2D9A8", 3), circ(112, 208, 6, "#F2D9A8", 3), circ(98, 196, 6, "#F2D9A8", 3), _stake(col)]
+    elif stage == "sprout":
+        if crop == "carrot":
+            b += [path("M100 204 q-6 -34 -26 -52 M100 204 q0 -44 0 -64 M100 204 q6 -34 26 -52", "none", 6, LEAF_D),
+                  path("M74 152 q-14 -8 -10 -22 q16 4 10 22 M100 140 q-10 -12 0 -26 q10 14 0 26 M126 152 q14 -8 10 -22 q-16 4 -10 22", LEAF, 3.5)]
+        elif crop == "tomato":
+            b += [path("M100 204 L100 150", "none", 7, LEAF_D), path("M100 160 q-36 -4 -42 -34 q36 -4 42 34", LEAF, 4), path("M100 160 q36 -4 42 -34 q-36 -4 -42 34", LEAF, 4),
+                  path("M100 150 q-8 -20 0 -34 q10 14 0 34", "#9ADAB0", 3)]
+        else:
+            b += [path("M100 204 L100 140", "none", 8, LEAF_D), path("M100 168 q-48 -4 -52 -42 q44 0 52 42", LEAF, 4), path("M100 150 q48 -4 52 -42 q-44 0 -52 42", LEAF, 4),
+                  circ(100, 130, 10, SUN, 3)]
+        b.append(_stake(col))
+    else:  # mature
+        if crop == "carrot":
+            b += [path("M100 204 q-20 -70 -62 -100 M100 204 q-8 -90 -24 -146 M100 204 q4 -100 4 -150 M100 204 q14 -90 36 -140 M100 204 q22 -64 62 -96", "none", 6, LEAF_D)]
+            for x, y in ((38, 104), (76, 58), (104, 54), (136, 64), (162, 108)):
+                b.append(path(f"M{x} {y+8} q-18 -14 -8 -34 q14 6 8 34 M{x} {y+8} q18 -14 8 -34 q-14 6 -8 34", LEAF, 3.5))
+            b.append(path("M70 202 q30 -26 60 0 q-30 -34 -60 0 Z", CARROT, 4) + path("M78 198 q22 -14 44 0", "none", 4, CARROT_D) + hl(80, 192, 20, 5, 0.6))
+            b.append(path("M86 190 q14 -16 28 0 q-14 -10 -28 0 Z", CARROT, 3))
+        elif crop == "tomato":
+            b += [path("M100 210 L100 40", "none", 8, WOOD_D), path("M100 210 L100 40", "none", 3, COCOA),
+                  path("M100 150 q-70 -10 -78 -60 q66 -6 78 60", LEAF, 4), path("M100 110 q70 -10 78 -60 q-66 -6 -78 60", LEAF, 4), path("M100 70 q-40 -6 -44 -40 q40 0 44 40", LEAF, 4)]
+            for x, y, r in ((60, 160, 24), (140, 150, 26), (96, 116, 22), (126, 84, 20), (68, 100, 18)):
+                b.append(circ(x, y, r, TOMATO, 4) + hl(x - r * 0.5, y - r * 0.55, r * 0.5, 5, 0.7) + path(f"M{x-8} {y-r+2} l8 -8 l8 8 l-8 4 z", LEAF_D, 2.5))
+        else:
+            b += [path("M100 210 L100 70", "none", 11, LEAF_D), path("M100 190 q-56 -10 -64 -52 q50 0 64 52", LEAF, 4), path("M100 160 q58 -10 66 -52 q-52 0 -66 52", LEAF, 4)]
+            for a in range(12):
+                ang = a * math.pi / 6
+                b.append(ell(round(100 + math.cos(ang) * 50, 1), round(60 + math.sin(ang) * 50, 1), 20, 13, SUN, 3.5).replace("<ellipse", f'<ellipse transform="rotate({a*30} {round(100 + math.cos(ang) * 50, 1)} {round(60 + math.sin(ang) * 50, 1)})"'))
+            b += [circ(100, 60, 34, SOIL, 4.5), circ(100, 60, 20, "#B07A52", 0), circ(88, 50, 6, "#CFA07A", 0), circ(112, 70, 5, "#6E4631", 0)]
+    return "\n".join(x for x in b if x)
+
+
+def plot_art():
+    for crop in CROPS:
+        for stage in ("planted", "sprout", "mature"):
+            S.put("crops", f"plot_{crop}_{stage}", PLOT_W, PLOT_H, PLOT_PX, PLOT_PY, _crop_art(crop, stage))
+    S.put("crops", "plot_empty", PLOT_W, PLOT_H, PLOT_PX, PLOT_PY, _crop_art("carrot", "empty"))
+
+
+def seed_packet(crop):
+    w, h = 110, 154   # pivot (55, 146.5)
+    col = CROPS[crop]
+    pic = {"carrot": path("M30 80 q25 -22 50 0 q-25 38 -50 0 Z", CARROT) + path("M44 70 q-6 -16 -16 -12 M55 66 q0 -20 0 -24 M66 70 q6 -16 16 -12", "none", 5, LEAF_D),
+           "tomato": circ(55, 82, 26, TOMATO) + path("M44 62 l11 -9 l11 9 l-11 5 z", LEAF_D, 3) + hl(40, 70, 14, 5, 0.7),
+           "sunflower": "".join(circ(round(55 + math.cos(a * math.pi / 4) * 24, 1), round(82 + math.sin(a * math.pi / 4) * 24, 1), 11, SUN, 3) for a in range(8)) + circ(55, 82, 15, SOIL, 3.5)}[crop]
+    b = [path("M10 144 L10 20 L100 20 L100 144 Z", CREAM, 5), path("M10 20 l11 -12 l11 12 l11 -12 l11 12 l11 -12 l11 12 l11 -12 l11 12 Z", "#F2E2BE", 4),
+         rect(10, 108, 90, 36, col, 0, 5), path("M10 20 L100 20", "none", 5), pic,
+         circ(30, 126, 4, CREAM, 0) + circ(55, 130, 4, CREAM, 0) + circ(80, 126, 4, CREAM, 0), hl(18, 28, 30, 5, 0.8)]
+    S.put("crops", f"{crop}_seed_packet", w, h, 55, 146.5, "\n".join(b))
+
+
+def harvest(crop):
+    if crop == "carrot":   # lies on its side, leafy top to the left
+        w, h = 160, 84
+        b = [path("M52 40 q-18 -22 -40 -22 M52 44 q-26 0 -42 8 M52 48 q-18 18 -40 20", "none", 6, LEAF_D), circ(14, 20, 8, LEAF, 3), circ(12, 54, 8, LEAF, 3), circ(14, 68, 8, LEAF, 3),
+             path("M48 28 Q120 20 152 44 Q120 68 48 62 Q36 46 48 28 Z", CARROT), path("M70 38 q14 -4 26 0 M96 52 q14 -4 26 0", "none", 4, CARROT_D), hl(62, 32, 40, 5, 0.6)]
+        S.put("crops", "harvest_carrot", w, h, 80, 66, "\n".join(b))
+    elif crop == "tomato":
+        w, h = 100, 100
+        b = [circ(50, 56, 40, TOMATO), hl(26, 36, 24, 6, 0.7), path("M30 24 l12 -4 l8 -10 l8 10 l12 4 l-10 8 l4 10 l-14 -4 l-14 4 l4 -10 z", LEAF, 3.5), path("M50 12 q4 -6 8 -6", "none", 4, LEAF_D)]
+        S.put("crops", "harvest_tomato", w, h, 50, 98.5, "\n".join(b))
+    else:
+        w, h = 140, 158
+        b = [path("M70 104 L70 144", "none", 12, LEAF_D), path("M70 128 q-34 -2 -48 -22 q32 -4 48 22", LEAF, 3.5)]
+        for a in range(10):
+            ang = a * math.pi / 5
+            cx, cy = round(70 + math.cos(ang) * 40, 1), round(66 + math.sin(ang) * 40, 1)
+            b.append(ell(cx, cy, 18, 12, SUN, 3.5).replace("<ellipse", f'<ellipse transform="rotate({a*36} {cx} {cy})"'))
+        b += [circ(70, 66, 28, SOIL, 4), circ(70, 66, 16, "#B07A52", 0), circ(60, 58, 5, "#CFA07A", 0)]
+        S.put("crops", "harvest_sunflower", w, h, 70, 150.5, "\n".join(b))
+
+
+# ------------------------------------------------------------------ main
 if __name__ == "__main__":
+    for c in CROPS:
+        seed_packet(c); harvest(c)
+    plot_art()
     bench(); picnic_table(); planter_box(); bird_bath(False); bird_bath(True); lantern(False); lantern(True)
     watering_can(); bucket(); ball(); flower_pot("pot_red", CORAL, SUN); flower_pot("pot_yellow", SUN, CORAL); gnome(); wheelbarrow()
     pet_bowl("bowl_food", CORAL, "#C98B5B"); pet_bowl("bowl_water", SKY, "#8FCDF0")

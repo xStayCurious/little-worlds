@@ -103,6 +103,9 @@ def build_set():
     item("toy_ball", "beach_ball", "toys", "toy_ball", ["toy"], "plastic", [drag()])
     item("toy_car", "toy_car", "toys", "toy_car", ["toy"], "plastic", [drag()])
     item("duck", "rubber_duck", "toys", "duck", ["toy"], "plastic", [drag()])
+    # T23: two tactile additions, silent, no physics
+    item("toy_train", "toy_train", "toys", "toy_train", ["toy"], "plastic", [drag()])
+    item("stacking_rings", "stacking_rings", "toys", "stacking_rings", ["toy"], "wood", [drag()])
     return d.render("def_set", {"items": arr(d, "item_def", items), "rooms": arr(d, "room_def", [d.res("Resource", "res://content/core/rooms/bedroom.tres")])})
 
 
@@ -133,6 +136,8 @@ def build_room():
     seed("ball", "beach_ball", (1780, FLOOR_Y))
     seed("juniper", "juniper", (1900, FLOOR_Y))   # characters (T10), standing between the blocks and the wardrobe
     seed("theo", "theo", (2060, FLOOR_Y))
+    seed("train", "toy_train", (150, FLOOR_Y))             # T23: left of the bed
+    seed("rings", "stacking_rings", (1685, FLOOR_Y))       # T23: between the blocks and the ball
     garden_exit = d.add("room_exit", rect="Rect2(2365, 530, 180, 180)", to='&"core:garden"', arrive=vec((210, 720)))
     return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": "Vector2(2560, 1440)", "background": d.tex("rooms", "bedroom_bg"),
                                  "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds),

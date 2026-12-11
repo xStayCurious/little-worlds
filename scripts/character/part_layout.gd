@@ -29,7 +29,7 @@ const BEHIND: Array[StringName] = [&"neck", &"hair_back"]
 const PIVOT: Dictionary[StringName, Vector2] = {
 	&"hip": Vector2(48, 28), &"torso": Vector2(46, 92), &"neck": Vector2(17, 28),
 	&"head": Vector2(80, 132), &"hair_back": Vector2(80, 132), &"hair_front": Vector2(80, 132),
-	&"eyes": Vector2(80, 132), &"mouth": Vector2(80, 132),
+	&"eyes": Vector2(80, 82), &"mouth": Vector2(80, 132),
 	&"arm_upper_l": Vector2(15, 8), &"arm_lower_l": Vector2(13, 8), &"hand_l": Vector2(15, 6),
 	&"arm_upper_r": Vector2(15, 8), &"arm_lower_r": Vector2(13, 8), &"hand_r": Vector2(15, 6),
 	&"leg_upper_l": Vector2(15, 8), &"leg_lower_l": Vector2(13, 6), &"foot_l": Vector2(24, 4),

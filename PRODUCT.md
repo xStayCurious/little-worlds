@@ -13,7 +13,7 @@ Little Worlds is an offline, Android-first digital dollhouse for ages 3–10. Ch
 - Five editable character slots initially, with child and adult ages, body shape and facial features. Players can edit any character at any time and summon any character to the current room through a global tray.
 - A dedicated, character-centered dress-up interface with unlimited copies of every available clothing design.
 - A full pet creator and separate pet tray. Develop dogs deeply before adding species. Include feeding, sleeping and grooming, with visible hunger and cleanliness indicators. Needs never cause harm or punitive consequences.
-- Simple gravity, stacking and bouncing. Basic interactions needed for the features above stay in scope.
+- Simple stacking and bouncing. Basic interactions needed for the features above stay in scope.
 
 ## Priorities
 
@@ -24,6 +24,13 @@ Little Worlds is an offline, Android-first digital dollhouse for ages 3–10. Ch
 | Low | Advanced character interaction, furniture customization, complex object interactions, family creation, day/night and weather, audio and haptics |
 
 There is no separate Little Worlds Studio or content editor. The appearance-editor and dress-up layout, later age categories, pet transportation and specific location activities remain undecided.
+
+## Play and room backlog
+
+Deliver small, polished APKs. Keep improving the bedroom and garden, and favor interactions over decoration. Navigation is satisfactory. Objects should keep finger momentum when thrown, and suitable objects should support each other. Furniture should generally become movable. Characters should fall gently when released and eventually carry objects and pets. The future character tray opens management on tap and summons by drag. General object gravity is undecided.
+
+- **Bedroom:** building blocks, stuffed animals, art supplies, musical toys, interactive wardrobe, decorative lights, toy train, pillows and blankets, opening drawers, books, toy cars and tracks.
+- **Garden:** planting seeds, growing flowers, watering plants, harvesting vegetables, sandbox play area, butterflies, bird feeders, garden decorations, picnic food, pond and fish.
 
 ## Non-negotiables (child safety and trust)
 

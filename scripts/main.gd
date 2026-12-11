@@ -43,6 +43,12 @@ func _tap_state(uid: int) -> bool:
 	var entity: EntityState = World.state.get_entity(uid)
 	if entity == null:
 		return false
+	if GardenActivity.is_soil(Content.registry, entity):
+		if GardenActivity.harvest(World.commands, uid, _placement_beside(uid)) != 0:
+			var view: EntityView = _room.view_for(uid)
+			if view != null:
+				view.play_squash(0.07)
+		return true
 	var cap: StatefulCap = WorldRules.cap_of(Content.registry, entity.def_id, StatefulCap) as StatefulCap
 	return cap != null and cap.tap_cycles and World.commands.cycle_state(uid).ok
 
@@ -52,6 +58,11 @@ func _return_toy(uid: int) -> bool:
 	var contents: Array[EntityState] = World.state.children_of(uid, &"contents")
 	if contents.is_empty():
 		return false
+	var toy: EntityState = contents.back()
+	return World.commands.detach(toy.uid, _placement_beside(uid)).ok
+
+
+func _placement_beside(uid: int) -> Vector2:
 	var def: RoomDef = Content.registry.get_room(_room.room_id)
 	var visible: Rect2 = _room.camera_visible_rect().intersection(Rect2(Vector2.ZERO, def.size))
 	var box: Rect2 = _room.entity_hitbox(uid)
@@ -59,6 +70,4 @@ func _return_toy(uid: int) -> bool:
 	var x: float = box.end.x + margin
 	if x > visible.end.x - margin:
 		x = box.position.x - margin
-	var point := Vector2(clampf(x, visible.position.x + margin, visible.end.x - margin), def.floor_y)
-	var toy: EntityState = contents.back()
-	return World.commands.detach(toy.uid, point).ok
+	return Vector2(clampf(x, visible.position.x + margin, visible.end.x - margin), def.floor_y)

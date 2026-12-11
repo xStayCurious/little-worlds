@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250">
+<ellipse cx="100" cy="214" rx="88" ry="28" fill="#8A5A3C" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="100" cy="206" rx="70" ry="16" fill="#6E4631"/>
+<path d="M42 214 q22 8 40 0 M118 214 q22 8 40 0" fill="none" stroke="#6E4631" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="52" y="200" width="36" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.35"/>
+<path d="M100 204 q-20 -70 -62 -100 M100 204 q-8 -90 -24 -146 M100 204 q4 -100 4 -150 M100 204 q14 -90 36 -140 M100 204 q22 -64 62 -96" fill="none" stroke="#4FA374" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 112 q-18 -14 -8 -34 q14 6 8 34 M38 112 q18 -14 8 -34 q-14 6 -8 34" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 66 q-18 -14 -8 -34 q14 6 8 34 M76 66 q18 -14 8 -34 q-14 6 -8 34" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M104 62 q-18 -14 -8 -34 q14 6 8 34 M104 62 q18 -14 8 -34 q-14 6 -8 34" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M136 72 q-18 -14 -8 -34 q14 6 8 34 M136 72 q18 -14 8 -34 q-14 6 -8 34" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M162 116 q-18 -14 -8 -34 q14 6 8 34 M162 116 q18 -14 8 -34 q-14 6 -8 34" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 202 q30 -26 60 0 q-30 -34 -60 0 Z" fill="#F6A04D" stroke="#5B3B2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 198 q22 -14 44 0" fill="none" stroke="#E58A2F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="80" y="192" width="20" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.6"/>
+<path d="M86 190 q14 -16 28 0 q-14 -10 -28 0 Z" fill="#F6A04D" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

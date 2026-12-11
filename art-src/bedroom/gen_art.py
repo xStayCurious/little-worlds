@@ -197,6 +197,26 @@ def duck():
     write("toys", "duck", w, h, 62, 112.5, "\n".join(b))
 
 
+def toy_train():
+    w, h = 250, 120  # engine plus two wagons; wheels touch the bottom, pivot on the outer edge (bottom 112.5)
+    b = [path("M92 70 L108 70 M170 70 L186 70", "none", 6, WOOD_D)]
+    b += [rect(8, 46, 84, 50, SKY, 12), rect(8, 46, 84, 14, "#B8DEF6", 8, 0), circ(34, 100, 12, COCOA, 0), circ(34, 100, 5, SUN, 0), circ(68, 100, 12, COCOA, 0), circ(68, 100, 5, SUN, 0),
+          rect(106, 46, 72, 50, SUN, 12), rect(106, 46, 72, 14, "#FFE79A", 8, 0), circ(126, 100, 12, COCOA, 0), circ(126, 100, 5, CORAL, 0), circ(160, 100, 12, COCOA, 0), circ(160, 100, 5, CORAL, 0)]
+    b += [rect(186, 34, 56, 62, CORAL, 14), rect(184, 52, 60, 14, "#F7A395", 6, 0), rect(204, 12, 22, 26, WOOD_D, 7), rect(198, 8, 34, 10, COCOA, 5, 0),
+          rect(188, 40, 26, 22, CREAM, 6, 4), circ(200, 100, 12, COCOA, 0), circ(200, 100, 5, SUN, 0), circ(228, 100, 12, COCOA, 0), circ(228, 100, 5, SUN, 0),
+          hl(14, 52, 50, 5, 0.6), hl(112, 52, 36, 5, 0.6)]
+    write("toys", "toy_train", w, h, 125, 112.5, "\n".join(b))
+
+
+def stacking_rings():
+    w, h = 110, 190  # a post with five soft rings, tallest ring at the bottom; pivot at the base (outer edge 182.5)
+    b = [rect(48, 20, 14, 150, WOOD, 6), rect(14, 164, 82, 18, WOOD_D, 8)]
+    for y, wd, col in ((140, 90, CORAL), (114, 78, SUN), (90, 66, MINT), (68, 54, SKY)):
+        b.append(rect(55 - wd / 2, y, wd, 26, col, 13) + hl(55 - wd / 2 + 10, y + 5, wd * 0.3, 5, 0.6))
+    b.append(circ(55, 28, 20, LAV) + hl(44, 16, 12, 5, 0.7))
+    write("toys", "stacking_rings", w, h, 55, 184.5, "\n".join(b))
+
+
 # ---------------------------------------------------------------- room background
 def room():
     W_, H_ = 2560, 1440
@@ -252,7 +272,7 @@ def room():
 
 if __name__ == "__main__":
     bed(); wardrobe(); toy_box(); shelf(); lamp(False); lamp(True); curtains(False); curtains(True)
-    teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); room()
+    teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); toy_train(); stacking_rings(); room()
     with open(os.path.join(os.path.dirname(__file__), "geometry.json"), "w") as f:
         json.dump(PIVOTS, f, indent=1, sort_keys=True)
     print("wrote", len(PIVOTS), "svgs")

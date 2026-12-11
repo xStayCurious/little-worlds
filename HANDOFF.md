@@ -1,14 +1,13 @@
 # Handoff
 
-## Current · World navigation
+## Current · Interactive gardening
 
-- **Authorized scope** T10 characters and T16/T17 bedroom–garden navigation. Stop after the Dev APK. Future product choices remain in PRODUCT.md.
-- **Source** Navigation runtime `45aedd8` includes T10 from main at `247ebef` (PR #14), the product/C10 revision (PR #15), and the garden and map source from PR #17 at `177d6ad`. The earlier garden draft is outside the delivery.
-- **Worktrees** Codex integrated T16 on `task/T16-navigation` from the isolated T16 checkout. Claude's T17 worktree and original source branch are preserved.
-- **Checks** 369 tests, clean validator and public audit. Normal main-scene smoke copied the original Dev save, added both characters, used the illustrated map and both direct exits, and reopened with 29 entities and both rooms' states intact. The integration PR requires exact-head CI.
-- **APK** `build/little-worlds-navigation-dev.apk` from `45aedd8`, Dev 0.0.2 (code 2), package `com.xstaycurious.littleworlds.dev`. Its certificate matches the original local Dev APK. Both ARM ABIs and zero requested permissions verified.
-- **Device status** The owner played the original Dev APK on Android. Navigation hardware testing is pending. Install the local APK over the original local build. If signing conflicts, leave the installed copy in place.
-- **Next authorized check** On hardware, try map travel and both exits, open the map during a drag, then background and reopen with different placements and toggle states in both rooms. Characters stay in their rooms when the player travels.
+- T22/T23 gardening runtime is `0903208`. Claude's art is in `47246d0`. Baseline was `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on Android and is satisfied with navigation. Individual device checks were not reported.
+- Plant a carrot, tomato or sunflower packet in empty soil. Drop the can over the plot twice and tap the mature plant. Tools return to their positions; harvests are ordinary movable objects. Plant data uses the existing saved entity state. The bedroom also gains a toy train and stacking rings.
+- A regression reproduced a 46 px eye drift when the blink scaled around the chin and blended into wave or hop. Scaling now pivots at the eye line. All existing poses were sampled and rendered frames checked.
+- Local gate passed 383 tests with zero validator findings. Main-scene smoke upgraded a copy of Dev 0.0.2, exercised touch planting, watering and harvest, and reopened with the garden growth, harvests, room toggles and character identities intact.
+- Verified APK `build/little-worlds-gardening-dev.apk`, Dev 0.0.3, version code 3. The package and signing certificate match the local Dev 0.0.2 APK. Device playtesting for the new APK is pending.
+- Stop after integrating and delivering v0.0.3. On hardware, install over v0.0.2, check both room layouts, grow and harvest each crop, relaunch with a sprout, and tap Juniper and Theo to wave and hop. Future product work remains in PRODUCT.md and ROADMAP.md.
 
 ## Historical entries
 

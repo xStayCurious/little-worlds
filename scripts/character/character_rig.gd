@@ -55,6 +55,9 @@ func setup(def: CharacterDef) -> void:
 			sprite = _make_part(part)
 		sprite.texture = def.parts.get(part)
 		sprite.position = def.joints.get(part, Vector2.ZERO)
+		if part == &"eyes":
+			# Keep the neutral face artwork aligned while blinking around the eye line.
+			sprite.position += PartLayout.PIVOT[&"eyes"] - PartLayout.PIVOT[&"head"]
 		var key: StringName = PartLayout.TINT.get(part, &"")
 		sprite.self_modulate = def.palette.get(key, Color.WHITE) if key != &"" else Color.WHITE
 	_build_sockets()
