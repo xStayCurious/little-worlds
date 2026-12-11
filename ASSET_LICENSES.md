@@ -100,3 +100,21 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/toys/teddy.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/toy_ball.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
 | assets/core/toys/toy_car.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; pivot per ART_GUIDE |
+| assets/core/garden/crops/carrot_seed_packet.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/harvest_carrot.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/harvest_sunflower.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/harvest_tomato.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_carrot_mature.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_carrot_planted.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_carrot_sprout.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_empty.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_sunflower_mature.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_sunflower_planted.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_sunflower_sprout.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_tomato_mature.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_tomato_planted.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/plot_tomato_sprout.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/sunflower_seed_packet.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/garden/crops/tomato_seed_packet.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no text; C11 crop art, shared plot canvas and pivot |
+| assets/core/toys/toy_train.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; T23 bedroom toy, pivot per ART_GUIDE |
+| assets/core/toys/stacking_rings.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; T23 bedroom toy, pivot per ART_GUIDE |

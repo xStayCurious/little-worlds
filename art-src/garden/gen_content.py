@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates content/core/sets/garden.tres and content/core/rooms/garden.tres (garden content).
+"""Generates content/core/sets/garden.tres, sets/gardening.tres (C11 crops) and content/core/rooms/garden.tres.
 
 Run after gen_art.py, from the repo root:  python3 art-src/garden/gen_content.py
 Pivots come from geometry.json (written by gen_art.py). Surface/anchor geometry below is relative to each def's pivot,
@@ -50,6 +50,15 @@ class Doc:
         self.sub.append(body)
         return 'SubResource("%s")' % rid
 
+    def add_script(self, path, **fields):
+        self.n += 1
+        rid = "R%d" % self.n
+        body = '[sub_resource type="Resource" id="%s"]\nscript = %s\n' % (rid, self.res("Script", path))
+        for k, v in fields.items():
+            body += "%s = %s\n" % (k, v)
+        self.sub.append(body)
+        return 'SubResource("%s")' % rid
+
     def render(self, final_script, final):
         final_ref = self.script(final_script)  # register before the header is written
         out = self.head
@@ -92,7 +101,7 @@ def build_set():
     # Scenery (no capabilities: it only decorates)
     item("sunflowers", "plants", ["plant"], "soft", [])
     # Play objects
-    item("watering_can", "toys", ["toy"], "plastic", [drag()])
+    item("watering_can", "toys", ["toy", "garden_water"], "plastic", [drag()])
     item("bucket", "toys", ["toy"], "plastic", [drag(), container(6)])
     item("pot_red", "toys", ["toy", "plant"], "plastic", [drag()])
     item("pot_yellow", "toys", ["toy", "plant"], "plastic", [drag()])
@@ -102,6 +111,36 @@ def build_set():
     item("bowl_food", "toys", ["toy", "pet"], "plastic", [drag()])
     item("bowl_water", "toys", ["toy", "pet"], "plastic", [drag()])
     return d.render("def_set", {"items": arr(d, "item_def", items), "rooms": arr(d, "room_def", [d.res("Resource", "res://content/core/rooms/garden.tres")])})
+
+
+CROP_ORDER = ("carrot", "tomato", "sunflower")
+STAGES = ("planted", "sprout", "mature")
+
+
+def build_gardening_set():
+    """content/core/sets/gardening.tres: soil plot with nine stages, three seed packets, three harvests (CONTRACTS C11)."""
+    d = Doc("DefSet")
+    items = []
+
+    def item(name, cat, tex, tags, material, caps, geo=None):
+        _, _w, _h, px, py = GEO[geo or tex]
+        items.append(d.add("item_def", texture=d.tex(cat, tex), id='&"core:%s"' % name,
+                           tags="PackedStringArray(%s)" % ", ".join('"%s"' % t for t in tags), material='&"%s"' % material,
+                           pivot=vec((px, py)), capabilities=arr(d, "capability", caps)))
+
+    states = [d.add("state_spec", id='&"empty"', texture=d.tex("crops", "plot_empty"))]
+    for crop in CROP_ORDER:
+        for stage in STAGES:
+            states.append(d.add("state_spec", id='&"%s_%s"' % (crop, stage), texture=d.tex("crops", "plot_%s_%s" % (crop, stage))))
+    plot_cap = d.add("stateful_cap", states=arr(d, "state_spec", states), tap_cycles="false")
+    item("garden_plot", "crops", "plot_empty", ["garden_soil"], "soft", [plot_cap])
+    for crop in CROP_ORDER:
+        crop_cap = d.add_script("res://scripts/gardening/garden_crop_cap.gd", produce_id='&"core:harvest_%s"' % crop,
+                                stages="Array[StringName]([%s])" % ", ".join('&"%s_%s"' % (crop, st) for st in STAGES))
+        item("%s_seed_packet" % crop, "crops", "%s_seed_packet" % crop, ["seed_packet"], "paper", [d.add("draggable_cap"), crop_cap])
+    for crop in CROP_ORDER:
+        item("harvest_%s" % crop, "crops", "harvest_%s" % crop, ["toy", "produce"], "soft", [d.add("draggable_cap")])
+    return d.render("def_set", {"items": arr(d, "item_def", items)})
 
 
 def build_room():
@@ -132,13 +171,19 @@ def build_room():
     seed("wheelbarrow", "wheelbarrow", (1740, FLOOR_Y))
     seed("bowl_food", "bowl_food", (520, FLOOR_Y))
     seed("bowl_water", "bowl_water", (410, FLOOR_Y))
+    # T23 (C11): three soil plots, one packet of each variety; new seed ids only. Plots sit on the lawn in front of the
+    # fence-foot items, packets to their left within easy reach of the middle of the garden.
+    for sid, x in (("plot_a", 1240), ("plot_b", 1440), ("plot_c", 1640)):
+        seed(sid, "garden_plot", (x, 1250))
+    for crop, x in (("carrot", 860), ("tomato", 980), ("sunflower", 1100)):
+        seed("%s_packet" % crop, "%s_seed_packet" % crop, (x, 1215))
     # The way home (CONTRACTS C10): the door pad at the left; arrive frames the bedroom's far right.
     door = d.add("room_exit", rect="Rect2(%d, %d, %d, %d)" % EXIT_PAD, to='&"core:bedroom"', arrive=vec(BEDROOM_ARRIVE))
     return d.render("room_def", {"id": '&"%s"' % ROOM_ID, "size": vec(ROOM_SIZE), "background": d.tex("rooms", "garden_bg"),
                                  "floor_y": "%.1f" % FLOOR_Y, "seeds": arr(d, "entity_seed", seeds), "exits": arr(d, "room_exit", [door])})
 
 
-for rel, text in (("content/core/sets/garden.tres", build_set()), ("content/core/rooms/garden.tres", build_room())):
+for rel, text in (("content/core/sets/garden.tres", build_set()), ("content/core/sets/gardening.tres", build_gardening_set()), ("content/core/rooms/garden.tres", build_room())):
     os.makedirs(os.path.dirname(os.path.join(ROOT, rel)), exist_ok=True)
     open(os.path.join(ROOT, rel), "w").write(text)
-print("wrote garden set and room")
+print("wrote garden set, gardening set and room")

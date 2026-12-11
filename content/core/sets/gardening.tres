@@ -1,0 +1,180 @@
+[gd_resource type="Resource" script_class="DefSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_empty.svg" id="1_plot_empty"]
+[ext_resource type="Script" path="res://scripts/content/state_spec.gd" id="2_state_spec"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_carrot_planted.svg" id="3_plot_carrot_planted"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_carrot_sprout.svg" id="4_plot_carrot_sprout"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_carrot_mature.svg" id="5_plot_carrot_mature"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_tomato_planted.svg" id="6_plot_tomato_planted"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_tomato_sprout.svg" id="7_plot_tomato_sprout"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_tomato_mature.svg" id="8_plot_tomato_mature"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_sunflower_planted.svg" id="9_plot_sunflower_planted"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_sunflower_sprout.svg" id="10_plot_sunflower_sprout"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/plot_sunflower_mature.svg" id="11_plot_sunflower_mature"]
+[ext_resource type="Script" path="res://scripts/content/stateful_cap.gd" id="12_stateful_cap"]
+[ext_resource type="Script" path="res://scripts/content/capability.gd" id="13_capability"]
+[ext_resource type="Script" path="res://scripts/content/item_def.gd" id="14_item_def"]
+[ext_resource type="Script" path="res://scripts/gardening/garden_crop_cap.gd" id="15_garden_crop_cap"]
+[ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="16_draggable_cap"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/carrot_seed_packet.svg" id="17_carrot_seed_packet"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/tomato_seed_packet.svg" id="18_tomato_seed_packet"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/sunflower_seed_packet.svg" id="19_sunflower_seed_packet"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/harvest_carrot.svg" id="20_harvest_carrot"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/harvest_tomato.svg" id="21_harvest_tomato"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/crops/harvest_sunflower.svg" id="22_harvest_sunflower"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="23_def_set"]
+
+[sub_resource type="Resource" id="R1"]
+script = ExtResource("2_state_spec")
+id = &"empty"
+texture = ExtResource("1_plot_empty")
+
+[sub_resource type="Resource" id="R2"]
+script = ExtResource("2_state_spec")
+id = &"carrot_planted"
+texture = ExtResource("3_plot_carrot_planted")
+
+[sub_resource type="Resource" id="R3"]
+script = ExtResource("2_state_spec")
+id = &"carrot_sprout"
+texture = ExtResource("4_plot_carrot_sprout")
+
+[sub_resource type="Resource" id="R4"]
+script = ExtResource("2_state_spec")
+id = &"carrot_mature"
+texture = ExtResource("5_plot_carrot_mature")
+
+[sub_resource type="Resource" id="R5"]
+script = ExtResource("2_state_spec")
+id = &"tomato_planted"
+texture = ExtResource("6_plot_tomato_planted")
+
+[sub_resource type="Resource" id="R6"]
+script = ExtResource("2_state_spec")
+id = &"tomato_sprout"
+texture = ExtResource("7_plot_tomato_sprout")
+
+[sub_resource type="Resource" id="R7"]
+script = ExtResource("2_state_spec")
+id = &"tomato_mature"
+texture = ExtResource("8_plot_tomato_mature")
+
+[sub_resource type="Resource" id="R8"]
+script = ExtResource("2_state_spec")
+id = &"sunflower_planted"
+texture = ExtResource("9_plot_sunflower_planted")
+
+[sub_resource type="Resource" id="R9"]
+script = ExtResource("2_state_spec")
+id = &"sunflower_sprout"
+texture = ExtResource("10_plot_sunflower_sprout")
+
+[sub_resource type="Resource" id="R10"]
+script = ExtResource("2_state_spec")
+id = &"sunflower_mature"
+texture = ExtResource("11_plot_sunflower_mature")
+
+[sub_resource type="Resource" id="R11"]
+script = ExtResource("12_stateful_cap")
+states = Array[ExtResource("2_state_spec")]([SubResource("R1"), SubResource("R2"), SubResource("R3"), SubResource("R4"), SubResource("R5"), SubResource("R6"), SubResource("R7"), SubResource("R8"), SubResource("R9"), SubResource("R10")])
+tap_cycles = false
+
+[sub_resource type="Resource" id="R12"]
+script = ExtResource("14_item_def")
+texture = ExtResource("1_plot_empty")
+id = &"core:garden_plot"
+tags = PackedStringArray("garden_soil")
+material = &"soft"
+pivot = Vector2(100, 244.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R11")])
+
+[sub_resource type="Resource" id="R13"]
+script = ExtResource("15_garden_crop_cap")
+produce_id = &"core:harvest_carrot"
+stages = Array[StringName]([&"carrot_planted", &"carrot_sprout", &"carrot_mature"])
+
+[sub_resource type="Resource" id="R14"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R15"]
+script = ExtResource("14_item_def")
+texture = ExtResource("17_carrot_seed_packet")
+id = &"core:carrot_seed_packet"
+tags = PackedStringArray("seed_packet")
+material = &"paper"
+pivot = Vector2(55, 146.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R14"), SubResource("R13")])
+
+[sub_resource type="Resource" id="R16"]
+script = ExtResource("15_garden_crop_cap")
+produce_id = &"core:harvest_tomato"
+stages = Array[StringName]([&"tomato_planted", &"tomato_sprout", &"tomato_mature"])
+
+[sub_resource type="Resource" id="R17"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R18"]
+script = ExtResource("14_item_def")
+texture = ExtResource("18_tomato_seed_packet")
+id = &"core:tomato_seed_packet"
+tags = PackedStringArray("seed_packet")
+material = &"paper"
+pivot = Vector2(55, 146.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R17"), SubResource("R16")])
+
+[sub_resource type="Resource" id="R19"]
+script = ExtResource("15_garden_crop_cap")
+produce_id = &"core:harvest_sunflower"
+stages = Array[StringName]([&"sunflower_planted", &"sunflower_sprout", &"sunflower_mature"])
+
+[sub_resource type="Resource" id="R20"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R21"]
+script = ExtResource("14_item_def")
+texture = ExtResource("19_sunflower_seed_packet")
+id = &"core:sunflower_seed_packet"
+tags = PackedStringArray("seed_packet")
+material = &"paper"
+pivot = Vector2(55, 146.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R20"), SubResource("R19")])
+
+[sub_resource type="Resource" id="R22"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R23"]
+script = ExtResource("14_item_def")
+texture = ExtResource("20_harvest_carrot")
+id = &"core:harvest_carrot"
+tags = PackedStringArray("toy", "produce")
+material = &"soft"
+pivot = Vector2(80, 66)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R22")])
+
+[sub_resource type="Resource" id="R24"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R25"]
+script = ExtResource("14_item_def")
+texture = ExtResource("21_harvest_tomato")
+id = &"core:harvest_tomato"
+tags = PackedStringArray("toy", "produce")
+material = &"soft"
+pivot = Vector2(50, 98.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R24")])
+
+[sub_resource type="Resource" id="R26"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R27"]
+script = ExtResource("14_item_def")
+texture = ExtResource("22_harvest_sunflower")
+id = &"core:harvest_sunflower"
+tags = PackedStringArray("toy", "produce")
+material = &"soft"
+pivot = Vector2(70, 150.5)
+capabilities = Array[ExtResource("13_capability")]([SubResource("R26")])
+
+[resource]
+script = ExtResource("23_def_set")
+items = Array[ExtResource("14_item_def")]([SubResource("R12"), SubResource("R15"), SubResource("R18"), SubResource("R21"), SubResource("R23"), SubResource("R25"), SubResource("R27")])
