@@ -121,31 +121,31 @@ pos = Vector2(1240, 1250)
 script = ExtResource("1_entity_seed")
 seed_id = &"plot_b"
 def = &"core:garden_plot"
-pos = Vector2(1440, 1250)
+pos = Vector2(1490, 1250)
 
 [sub_resource type="Resource" id="R18"]
 script = ExtResource("1_entity_seed")
 seed_id = &"plot_c"
 def = &"core:garden_plot"
-pos = Vector2(1640, 1250)
+pos = Vector2(1740, 1250)
 
 [sub_resource type="Resource" id="R19"]
 script = ExtResource("1_entity_seed")
 seed_id = &"carrot_packet"
 def = &"core:carrot_seed_packet"
-pos = Vector2(860, 1215)
+pos = Vector2(670, 1215)
 
 [sub_resource type="Resource" id="R20"]
 script = ExtResource("1_entity_seed")
 seed_id = &"tomato_packet"
 def = &"core:tomato_seed_packet"
-pos = Vector2(980, 1215)
+pos = Vector2(835, 1215)
 
 [sub_resource type="Resource" id="R21"]
 script = ExtResource("1_entity_seed")
 seed_id = &"sunflower_packet"
 def = &"core:sunflower_seed_packet"
-pos = Vector2(1100, 1215)
+pos = Vector2(1000, 1215)
 
 [sub_resource type="Resource" id="R22"]
 script = ExtResource("2_room_exit")

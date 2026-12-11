@@ -99,8 +99,8 @@ func test_garden_seeds_three_plots_three_packets_and_keeps_old_ids() -> void:
 			var def: ItemDef = _def(s.def)
 			var r := Rect2(s.pos - def.pivot, def.texture.get_size())
 			for other: Rect2 in rects:
-				assert_false(r.intersects(other), "%s stays clear of its neighbours" % s.seed_id)
-			rects.append(r)
+				assert_false(r.grow(24.0).intersects(other), "%s stays clear of its neighbours" % s.seed_id)
+			rects.append(r.grow(24.0))
 			assert_true(r.end.y <= 1260.0 and r.position.x > 320.0 and r.end.x < 2240.0, "%s sits in the centre safe band" % s.seed_id)
 	assert_eq(rects.size(), 6)
 

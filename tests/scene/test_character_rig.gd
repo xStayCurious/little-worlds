@@ -105,7 +105,10 @@ func test_rig_builds_every_part_from_the_def() -> void:
 	for part: StringName in ContentUtil.RIG_PARTS:
 		var sprite: Sprite2D = rig.parts[part]
 		assert_eq(sprite.get_parent(), rig if PartLayout.PARENT[part] == &"" else rig.parts[PartLayout.PARENT[part]], "%s parent" % part)
-		assert_eq(sprite.position, def.joints[part], "%s sits at its joint" % part)
+		var joint: Vector2 = def.joints[part]
+		if part == &"eyes":
+			joint += Vector2(0, -50)
+		assert_eq(sprite.position, joint, "%s sits at its visual joint" % part)
 		assert_eq(sprite.offset, -PartLayout.PIVOT[part], "%s rotates about its pivot" % part)
 		if part not in [&"eyes", &"mouth"]:
 			assert_eq(sprite.texture, def.parts[part], "%s texture" % part)
@@ -181,6 +184,36 @@ func test_library_has_every_pose_and_only_rotation_scale_tracks() -> void:
 		assert_eq(lib.get_animation(looping).loop_mode, Animation.LOOP_LINEAR, "%s loops" % looping)
 	for once: StringName in [&"wave", &"happy"]:
 		assert_eq(lib.get_animation(once).loop_mode, Animation.LOOP_NONE, "%s is a one-shot" % once)
+
+
+func test_eyes_stay_at_the_head_eye_line_during_poses_and_emote_blends() -> void:
+	var view: CharacterView = _cv(_scene())
+	var rig: CharacterRig = view.rig
+	var player: AnimationPlayer = rig.player
+	var expected: Vector2 = rig.def().joints[&"eyes"] + Vector2(0, -50)
+	for pose: StringName in POSES:
+		_settle(view, pose)
+		if pose == &"held_dangle":
+			rig.set_expression(&"surprised")
+		var length: float = player.get_animation(pose).length
+		for sample: int in 16:
+			player.seek(length * sample / 16.0, true)
+			assert_true(_eye_center(rig).distance_to(expected) < 0.05, "%s drift at sample %d" % [pose, sample])
+	for emote: StringName in [&"wave", &"happy"]:
+		_settle(view, &"idle")
+		player.seek(3.22, true)
+		assert_true(_eye_center(rig).distance_to(expected) < 0.05, "blink eye line moved to %s" % _eye_center(rig))
+		rig.set_expression(&"happy")
+		rig.play_once(emote)
+		for step: int in 12:
+			player.advance(0.04)
+			assert_true(_eye_center(rig).distance_to(expected) < 0.05, "%s blend drift at step %d" % [emote, step])
+
+
+func _eye_center(rig: CharacterRig) -> Vector2:
+	var eyes: Sprite2D = rig.parts[&"eyes"]
+	var head: Sprite2D = rig.parts[&"head"]
+	return head.to_local(eyes.to_global(eyes.offset + Vector2(80, 82)))
 
 
 func test_pose_geometry() -> void:

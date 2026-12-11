@@ -173,9 +173,9 @@ def build_room():
     seed("bowl_water", "bowl_water", (410, FLOOR_Y))
     # T23 (C11): three soil plots, one packet of each variety; new seed ids only. Plots sit on the lawn in front of the
     # fence-foot items, packets to their left within easy reach of the middle of the garden.
-    for sid, x in (("plot_a", 1240), ("plot_b", 1440), ("plot_c", 1640)):
+    for sid, x in (("plot_a", 1240), ("plot_b", 1490), ("plot_c", 1740)):
         seed(sid, "garden_plot", (x, 1250))
-    for crop, x in (("carrot", 860), ("tomato", 980), ("sunflower", 1100)):
+    for crop, x in (("carrot", 670), ("tomato", 835), ("sunflower", 1000)):
         seed("%s_packet" % crop, "%s_seed_packet" % crop, (x, 1215))
     # The way home (CONTRACTS C10): the door pad at the left; arrive frames the bedroom's far right.
     door = d.add("room_exit", rect="Rect2(%d, %d, %d, %d)" % EXIT_PAD, to='&"core:bedroom"', arrive=vec(BEDROOM_ARRIVE))

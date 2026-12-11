@@ -49,6 +49,11 @@ func apply(uid: int, target: DropTarget) -> Result:
 		return Result.fail(&"unknown_room")
 	if WorldRules.cap_of(commands.content, item.def_id, DraggableCap) == null:
 		return Result.fail(&"not_draggable")
+	if target.kind == DropTarget.Kind.GARDEN:
+		var plot: EntityState = commands.state.get_entity(target.parent_uid)
+		if plot == null or plot.room_id != _room.room_id or _excluded.has(plot.uid):
+			return Result.fail(&"bad_slot")
+		return GardenActivity.use_tool(commands, uid, plot.uid)
 	if target.kind == DropTarget.Kind.FLOOR:
 		return commands.move(uid, target.land_pos) if item.parent_uid == 0 else commands.detach(uid, target.land_pos)
 	var plan: Result = _check(uid, target)
@@ -63,6 +68,8 @@ func apply(uid: int, target: DropTarget) -> Result:
 func _on_entity(item: EntityState, owner: EntityState, p: Vector2, hitbox: Rect2, surface_y: float) -> DropTarget:
 	var content: ContentRegistry = _room.commands.content
 	var owner_def: EntityDef = content.get_def(owner.def_id)
+	if hitbox.has_point(p) and GardenActivity.accepts_tool(content, item, owner):
+		return DropTarget.at(DropTarget.Kind.GARDEN, owner.uid, &"", p)
 	var candidates: Array[DropTarget] = []
 	if owner_def is CharacterDef and socket_region.is_valid():
 		var wear: WearableCap = WorldRules.cap_of(content, item.def_id, WearableCap) as WearableCap

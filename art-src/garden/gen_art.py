@@ -200,12 +200,12 @@ def background():
     for x, y, c in ((260, 1330, CREAM), (790, 1300, SUN), (1300, 1360, CORAL), (1640, 1330, CREAM), (2160, 1300, LAV), (2400, 1250, CREAM), (500, 1060, SUN), (1100, 1080, LAV)):
         b.append(flower(x, y, 7, c, SUN, 5, 2))
     # T23 enrichment: a tilled vegetable patch behind the three plots, a birdhouse, mushrooms, rocks, butterflies, a ladybird
-    b.append(rect(1100, 1190, 640, 90, "#9C6A47", 30, 5) + rect(1116, 1200, 608, 24, "#B07A52", 12, 0, op=0.7))
-    for x in range(1140, 1710, 56):
+    b.append(rect(1100, 1190, 750, 90, "#9C6A47", 30, 5) + rect(1116, 1200, 718, 24, "#B07A52", 12, 0, op=0.7))
+    for x in range(1140, 1820, 56):
         b.append(path(f"M{x} 1252 q14 -10 28 0", "none", 4, "#7B4F36"))
-    for x in (1118, 1722):
+    for x in (1118, 1832):
         b.append(rect(x - 8, 1176, 16, 104, WOOD_D, 6, 4) + circ(x, 1176, 11, WOOD_L, 4))
-    b.append(path("M1180 1182 Q1420 1160 1660 1182", "none", 4, CREAM))
+    b.append(path("M1180 1182 Q1475 1160 1770 1182", "none", 4, CREAM))
     b.append(rect(1794, 770, 18, 138, WOOD_D, 6) + rect(1766, 690, 74, 80, SKY, 12) + path("M1754 696 L1803 646 L1852 696 Z", CORAL, 5) +
              circ(1803, 732, 15, COCOA, 0) + rect(1788, 770, 30, 8, WOOD_L, 4, 3) + hl(1774, 702, 20, 5, 0.7))
     for x, y, c in ((2060, 1090, CORAL), (2130, 1100, SUN), (560, 1140, CORAL)):

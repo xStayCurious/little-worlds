@@ -14,7 +14,7 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 	var legacy_room: RoomDef = bedroom_set.rooms[0].duplicate() as RoomDef
 	var seeds: Array[EntitySeed] = []
 	for entry: EntitySeed in legacy_room.seeds:
-		if entry.def != JUNIPER and entry.def != THEO:
+		if entry.def not in [JUNIPER, THEO, &"core:toy_train", &"core:stacking_rings"]:
 			seeds.append(entry)
 	legacy_room.seeds = seeds
 	legacy_set.rooms = [legacy_room]
@@ -26,8 +26,8 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 	var before := WorldState.new()
 	var commands := WorldCommands.new(before, registry)
 	commands.set_active_room(BEDROOM)
-	var count: int = before.entities.size()
-	assert_eq(count, 12)
+	assert_eq(before.entities.size(), 12)
+	var expected: int = bedroom_set.rooms[0].seeds.size()
 	var lamp: EntityState = _find(before, &"core:bedside_lamp")
 	var box: EntityState = _find(before, &"core:toy_box")
 	var ball: EntityState = _find(before, &"core:beach_ball")
@@ -40,7 +40,7 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 
 	commands = WorldCommands.new(upgraded, registry)
 	commands.set_active_room(BEDROOM)
-	assert_eq(upgraded.entities.size(), count + 2)
+	assert_eq(upgraded.entities.size(), expected)
 	assert_eq(upgraded.get_entity(lamp.uid).props, lamp.props)
 	assert_eq(upgraded.get_entity(box.uid).pos, box.pos)
 	assert_eq(upgraded.get_entity(ball.uid).parent_uid, box.uid)
@@ -52,7 +52,7 @@ func test_existing_bedroom_save_adopts_new_character_seeds_once() -> void:
 	commands = WorldCommands.new(upgraded, registry)
 	commands.set_active_room(BEDROOM)
 	commands.set_active_room(BEDROOM)
-	assert_eq(upgraded.entities.size(), count + 2)
+	assert_eq(upgraded.entities.size(), expected)
 	assert_eq(_find(upgraded, JUNIPER).uid, juniper.uid)
 	assert_eq(_find(upgraded, JUNIPER).room_id, &"core:placeholder_room")
 

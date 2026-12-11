@@ -33,11 +33,10 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-27 | Character-centered dress-up and unlimited clothing copies | Dress-up | Sandbox | T11 | planned |
 | F-28 | Five editable characters, child and adult, and global character tray | Characters | Sandbox | — | planned |
 | F-29 | Dog-first pet creator, pet tray and non-punitive care | Pets | Sandbox | — | planned |
-| F-30 | Gravity with stacking and bounce | World | Sandbox | — | planned |
+| F-30 | Stacking and bounce | World | Sandbox | — | planned |
 | F-31 | Freely accessible activities and minigames | Sandbox | Sandbox | — | planned |
 | F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | proposed |
 | F-33 | Adventure mode and progression | Adventure | — | — | deferred |
-
-| F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | in-progress |
+| F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | done |
 | F-35 | Throw momentum, object support and movable furniture | World | Sandbox | — | planned |
 | F-36 | Gentle character falling, carry and tray gestures | Characters | Sandbox | — | planned |
