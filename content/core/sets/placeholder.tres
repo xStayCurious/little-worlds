@@ -3,10 +3,6 @@
 [ext_resource type="Script" path="res://scripts/content/character_def.gd" id="1_v2hj0"]
 [ext_resource type="Script" path="res://scripts/content/capability.gd" id="2_41n77"]
 [ext_resource type="Script" path="res://scripts/content/draggable_cap.gd" id="3_f12t1"]
-[ext_resource type="Script" path="res://scripts/content/expression_set.gd" id="4_bwj2s"]
-[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_eyes.svg" id="5_5tavs"]
-[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_mouth.svg" id="6_ye8ss"]
-[ext_resource type="Texture2D" path="res://assets/core/_placeholder/kid_part.svg" id="7_a5hhe"]
 [ext_resource type="Script" path="res://scripts/content/feedback_cue_def.gd" id="8_y1800"]
 [ext_resource type="Script" path="res://scripts/content/item_def.gd" id="9_wgewx"]
 [ext_resource type="Texture2D" path="res://assets/core/_placeholder/box.svg" id="10_3iwun"]
@@ -24,75 +20,6 @@
 [ext_resource type="Script" path="res://scripts/content/room_exit.gd" id="22_44soa"]
 [ext_resource type="Script" path="res://scripts/content/entity_seed.gd" id="23_nny5c"]
 [ext_resource type="Script" path="res://scripts/content/def_set.gd" id="24_isicj"]
-
-[sub_resource type="Resource" id="Resource_7lcgs"]
-script = ExtResource("3_f12t1")
-
-[sub_resource type="Resource" id="Resource_kf3ep"]
-script = ExtResource("4_bwj2s")
-eyes = ExtResource("5_5tavs")
-mouth = ExtResource("6_ye8ss")
-
-[sub_resource type="Resource" id="Resource_n44bu"]
-script = ExtResource("1_v2hj0")
-body_shape = &"child"
-parts = Dictionary[StringName, Texture2D]({
-&"arm_lower_l": ExtResource("7_a5hhe"),
-&"arm_lower_r": ExtResource("7_a5hhe"),
-&"arm_upper_l": ExtResource("7_a5hhe"),
-&"arm_upper_r": ExtResource("7_a5hhe"),
-&"eyes": ExtResource("7_a5hhe"),
-&"foot_l": ExtResource("7_a5hhe"),
-&"foot_r": ExtResource("7_a5hhe"),
-&"hair_back": ExtResource("7_a5hhe"),
-&"hair_front": ExtResource("7_a5hhe"),
-&"hand_l": ExtResource("7_a5hhe"),
-&"hand_r": ExtResource("7_a5hhe"),
-&"head": ExtResource("7_a5hhe"),
-&"hip": ExtResource("7_a5hhe"),
-&"leg_lower_l": ExtResource("7_a5hhe"),
-&"leg_lower_r": ExtResource("7_a5hhe"),
-&"leg_upper_l": ExtResource("7_a5hhe"),
-&"leg_upper_r": ExtResource("7_a5hhe"),
-&"mouth": ExtResource("7_a5hhe"),
-&"neck": ExtResource("7_a5hhe"),
-&"torso": ExtResource("7_a5hhe")
-})
-joints = Dictionary[StringName, Vector2]({
-&"arm_lower_l": Vector2(0, 0),
-&"arm_lower_r": Vector2(0, 0),
-&"arm_upper_l": Vector2(0, 0),
-&"arm_upper_r": Vector2(0, 0),
-&"eyes": Vector2(0, 0),
-&"foot_l": Vector2(0, 0),
-&"foot_r": Vector2(0, 0),
-&"hair_back": Vector2(0, 0),
-&"hair_front": Vector2(0, 0),
-&"hand_l": Vector2(0, 0),
-&"hand_r": Vector2(0, 0),
-&"head": Vector2(0, 0),
-&"hip": Vector2(0, 0),
-&"leg_lower_l": Vector2(0, 0),
-&"leg_lower_r": Vector2(0, 0),
-&"leg_upper_l": Vector2(0, 0),
-&"leg_upper_r": Vector2(0, 0),
-&"mouth": Vector2(0, 0),
-&"neck": Vector2(0, 0),
-&"torso": Vector2(0, 0)
-})
-palette = Dictionary[StringName, Color]({
-&"eyes": Color(0.4862745, 0.7647059, 0.9411765, 1),
-&"hair": Color(0.35686275, 0.23137255, 0.18039216, 1),
-&"skin": Color(1, 0.7882353, 0.65882355, 1)
-})
-expressions = Dictionary[StringName, ExtResource("4_bwj2s")]({
-&"neutral": SubResource("Resource_kf3ep")
-})
-id = &"core:kid"
-tags = PackedStringArray("character")
-material = &"soft"
-pivot = Vector2(24, 48)
-capabilities = Array[ExtResource("2_41n77")]([SubResource("Resource_7lcgs")])
 
 [sub_resource type="Resource" id="Resource_nc0us"]
 script = ExtResource("3_f12t1")
@@ -214,5 +141,5 @@ seeds = Array[ExtResource("23_nny5c")]([SubResource("Resource_17q6v"), SubResour
 [resource]
 script = ExtResource("24_isicj")
 items = Array[ExtResource("9_wgewx")]([SubResource("Resource_lh2q6"), SubResource("Resource_quvte"), SubResource("Resource_4r0hx"), SubResource("Resource_s8fg5"), SubResource("Resource_xd5ly")])
-characters = Array[ExtResource("1_v2hj0")]([SubResource("Resource_n44bu")])
+characters = Array[ExtResource("1_v2hj0")]([])
 rooms = Array[ExtResource("20_qn657")]([SubResource("Resource_a14ol")])

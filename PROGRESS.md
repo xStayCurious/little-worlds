@@ -59,3 +59,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-10 · Codex and Claude · T22/T23 delivered gardening, eye pivot fix, garden detail and two bedroom toys. The owner played Dev 0.0.2 on Android and is satisfied with navigation. No specific v0.0.2 device checks were reported.
 - 2026-12-10 · Claude (implementer) · Recorded the owner-approved Dev 0.0.4 decisions (`.agents/tasks/dev-0.0.4-decisions.md`, ROADMAP, HANDOFF, PRODUCT). Docs only; no implementation started.
 - 2026-12-10 · Claude (lead) · Dev 0.0.4 milestone recorded; tasks T24 (eye fix, subagent), T25 (tray, lead), T26 (rooms, subagent) claimed with exclusive file ownership.
+- 2026-12-10 · Claude (T24) · Fixed eyes ballooning during emotes: a cubic idle blink scale overshot to 4.4x; blinks are now texture swaps, no face part is animated, plus CharacterRig.apply_appearance, hair style registry and core:kid template.
