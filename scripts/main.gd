@@ -35,6 +35,17 @@ func _ready() -> void:
 	navigator.atlas = ATLAS
 	add_child(navigator)
 
+	var tray_layer := CanvasLayer.new()
+	tray_layer.layer = 11
+	add_child(tray_layer)
+	var tray := CharacterTray.new()
+	tray.name = "CharacterTray"
+	tray.room = _room
+	tray.drag = drag
+	tray.navigator = navigator
+	tray_layer.add_child(tray)
+	tray_layer.add_child(tray.menu)
+
 	if Feedback.has_method("bind"):
 		Feedback.call("bind", World, drag)
 
