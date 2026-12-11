@@ -28,6 +28,8 @@ var drag: DragController
 var navigator: WorldNavigator
 var menu: AppearanceMenu
 var tray_open: bool = false
+## The shared body template new characters are made from.
+var template: StringName = CharacterSlots.TEMPLATE
 var rng := RandomNumberGenerator.new()
 var _commands: WorldCommands
 var _portraits: Dictionary[int, CharacterPortrait] = {}
@@ -192,7 +194,7 @@ func _tap(press: Press) -> void:
 func _create(slot: int) -> void:
 	var def: RoomDef = _commands.content.get_room(room.room_id)
 	var visible_rect: Rect2 = room.camera_visible_rect().intersection(Rect2(Vector2.ZERO, def.size))
-	var uid: int = CharacterSlots.create_in_slot(_commands, slot, room.room_id, Vector2(visible_rect.get_center().x, def.floor_y), rng)
+	var uid: int = CharacterSlots.create_in_slot(_commands, slot, room.room_id, Vector2(visible_rect.get_center().x, def.floor_y), rng, template)
 	if uid != 0:
 		var view: EntityView = room.view_for(uid)
 		if view != null:
