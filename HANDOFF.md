@@ -1,6 +1,13 @@
 # Handoff
 
-## Current · Interactive gardening
+## Current · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
+
+- **Milestone:** character tray and appearance editor, eye-enlargement fix, both rooms 7680 x 1440 with safe migration. Owner-approved requirements and shared data contract: `.agents/tasks/dev-0.0.4-decisions.md`. Tasks: T24 eye fix and rig API, T25 identity/tray/editor/APK, T26 rooms/migration (files `.agents/tasks/T24..T26*.md`).
+- **State:** baseline main `97eac35` (Dev 0.0.3). Docs recorded in PR #22. Worktrees `~/Projects/lw-wt/{T24,T25,T26}` on `task/T24-eye-fix`, `task/T25-characters-tray`, `task/T26-rooms`. Old PRs #18 (folded into T25) and #20 (superseded by T23) are closed.
+- **Next:** merge T24 and T26 as they pass local checks and exact-head CI, integrate with T25, bump to 0.0.4 (code 4), build the Dev APK in the main checkout so the signing key matches v0.0.3, then run the device checklist.
+- **Known:** no Android device in this environment; device behaviour stays unverified until the owner plays the APK.
+
+## Previous · Interactive gardening (Dev 0.0.3)
 
 - T22/T23 gardening runtime is `0903208`. Claude's art is in `47246d0`. Baseline was `6a85028` (PR #19). The owner installed and played Dev 0.0.2 on Android and is satisfied with navigation. Individual device checks were not reported.
 - Plant a carrot, tomato or sunflower packet in empty soil. Drop the can over the plot twice and tap the mature plant. Tools return to their positions; harvests are ordinary movable objects. Plant data uses the existing saved entity state. The bedroom also gains a toy train and stacking rings.

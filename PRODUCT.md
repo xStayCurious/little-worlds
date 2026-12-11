@@ -10,7 +10,7 @@ Little Worlds is an offline, Android-first digital dollhouse for ages 3–10. Ch
 ## Approved Sandbox scope
 
 - An expandable illustrated world map with themed regions, plus direct navigation between interconnected rooms. Desired locations are bedroom, garden, bakery, aquarium and fantasy forest.
-- Five editable character slots initially, with child and adult ages, body shape and facial features. Players can edit any character at any time and summon any character to the current room through a global tray.
+- Five editable character slots initially, with child and adult ages, body shape and facial features. (Dev 0.0.4 starts with a floating tray, random creation and editing of skin, eyes, hair colour and hairstyle only; see `.agents/tasks/dev-0.0.4-decisions.md`.) Players can edit any character at any time and summon any character to the current room through a global tray.
 - A dedicated, character-centered dress-up interface with unlimited copies of every available clothing design.
 - A full pet creator and separate pet tray. Develop dogs deeply before adding species. Include feeding, sleeping and grooming, with visible hunger and cleanliness indicators. Needs never cause harm or punitive consequences.
 - Simple stacking and bouncing. Basic interactions needed for the features above stay in scope.
