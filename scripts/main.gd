@@ -44,7 +44,6 @@ func _ready() -> void:
 	tray.drag = drag
 	tray.navigator = navigator
 	tray_layer.add_child(tray)
-	tray_layer.add_child(tray.menu)
 
 	if Feedback.has_method("bind"):
 		Feedback.call("bind", World, drag)

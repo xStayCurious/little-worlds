@@ -183,3 +183,22 @@ func test_open_menu_blocks_the_room_and_changes_the_look_live() -> void:
 	_tap(tray, tray.menu.yes_rect().get_center())
 	assert_eq(rig.world.get_e(uid).props["appearance"], before, "reset restores the origin")
 	assert_eq(rig.world.get_e(uid).room_id, DEN)
+
+
+func test_a_new_character_stands_clear_of_the_others() -> void:
+	var m: Array = _mount()
+	var rig: ViewRig = m[0]
+	var tray: CharacterTray = m[1]
+	var view: Rect2 = rig.view.camera_visible_rect()
+	rig.world.spawn("t:kid", Vector2(view.get_center().x, 1000), DEN)
+	CharacterSlots.ensure(rig.world.commands)
+	tray.set_open(true)
+	for slot: int in [4, 5]:
+		_tap(tray, tray.slot_rect(slot).get_center())
+	var xs: Array[float] = []
+	for e: EntityState in _characters(rig):
+		if e.room_id == DEN and e.parent_uid == 0:
+			xs.append(e.pos.x)
+	for i: int in xs.size():
+		for j: int in range(i + 1, xs.size()):
+			assert_true(absf(xs[i] - xs[j]) >= CharacterTray.CLEAR_SPACING - 0.5, "%s vs %s" % [xs[i], xs[j]])

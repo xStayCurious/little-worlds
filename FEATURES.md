@@ -31,11 +31,11 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-25 | Garden destination | Content | 2 | T17 | done |
 | F-26 | Persistent rooms across travel and reopen | Persistence | 2 | T16 | done |
 | F-27 | Character-centered dress-up and unlimited clothing copies | Dress-up | Sandbox | T11 | planned |
-| F-28 | Five editable characters, child and adult, and global character tray | Characters | Sandbox | — | planned |
+| F-28 | Five editable characters, child and adult, and global character tray | Characters | Sandbox | — | partial (T25: five child slots, tray, editor; adults later) |
 | F-29 | Dog-first pet creator, pet tray and non-punitive care | Pets | Sandbox | — | planned |
 | F-30 | Stacking and bounce | World | Sandbox | — | planned |
 | F-31 | Freely accessible activities and minigames | Sandbox | Sandbox | — | planned |
-| F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | proposed |
+| F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | partial (T25: appearance editor; dress-up later) |
 | F-33 | Adventure mode and progression | Adventure | — | — | deferred |
 | F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | done |
 | F-35 | Throw momentum, object support and movable furniture | World | Sandbox | — | planned |

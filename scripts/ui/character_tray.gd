@@ -14,6 +14,8 @@ const SLOP: float = 26.0
 ## A dropped character's feet land this far below the finger, so the finger holds its head.
 const FEET_BELOW_FINGER: float = 90.0
 const GHOST: float = 170.0
+## A new character keeps this much floor between itself and the others.
+const CLEAR_SPACING: float = 150.0
 
 class Press:
 	var kind: int
@@ -194,11 +196,31 @@ func _tap(press: Press) -> void:
 func _create(slot: int) -> void:
 	var def: RoomDef = _commands.content.get_room(room.room_id)
 	var visible_rect: Rect2 = room.camera_visible_rect().intersection(Rect2(Vector2.ZERO, def.size))
-	var uid: int = CharacterSlots.create_in_slot(_commands, slot, room.room_id, Vector2(visible_rect.get_center().x, def.floor_y), rng, template)
+	var uid: int = CharacterSlots.create_in_slot(_commands, slot, room.room_id, Vector2(free_floor_x(visible_rect), def.floor_y), rng, template)
 	if uid != 0:
 		var view: EntityView = room.view_for(uid)
 		if view != null:
 			view.play_squash(0.08)
+
+
+## The visible floor spot nearest the screen centre with no character standing too close.
+func free_floor_x(visible_rect: Rect2) -> float:
+	var centre: float = visible_rect.get_center().x
+	var taken: Array[float] = []
+	for e: EntityState in CharacterSlots.characters(_commands.state, _commands.content):
+		if e.room_id == room.room_id and e.parent_uid == 0:
+			taken.append(e.pos.x)
+	for step: int in 12:
+		for side: float in [1.0, -1.0]:
+			var x: float = centre + side * step * CLEAR_SPACING
+			if x < visible_rect.position.x + 80.0 or x > visible_rect.end.x - 80.0:
+				continue
+			var clear: bool = true
+			for other: float in taken:
+				clear = clear and absf(other - x) >= CLEAR_SPACING
+			if clear:
+				return x
+	return centre
 
 
 ## Releases a dragged portrait: only a drop in the room changes anything.
