@@ -51,3 +51,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Owner and Codex · Product direction revised. T16 and T17 are the active milestone. T08b was installed and played by the owner on Android.
 - 2026-12-09 · Claude (implementer) · T10 on `task/T10-characters`: shared cutout rig, palette shader, 7 poses, 4 expressions, two characters, seated/lying/held/tap behaviour, 22 tests; the bedroom now seeds both kids. Previews in `.agents/previews/T10/`. Not merged (Codex integrates).
 - 2026-12-09 · Codex · Verified T10 upgrades pre-character bedroom saves by adding exactly two unseen seeds while preserving placements, payloads and character identity.
+- 2026-12-10 · Claude (implementer) · Character management feasibility note recorded as PROPOSED in `.agents/tasks/character-management-feasibility.md`. Read-only; no code, no scope change.
