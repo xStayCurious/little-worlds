@@ -53,3 +53,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-09 · Claude (implementer) · T10 on `task/T10-characters`: shared cutout rig, palette shader, 7 poses, 4 expressions, two characters, seated/lying/held/tap behaviour, 22 tests; the bedroom now seeds both kids. Previews in `.agents/previews/T10/`. Not merged (Codex integrates).
 - 2026-12-09 · Codex · Verified T10 upgrades pre-character bedroom saves by adding exactly two unseen seeds while preserving placements, payloads and character identity.
 - 2026-12-10 · Codex · Integrated PR #17 garden and map art with T16. Device checks for the navigation update remain pending.
+- 2026-12-10 · Claude (implementer) · CLAIM gardening art and content, garden and bedroom enrichment in `~/Projects/lw-wt/gardening` on `task/gardening-assets` (see `.agents/tasks/gardening-content.md`). No gardening contract is published yet; gameplay defs wait for it.
