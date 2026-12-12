@@ -48,13 +48,13 @@ def planter_box():
 
 def bird_bath(on):
     w, h = 190, 300   # pivot (95, 294.5); basin rim outer top edge at y=96.5 -> not a surface, decor + toggle
-    b = []
-    if on:   # fountain: three soft arcs of water
-        b += [path("M95 96 q-4 -52 -34 -62", "none", 9, "#BFE3F7"), path("M95 96 q4 -60 0 -78", "none", 9, "#BFE3F7"),
-              path("M95 96 q4 -52 34 -62", "none", 9, "#BFE3F7"), circ(61, 36, 6, "#E3F3FC", 0), circ(95, 16, 6, "#E3F3FC", 0), circ(129, 36, 6, "#E3F3FC", 0)]
-    b += [path("M30 292 L160 292 Q150 250 118 236 L72 236 Q40 250 30 292 Z", STONE), rect(78, 150, 34, 96, "#EDE1CE", 10),
-          path("M10 100 Q10 150 95 154 Q180 150 180 100 Z", STONE), ell(95, 100, 85, 16, "#EDE1CE"),
-          ell(95, 102, 70, 10, "#8FCDF0", 3), hl(40, 106, 60, 5, 0.6), hl(48, 262, 50, 5, 0.5)]
+    # Moving water is drawn at runtime by FountainWater (C13); the on texture only brightens and ripples the basin.
+    b = [path("M30 292 L160 292 Q150 250 118 236 L72 236 Q40 250 30 292 Z", STONE), rect(78, 150, 34, 96, "#EDE1CE", 10),
+         path("M10 100 Q10 150 95 154 Q180 150 180 100 Z", STONE), ell(95, 100, 85, 16, "#EDE1CE"),
+         ell(95, 102, 70, 10, "#A8DAF5" if on else "#8FCDF0", 3)]
+    if on:
+        b += [ell(95, 102, 44, 6, "none", 2.5, "#E3F3FC"), ell(95, 102, 20, 3, "none", 2.5, "#FFFFFF")]
+    b += [hl(40, 106, 60, 5, 0.6), hl(48, 262, 50, 5, 0.5)]
     S.put("furniture", "bird_bath_" + ("on" if on else "off"), w, h, 95, 294.5, "\n".join(b))
 
 
@@ -111,6 +111,17 @@ def wheelbarrow():
          path("M50 70 L220 70", "none", 4, "#F0B93A"), hl(56, 62, 90, 5, 0.7),
          path("M120 112 L160 148 M170 112 L186 148", "none", 7, WOOD_D), circ(92, 134, 28, "#5B3B2E", 4), circ(92, 134, 12, STONE, 3)]
     S.put("toys", "wheelbarrow", w, h, 150, 164.5, "\n".join(b))
+
+
+def apple():
+    w, h = 72, 72     # pivot (36, 66); also drawn at 56 x 56 on the tree branches (C13)
+    b = [path("M36 25 C26 15 9 20 9 40 C9 55 20 63.5 29 63.5 C32 63.5 34 62 36 62 C38 62 40 63.5 43 63.5 "
+              "C52 63.5 63 55 63 40 C63 20 46 15 36 25 Z", CORAL),
+         path("M50 30 C58 36 58 50 50 57 C55 49 55 38 50 30 Z", "#D9604F", 0),
+         path("M36 26 Q36 16 40 9", "none", 5, WOOD_D),
+         path("M40 15 C44 6 55 6 59 10 C55 17 45 19 40 15 Z", LEAF, 3.5), path("M42 14 Q50 11 56 11", "none", 2, LEAF_D),
+         hl(18, 33, 12, 6, 0.7), circ(21, 45, 2.5, "#FFFFFF", 0, op=0.5)]
+    S.put("toys", "apple", w, h, 36, 66, "\n".join(b))
 
 
 def pet_bowl(name, fill, content):
@@ -245,7 +256,7 @@ if __name__ == "__main__":
         seed_packet(c); harvest(c)
     plot_art()
     bench(); picnic_table(); planter_box(); bird_bath(False); bird_bath(True); lantern(False); lantern(True)
-    watering_can(); bucket(); ball(); flower_pot("pot_red", CORAL, SUN); flower_pot("pot_yellow", SUN, CORAL); gnome(); wheelbarrow()
+    watering_can(); bucket(); ball(); flower_pot("pot_red", CORAL, SUN); flower_pot("pot_yellow", SUN, CORAL); gnome(); wheelbarrow(); apple()
     pet_bowl("bowl_food", CORAL, "#C98B5B"); pet_bowl("bowl_water", SKY, "#8FCDF0")
     sunflowers()
     import gen_room; gen_room.build(S.geo)

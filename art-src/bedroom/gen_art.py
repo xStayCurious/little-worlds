@@ -192,13 +192,22 @@ def toy_ball():
     write("toys", "toy_ball", w, h, 48, 90.5, "\n".join(b))
 
 
-def toy_car():
-    w, h = 170, 100  # pivot (85, 92); wheels touch the bottom
-    b = [rect(8, 40, 154, 38, MINT, 16), path("M44 40 q10 -30 40 -30 q26 0 36 30 z", "#8FD6B4", 5),
-         path("M56 40 q6 -20 26 -20 l0 20 z", SKY, 4), path("M90 40 l0 -20 q18 0 26 20 z", SKY, 4),
-         circ(48, 76, 14, COCOA, 0), circ(48, 76, 6, SUN, 0), circ(122, 76, 14, COCOA, 0), circ(122, 76, 6, SUN, 0),
-         hl(22, 48, 50, 5, 0.6)]
-    write("toys", "toy_car", w, h, 85, 90, "\n".join(b))
+def toy_car(on: bool):
+    # Both states share one canvas and pivot (C13): the lit car turns on its headlight, tail light and a warm cabin.
+    w, h = 170, 100  # pivot (85, 90); wheels touch the bottom
+    glass = "#FFE7A3" if on else SKY
+    b = []
+    if on:
+        b += ['<circle cx="154" cy="54" r="14" fill="#FFD15C" fill-opacity="0.3"/>',
+              '<circle cx="17" cy="56" r="10" fill="#F27C6B" fill-opacity="0.25"/>']
+    b += [rect(8, 40, 154, 38, MINT, 16), path("M44 40 q10 -30 40 -30 q26 0 36 30 z", "#8FD6B4", 5),
+          path("M56 40 q6 -20 26 -20 l0 20 z", glass, 4), path("M90 40 l0 -20 q18 0 26 20 z", glass, 4),
+          rect(144, 48, 12, 12, SUN if on else CREAM, 6, 3), rect(12, 50, 10, 12, CORAL if on else "#F5B3A8", 5, 3),
+          circ(48, 76, 14, COCOA, 0), circ(48, 76, 6, SUN, 0), circ(122, 76, 14, COCOA, 0), circ(122, 76, 6, SUN, 0),
+          hl(22, 48, 50, 5, 0.6)]
+    if on:
+        b += [circ(148, 52, 2.5, "#FFFFFF", 0), hl(62, 26, 12, 4, 0.8), hl(96, 26, 10, 4, 0.8)]
+    write("toys", "toy_car_on" if on else "toy_car", w, h, 85, 90, "\n".join(b))
 
 
 def duck():
@@ -232,7 +241,7 @@ def stacking_rings():
 
 if __name__ == "__main__":
     bed(); wardrobe(); toy_box(); shelf(); lamp(False); lamp(True); curtains(False); curtains(True)
-    craft_table(); teddy(); book(); blocks(); toy_ball(); toy_car(); duck(); toy_train(); stacking_rings()
+    craft_table(); teddy(); book(); blocks(); toy_ball(); toy_car(False); toy_car(True); duck(); toy_train(); stacking_rings()
     import gen_room; gen_room.build(PIVOTS)
     with open(os.path.join(os.path.dirname(__file__), "geometry.json"), "w") as f:
         json.dump(PIVOTS, f, indent=1, sort_keys=True)

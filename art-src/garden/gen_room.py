@@ -78,13 +78,24 @@ def fence(bd):
 
 
 def trees(bd):
+    # Apples are runtime entities (C13), so canopies carry no painted fruit. The trunk scales with the canopy and tucks
+    # well inside it, so the small trees no longer show a gap or a flat trunk top under their leaves.
     def tree(name, x, scale, top):
-        trunk = [path(f"M{x-40} 930 Q{x-20} 780 {x-50} {top+330} L{x+50} {top+330} Q{x+30} 790 {x+60} 930 Z", WOOD, 5),
-                 path(f"M{x} 930 Q{x+12} 780 {x} {top+380}", "none", 3, WOOD_D)]
+        s, foot = scale, 930
+        join = top + 300 * s
+        mid = foot - (foot - join) * 0.55
+        n = lambda v: round(v, 1)
+        trunk = [ell(x, foot + 4, n(96 * s), 9, GRASS_D, 0, op=0.9),
+                 path(f"M{n(x-74*s)} {foot} C{n(x-40*s)} {foot-8} {n(x-30*s)} {n(foot-60*s)} {n(x-32*s)} {n(mid)} "
+                      f"L{n(x-46*s)} {n(join)} L{n(x+46*s)} {n(join)} L{n(x+34*s)} {n(mid)} "
+                      f"C{n(x+32*s)} {n(foot-60*s)} {n(x+42*s)} {foot-8} {n(x+76*s)} {foot} Z", WOOD, 5),
+                 path(f"M{n(x+4*s)} {foot-6} Q{n(x+16*s)} {n(foot-90*s)} {n(x+6*s)} {n(join+60*s)}", "none", 3, WOOD_D),
+                 path(f"M{n(x-40*s)} {foot-4} q{n(14*s)} {n(-6*s)} {n(22*s)} {n(-22*s)} M{n(x+44*s)} {foot-4} q{n(-14*s)} {n(-6*s)} {n(-22*s)} {n(-22*s)}",
+                      "none", 3, WOOD_D),
+                 ell(n(x - 14 * s), n(mid + 30 * s), n(8 * s), n(12 * s), WOOD_D, 3)]
         canopy = [circ(x + dx * scale, top + dy * scale, r * scale, LEAF, 5) for dx, dy, r in ((-150, 160, 150), (40, 80, 190), (190, 180, 170), (20, 270, 150))]
         light = [circ(x + dx * scale, top + dy * scale, r * scale, "#9ADAB0", 0) for dx, dy, r in ((-100, 120, 24), (70, 50, 28), (210, 140, 22), (30, 250, 18))]
-        fruit = [circ(x + dx * scale, top + dy * scale, 15, CORAL, 3) for dx, dy in ((-60, 230), (120, 170), (-150, 120))]
-        return trunk + canopy + light + fruit
+        return trunk + canopy + light
     bd.decor("tree_big", 5620, 60, 740, 890, tree("big", 5980, 1.0, 200))
     bd.decor("tree_small", 1680, 260, 540, 690, tree("small", 1930, 0.7, 380))
     bd.panels.append({"file": "garden_tree_small", "x": 7120, "y": 260, "w": 540, "h": 690, "tw": 540, "th": 690})
