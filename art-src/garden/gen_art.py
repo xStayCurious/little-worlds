@@ -107,10 +107,15 @@ def gnome():
 
 def wheelbarrow():
     w, h = 290, 170   # pivot (145, 164.5); container
-    b = [path("M200 60 L270 40 L276 52 L210 80", WOOD_D, 5), path("M40 56 L228 56 L204 112 L68 112 Z", SUN), path("M40 56 L228 56", "none", 8, "#F0B93A"),
-         path("M50 70 L220 70", "none", 4, "#F0B93A"), hl(56, 62, 90, 5, 0.7),
-         path("M120 112 L160 148 M170 112 L186 148", "none", 7, WOOD_D), circ(92, 134, 28, "#5B3B2E", 4), circ(92, 134, 12, STONE, 3)]
+    # T28: the open tub shows a darker back wall above the rim, and the tub face is also written alone as
+    # wheelbarrow_front.svg (same canvas and pivot). Draw: wheelbarrow, previews centred on the rim (C13 y = -107), front.
+    back = [path("M46 56 Q60 40 134 40 Q208 40 222 56 Z", "#E0A63A", 4)]
+    front = [path("M40 56 L228 56 L204 112 L68 112 Z", SUN), path("M40 56 L228 56", "none", 8, "#F0B93A"),
+             path("M50 70 L220 70", "none", 4, "#F0B93A"), hl(56, 62, 90, 5, 0.7)]
+    b = [path("M200 60 L270 40 L276 52 L210 80", WOOD_D, 5)] + back + front + \
+        [path("M120 112 L160 148 M170 112 L186 148", "none", 7, WOOD_D), circ(92, 134, 28, "#5B3B2E", 4), circ(92, 134, 12, STONE, 3)]
     S.put("toys", "wheelbarrow", w, h, 150, 164.5, "\n".join(b))
+    S.put("toys", "wheelbarrow_front", w, h, 150, 164.5, "\n".join(front))
 
 
 def apple():

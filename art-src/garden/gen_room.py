@@ -93,9 +93,25 @@ def trees(bd):
                  path(f"M{n(x-40*s)} {foot-4} q{n(14*s)} {n(-6*s)} {n(22*s)} {n(-22*s)} M{n(x+44*s)} {foot-4} q{n(-14*s)} {n(-6*s)} {n(-22*s)} {n(-22*s)}",
                       "none", 3, WOOD_D),
                  ell(n(x - 14 * s), n(mid + 30 * s), n(8 * s), n(12 * s), WOOD_D, 3)]
-        canopy = [circ(x + dx * scale, top + dy * scale, r * scale, LEAF, 5) for dx, dy, r in ((-150, 160, 150), (40, 80, 190), (190, 180, 170), (20, 270, 150))]
-        light = [circ(x + dx * scale, top + dy * scale, r * scale, "#9ADAB0", 0) for dx, dy, r in ((-100, 120, 24), (70, 50, 28), (210, 140, 22), (30, 250, 18))]
-        return trunk + canopy + light
+        # T28 refinement: a short trunk that forks into two limbs under a broad, scalloped dome reads as an orchard
+        # apple tree rather than a generic round tree. The four original lobes keep the composition and fruit spots.
+        limbs = [path(f"M{n(x-30*s)} {n(join+70*s)} Q{n(x-60*s)} {n(top+330*s)} {n(x-128*s)} {n(top+290*s)} "
+                      f"L{n(x-112*s)} {n(top+268*s)} Q{n(x-40*s)} {n(top+300*s)} {n(x-6*s)} {n(join+20*s)} Z", WOOD, 5),
+                 path(f"M{n(x+24*s)} {n(join+70*s)} Q{n(x+70*s)} {n(top+330*s)} {n(x+136*s)} {n(top+282*s)} "
+                      f"L{n(x+122*s)} {n(top+262*s)} Q{n(x+50*s)} {n(top+300*s)} {n(x+6*s)} {n(join+20*s)} Z", WOOD, 5)]
+        lobes = ((-80, 10, 95), (150, 0, 105), (-215, 95, 85), (285, 110, 90), (40, 80, 190), (-150, 160, 150), (190, 180, 170),
+                 (-250, 230, 80), (300, 240, 70), (-120, 310, 95), (200, 320, 95), (20, 270, 150))
+        at = lambda dx, dy: (n(x + dx * s), n(top + dy * s))
+        outline = [circ(*at(dx, dy), n(r * s), COCOA, 10) for dx, dy, r in lobes]           # silhouette only, no inner arcs
+        shade = [circ(*at(dx, dy), n(r * s), LEAF_D, 0) for dx, dy, r in lobes]
+        body = [circ(*at(dx - 0.1 * r, dy - 0.12 * r), n(r * 0.86 * s), LEAF, 0) for dx, dy, r in lobes]
+        light = [circ(*at(dx, dy), n(r * s), "#9ADAB0", 0) for dx, dy, r in ((-100, 120, 24), (70, 50, 28), (210, 140, 22), (30, 250, 18),
+                                                                             (-70, -30, 16), (160, -40, 18))]
+        leaf = lambda lx, ly, a: (f'<path transform="translate({lx},{ly}) rotate({a}) scale({n(max(s, 0.8))})" '
+                                  f'd="M0 0 q6 -11 16 -9 q-3 10 -16 9 Z" fill="{LEAF_D}"/>')
+        leaves = [leaf(*at(dx, dy), a) for dx, dy, a in ((-190, 60, -30), (-20, 40, 20), (110, 110, -10), (240, 70, 30), (-210, 190, 10),
+                                                         (60, 200, -40), (250, 200, 15), (-60, 330, -20), (140, 290, 40), (-130, -10, 25))]
+        return trunk + limbs + outline + shade + body + light + leaves
     bd.decor("tree_big", 5620, 60, 740, 890, tree("big", 5980, 1.0, 200))
     bd.decor("tree_small", 1680, 260, 540, 690, tree("small", 1930, 0.7, 380))
     bd.panels.append({"file": "garden_tree_small", "x": 7120, "y": 260, "w": 540, "h": 690, "tw": 540, "th": 690})
@@ -173,8 +189,11 @@ def nature(bd):
     bd.decor("mushrooms", 6660, 970, 160, 80, mush)
     fly = []
     for x, y, c in ((4300, 640, CORAL), (3000, 740, LAV), (6200, 600, SUN)):
-        fly.append(f'<g transform="translate({x},{y})">' + path("M0 0 q-34 -40 -40 -4 q4 30 40 4 Z", c, 3.5) + path("M0 0 q34 -40 40 -4 q-4 30 -40 4 Z", c, 3.5) +
-                   rect(-3, -10, 6, 26, COCOA, 3, 0) + path("M-2 -10 q-8 -14 -14 -14 M2 -10 q8 -14 14 -14", "none", 3) + "</g>")
+        # ButterflyPanel folds each wing half towards the body; antennae stay within the unscaled body strip (|x| <= 9).
+        fly.append(f'<g transform="translate({x},{y})">' + path("M0 4 q-26 2 -26 22 q16 6 26 -18 Z", c, 3.5) + path("M0 4 q26 2 26 22 q-16 6 -26 -18 Z", c, 3.5) +
+                   path("M0 0 q-34 -40 -40 -4 q4 30 40 4 Z", c, 3.5) + path("M0 0 q34 -40 40 -4 q-4 30 -40 4 Z", c, 3.5) +
+                   circ(-24, -8, 5, CREAM, 0) + circ(24, -8, 5, CREAM, 0) +
+                   rect(-3, -10, 6, 30, COCOA, 3, 0) + path("M-2 -10 q-2 -10 -8 -14 M2 -10 q2 -10 8 -14", "none", 3) + "</g>")
     for i, (x, y) in enumerate(((4300, 640), (3000, 740), (6200, 600))):
         bd.decor("butterfly_%d" % i, x - 60, y - 50, 120, 90, [fly[i]])
 
