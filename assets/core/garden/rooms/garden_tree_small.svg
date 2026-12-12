@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="690" viewBox="1680 260 540 690">
-<g><path d="M1890 930 Q1910 780 1880 710 L1980 710 Q1960 790 1990 930 Z" fill="#C98B5B" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1930 930 Q1942 780 1930 760" fill="none" stroke="#B87A4B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g><ellipse cx="1930" cy="934" rx="67.2" ry="9" fill="#A6D88F" fill-opacity="0.9"/>
+<path d="M1878.2 930 C1902.0 922 1909.0 888.0 1907.6 743.0 L1897.8 590.0 L1962.2 590.0 L1953.8 743.0 C1952.4 888.0 1959.4 922 1983.2 930 Z" fill="#C98B5B" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1932.8 924 Q1941.2 867.0 1934.2 632.0" fill="none" stroke="#B87A4B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1902.0 926 q9.8 -4.2 15.4 -15.4 M1960.8 926 q-9.8 -4.2 -15.4 -15.4" fill="none" stroke="#B87A4B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="1920.2" cy="764.0" rx="5.6" ry="8.4" fill="#B87A4B" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1825.0" cy="492.0" r="105.0" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1958.0" cy="436.0" r="133.0" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="2063.0" cy="506.0" r="118.99999999999999" fill="#6FBF8E" stroke="#5B3B2E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -8,8 +11,5 @@
 <circle cx="1860.0" cy="464.0" r="16.799999999999997" fill="#9ADAB0"/>
 <circle cx="1979.0" cy="415.0" r="19.599999999999998" fill="#9ADAB0"/>
 <circle cx="2077.0" cy="478.0" r="15.399999999999999" fill="#9ADAB0"/>
-<circle cx="1951.0" cy="555.0" r="12.6" fill="#9ADAB0"/>
-<circle cx="1888.0" cy="541.0" r="15" fill="#F27C6B" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="2014.0" cy="499.0" r="15" fill="#F27C6B" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1825.0" cy="464.0" r="15" fill="#F27C6B" stroke="#5B3B2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<circle cx="1951.0" cy="555.0" r="12.6" fill="#9ADAB0"/></g>
 </svg>
