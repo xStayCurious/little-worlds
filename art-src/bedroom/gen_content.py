@@ -81,9 +81,9 @@ def build_set():
 
     drag = lambda: d.add("draggable_cap")
     surf = lambda *seg: d.add("surface_cap", segments="PackedVector2Array(%s)" % ", ".join(num(v) for v in seg))
-    stateful = lambda a, b: d.add("stateful_cap", states=arr(d, "state_spec", [
-        d.add("state_spec", id='&"%s"' % a[0], texture=d.tex("furniture", a[1])),
-        d.add("state_spec", id='&"%s"' % b[0], texture=d.tex("furniture", b[1]))]))
+    stateful = lambda a, b, cat="furniture": d.add("stateful_cap", states=arr(d, "state_spec", [
+        d.add("state_spec", id='&"%s"' % a[0], texture=d.tex(cat, a[1])),
+        d.add("state_spec", id='&"%s"' % b[0], texture=d.tex(cat, b[1]))]))
     container = lambda cap, tag: d.add("container_cap", capacity=str(cap), accepts_tags='PackedStringArray("%s")' % tag, peek_columns="4")
     anchors = lambda *specs: d.add("anchor_cap", anchors=arr(d, "anchor_spec", [
         d.add("anchor_spec", id='&"%s"' % i, pos=vec(p), pose='&"%s"' % pose) for i, p, pose in specs]))
@@ -104,7 +104,7 @@ def build_set():
     item("book", "book", "toys", "book", ["toy"], "paper", [drag()])
     item("blocks", "blocks", "toys", "blocks", ["toy"], "wood", [drag()])
     item("toy_ball", "beach_ball", "toys", "toy_ball", ["toy"], "plastic", [drag()])
-    item("toy_car", "toy_car", "toys", "toy_car", ["toy"], "plastic", [drag()])
+    item("toy_car", "toy_car", "toys", "toy_car", ["toy"], "plastic", [drag(), stateful(("off", "toy_car"), ("on", "toy_car_on"), "toys")])
     item("duck", "rubber_duck", "toys", "duck", ["toy"], "plastic", [drag()])
     # T23: two tactile additions, silent, no physics
     item("toy_train", "toy_train", "toys", "toy_train", ["toy"], "plastic", [drag()])

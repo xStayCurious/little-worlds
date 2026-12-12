@@ -1,6 +1,8 @@
 class_name WorldNavigator
 extends Node
 
+signal previews_cancelled
+
 const TAP_SLOP: float = 32.0
 
 class Press:
@@ -132,5 +134,6 @@ func _action_at(screen: Vector2) -> Press:
 
 func _cancel_previews() -> void:
 	drag.cancel_all()
+	previews_cancelled.emit()
 	for press: Press in _presses.values():
 		press.canceled = true

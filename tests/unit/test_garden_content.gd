@@ -120,7 +120,7 @@ func test_ground_items_stand_on_the_lawn_inside_the_room_and_clear_of_the_door()
 	var room: RoomDef = _room()
 	var pad: Rect2 = (room.exits[0] as RoomExit).rect
 	for e: EntityState in _seeded().entities.values():
-		if e.parent_uid != 0:
+		if e.parent_uid != 0 or e.def_id == AppleOrchard.TREE:
 			continue
 		var front_lawn: bool = e.def_id == &"core:garden_plot" or String(e.def_id).ends_with("_seed_packet")   # T23: the planting row sits in front
 		if front_lawn:

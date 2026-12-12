@@ -1,6 +1,13 @@
 # Handoff
 
-## Current · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
+## Current · Dev 0.0.5 (A Living World)
+
+- Owner approved both expanded rooms after playing Dev 0.0.4 on Android. Individual device checks remain unconfirmed.
+- T28 art landed in PR #27 at `d41ec33`. Claude has exclusive ownership of T28 and its existing worktree. C13 defines the interface. The previous work and handback requirements are in the T28 task record.
+- T27 runtime and QA are checkpointed on `task/T27-living-world-integration`. Strict recovered QA and the full combined gate passed with 458 tests and zero asset findings. The portrait interruption defect is fixed. The legacy pre-migration backup survives repeated saves.
+- Local candidate `build/little-worlds-v0.0.5-dev.apk` is version 0.0.5, code 5, with the 0.0.4 Dev certificate and no permissions. No Android device is attached. Final integration, exact-head CI and export from the integrated commit await T28 handback.
+
+## Previous · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
 
 - **Milestone:** character tray and appearance editor, eye-enlargement fix, both rooms 7680 x 1440 with safe migration. Requirements: `.agents/tasks/dev-0.0.4-decisions.md`; task records T24–T26.
 - **State:** T24 (#23), T26 (#24) and T25 (#25) merged; main `beb2eb6`. Dev APK `build/little-worlds-v0.0.4-dev.apk` (local, not committed): package `com.xstaycurious.littleworlds.dev`, 0.0.4 code 4, no permissions, signing certificate identical to the v0.0.3 APK. Delivered for owner playtest.

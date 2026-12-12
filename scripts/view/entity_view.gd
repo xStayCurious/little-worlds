@@ -23,6 +23,11 @@ var _lifted: bool = false
 var _tween: Tween
 
 
+func _exit_tree() -> void:
+	_kill_tween()
+	scale = _base_scale()
+
+
 func entity() -> EntityState:
 	return commands.state.get_entity(uid) if commands != null else null
 

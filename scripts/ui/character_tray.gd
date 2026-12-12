@@ -47,6 +47,8 @@ func _ready() -> void:
 	rng.randomize()
 	_commands = room.commands
 	_commands.event.connect(_on_event)
+	if navigator != null:
+		navigator.previews_cancelled.connect(_clear_gestures)
 	CharacterSlots.ensure(_commands)
 	menu = AppearanceMenu.new()
 	menu.commands = _commands
@@ -113,8 +115,15 @@ func _notification(what: int) -> void:
 		elif tray_open:
 			set_open(false)
 	elif what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-		_presses.clear()
-		_cancel_ghost()
+		_clear_gestures()
+
+
+func _clear_gestures() -> void:
+	_presses.clear()
+	_ghost_finger = -1
+	_stop_home()
+	_ghost_uid = 0
+	queue_redraw()
 
 
 func _hidden() -> bool:
@@ -284,6 +293,8 @@ func _stop_home() -> void:
 
 
 func _on_event(e: WorldEvent) -> void:
+	if e.kind == WorldEvent.Kind.RESET or (e.kind == WorldEvent.Kind.ROOM_CHANGED and e.uid == 0):
+		_clear_gestures()
 	match e.kind:
 		WorldEvent.Kind.ROOM_CHANGED, WorldEvent.Kind.RESET, WorldEvent.Kind.SPAWNED:
 			CharacterSlots.ensure(_commands)
