@@ -8,8 +8,8 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-02 | Multi-finger simultaneous drags (up to 5) | Touch | 1 | T08 | done |
 | F-03 | Dropped items fall onto the highest surface or the floor | Touch | 1 | T08 | done |
 | F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | done |
-| F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | done (Dev 0.0.5 adds fountain and headlights) |
-| F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | partial (wheelbarrow previews and tap retrieval in Dev 0.0.5) |
+| F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | done (Dev 0.0.5 adds animated fountain, headlights and duck feedback) |
+| F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | partial (Dev 0.0.5 layers wheelbarrow previews and supports tap retrieval) |
 | F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | done |
 | F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | done |
 | F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | done |

@@ -32,9 +32,8 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T24 | Eye enlargement fix and rig appearance API | done (device check pending) | Claude (subagent) | PR #23 |
 | T25 | Character slots, tray, appearance editor, Dev 0.0.4 integration | done (device check pending) | Claude (lead) | PR #25 |
 | T26 | Expanded 7680 px rooms and safe save migration | done (device check pending) | Claude (subagent) | PR #24 |
-
-| T27 | A Living World runtime, Dev 0.0.4 QA and delivery | in-progress (candidate verified) | Codex (lead) | task/T27-living-world-integration |
-| T28 | A Living World art and visual effects | in-progress | Claude | task/T28-living-art |
+| T27 | A Living World runtime, Dev 0.0.4 QA and delivery | done (Android playtest pending) | Codex (lead) | task/T27-living-world-integration |
+| T28 | A Living World art and visual effects | done (merged) | Claude | PRs #27 and #28 |
 
 ## Log (append-only, newest last)
 
@@ -70,3 +69,4 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-10 · Claude (lead) · Dev 0.0.4 integrated at beb2eb6; signed Dev APK 0.0.4 (code 4) built from the main checkout with the v0.0.3 certificate; owner device playtest pending.
 - 2026-12-12 · Owner and Codex · Authorized Dev 0.0.5. The owner played 0.0.4 on Android and approved both expanded room dimensions. Other device checks remain unconfirmed.
 - 2026-12-12 · Codex · T28 first delivery merged as PR #27. The owner returned exclusive T28 ownership to Claude. T27 continues in a separate worktree with the prior drafts preserved and final integration pending formal handback.
+- 2026-12-12 · Codex · Integrated Claude’s final T28 refinements (PR #28), completed the wheelbarrow front layer and duck rebound, and verified T27 with strict QA and a fresh and legacy main-scene smoke. Android playtest is pending.

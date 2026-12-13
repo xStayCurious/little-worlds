@@ -2,10 +2,10 @@
 
 ## Current · Dev 0.0.5 (A Living World)
 
-- Owner approved both expanded rooms after playing Dev 0.0.4 on Android. Individual device checks remain unconfirmed.
-- T28 art landed in PR #27 at `d41ec33`. Claude has exclusive ownership of T28 and its existing worktree. C13 defines the interface. The previous work and handback requirements are in the T28 task record.
-- T27 runtime and QA are checkpointed on `task/T27-living-world-integration`. Strict recovered QA and the full combined gate passed with 458 tests and zero asset findings. The portrait interruption defect is fixed. The legacy pre-migration backup survives repeated saves.
-- Local candidate `build/little-worlds-v0.0.5-dev.apk` is version 0.0.5, code 5, with the 0.0.4 Dev certificate and no permissions. No Android device is attached. Final integration, exact-head CI and export from the integrated commit await T28 handback.
+- T28 art and refinements are integrated through PRs #27 and #28. T27 adds persistent apple picking and replenishment, animated water and butterflies, layered wheelbarrow previews with tap retrieval, a rubber duck squeeze and persistent car headlights. Both rooms retain their approved layouts and dimensions.
+- Recovered Dev 0.0.4 QA confirmed and fixed the portrait release after travel. The duplicate-parent startup path had already been removed in integrated 0.0.4. Fresh and legacy-save startup are clean. The strict combined tests cover the expanded-room remap, original character UIDs and looks, repeated saves and exact retention of the pre-migration backup.
+- The release checks and Android Dev signing verification are recorded in the T27 task record and integration PR. The local artifact is `build/little-worlds-v0.0.5-dev.apk`, package `com.xstaycurious.littleworlds.dev`, version 0.0.5, code 5.
+- Android device playtest remains pending. Install over 0.0.4, check the saved rooms and characters, then exercise the garden and bedroom interactions across travel and relaunch. Stop at this milestone.
 
 ## Previous · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
 

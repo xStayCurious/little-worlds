@@ -93,6 +93,9 @@ func test_runtime_fountain_and_toys_keep_bounded_effects_and_saved_states() -> v
 	if water == null:
 		return
 	var water_children: int = water.get_child_count()
+	assert_true(water.is_running())
+	await host.get_tree().create_timer(0.3).timeout
+	assert_true(water.active_drop_count() > 0, "running water emits droplets without a tap")
 	var fountain_touch: Vector2 = fountain.pos - Vector2(0, 138)
 	for _index: int in 9:
 		_tap(fountain_touch)
@@ -115,8 +118,24 @@ func test_runtime_fountain_and_toys_keep_bounded_effects_and_saved_states() -> v
 	for _index: int in 12:
 		_tap(duck_location)
 	assert_true(duck_view.is_squashing())
-	assert_true(duck_view.scale.x > 1.1)
+	assert_eq(duck_view.scale, Vector2.ONE, "the squeeze starts from the settled pose")
+	var squeeze: Tween = duck_view.get("_tween") as Tween
+	squeeze.custom_step(0.03)
+	assert_true(duck_view.scale.x > 1.1 and duck_view.scale.x < 1.24, "the duck compresses over time")
+	var mid_squeeze: Vector2 = duck_view.scale
+	_tap(duck_location)
+	assert_false(squeeze.is_valid(), "a tap replaces the previous reaction")
+	assert_eq(duck_view.scale, mid_squeeze, "a repeated tap continues from the current pose")
+	squeeze = duck_view.get("_tween") as Tween
+	squeeze.custom_step(0.06)
+	assert_true(duck_view.scale.is_equal_approx(Vector2(1.24, 0.88)), "the squeeze peaks around 60 ms")
+	squeeze.custom_step(0.05)
+	assert_true(duck_view.scale.x < 1.0, "the elastic rebound overshoots the baseline")
+	squeeze.custom_step(0.31)
+	assert_eq(duck_view.scale, Vector2.ONE, "the rebound finishes at baseline")
 	assert_eq(_room.commands.state.fingerprint(), before_duck)
+	_tap(duck_location)
+	(duck_view.get("_tween") as Tween).custom_step(0.04)
 	_drag(duck_location, Vector2(1830, 1010))
 	await host.get_tree().create_timer(0.5).timeout
 	assert_eq(duck_view.scale, Vector2.ONE, "lifting and landing restore the original proportions")

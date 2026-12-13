@@ -21,7 +21,7 @@ Bring the QA commit into a disposable checkout of the integration candidate. Run
 
 ## Retest on integrated Dev 0.0.4 and the Dev 0.0.5 candidate
 
-- On `892470e`, strict QA reproduced the portrait release after map travel mutating Juniper's attachment. The fix clears pending tray presses and previews when navigation starts, and on active-room changes or resets. The regression passes with Juniper retaining her original UID and seat.
-- A clean normal main-scene launch produced no duplicate-parent error. The intermediate second add was already gone from integrated main.
-- Strict combined QA passes all five tests. It covers real expanded-room coordinate remapping, original character UIDs and looks, cancelled and rejected portrait gestures, reopening after repeated saves, and byte-for-byte retention of `world.pre-migration-s1.json`.
+- **Portrait interrupted by map travel — fixed.** On `892470e`, strict QA reproduced the portrait release after map travel mutating Juniper's attachment. The fix clears pending tray presses and previews when navigation starts, and on active-room changes or resets. The regression passes with Juniper retaining her original UID and seat.
+- **Duplicate-parent startup — already resolved on integrated 0.0.4.** Fresh and legacy-save normal-main launches on the final combined candidate produced no engine diagnostics. The intermediate second add was already gone from integrated main.
+- **Combined migration and save QA — passed.** All five strict cases ran without skips. It covers real expanded-room coordinate remapping, original character UIDs and looks, cancelled and rejected portrait gestures, reopening after repeated saves, and byte-for-byte retention of `world.pre-migration-s1.json`.
 - The owner approved the expanded bedroom and garden after playing Dev 0.0.4 on Android. Individual Android QA criteria are still unverified.

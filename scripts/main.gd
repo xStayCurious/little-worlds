@@ -74,7 +74,7 @@ func _tap_duck(uid: int) -> bool:
 	var view: EntityView = _room.view_for(uid)
 	if view == null or view.def().id != &"core:rubber_duck":
 		return false
-	view.play_squash(0.24)
+	view.play_rubber_squeeze()
 	return true
 
 
