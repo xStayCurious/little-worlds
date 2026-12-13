@@ -112,6 +112,8 @@ def build_set():
     item("wheelbarrow", "toys", ["toy"], "metal", [drag(True), container(6)])
     item("bowl_food", "toys", ["toy", "pet"], "plastic", [drag()])
     item("bowl_water", "toys", ["toy", "pet"], "plastic", [drag()])
+    item("apple", "toys", ["toy", "produce"], "soft", [drag()])
+    item("apple_tree", "rooms", ["plant"], "wood", [], tex="garden_tree_big")
     return d.render("def_set", {"items": arr(d, "item_def", items), "rooms": arr(d, "room_def", [d.res("Resource", "res://content/core/rooms/garden.tres")])})
 
 
@@ -174,6 +176,8 @@ def build_room():
     seed("watering_can", "watering_can", (-100, -233), "picnic_table", "surface")
     seed("garden_ball", "garden_ball", (80, -233), "picnic_table", "surface")
     for sid in ("bucket", "wheelbarrow", "bowl_food", "bowl_water", "plot_a", "plot_b", "plot_c", "carrot_packet", "tomato_packet", "sunflower_packet"):
+        top(sid)
+    for sid in ("apple_tree_big", "apple_tree_small", "apple_tree_far"):
         top(sid)
     panels = [d.add("room_panel", texture=d.tex("rooms", p["file"]), rect="Rect2(%d, %d, %d, %d)" % (p["x"], p["y"], p["w"], p["h"])) for p in PANELS]
     # The way home (CONTRACTS C10): the door pad at the left; arrive frames the bedroom's far right.

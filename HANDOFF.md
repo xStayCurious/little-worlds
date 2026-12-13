@@ -1,6 +1,13 @@
 # Handoff
 
-## Current · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
+## Current · Dev 0.0.5 (A Living World)
+
+- T28 art and refinements are integrated through PRs #27 and #28. T27 adds persistent apple picking and replenishment, animated water and butterflies, layered wheelbarrow previews with tap retrieval, a rubber duck squeeze and persistent car headlights. Both rooms retain their approved layouts and dimensions.
+- Recovered Dev 0.0.4 QA confirmed and fixed the portrait release after travel. The duplicate-parent startup path had already been removed in integrated 0.0.4. Fresh and legacy-save startup are clean. The strict combined tests cover the expanded-room remap, original character UIDs and looks, repeated saves and exact retention of the pre-migration backup.
+- The release checks and Android Dev signing verification are recorded in the T27 task record and integration PR. The local artifact is `build/little-worlds-v0.0.5-dev.apk`, package `com.xstaycurious.littleworlds.dev`, version 0.0.5, code 5.
+- Android device playtest remains pending. Install over 0.0.4, check the saved rooms and characters, then exercise the garden and bedroom interactions across travel and relaunch. Stop at this milestone.
+
+## Previous · Dev 0.0.4 (Claude is lead orchestrator while Codex is unavailable)
 
 - **Milestone:** character tray and appearance editor, eye-enlargement fix, both rooms 7680 x 1440 with safe migration. Requirements: `.agents/tasks/dev-0.0.4-decisions.md`; task records T24–T26.
 - **State:** T24 (#23), T26 (#24) and T25 (#25) merged; main `beb2eb6`. Dev APK `build/little-worlds-v0.0.4-dev.apk` (local, not committed): package `com.xstaycurious.littleworlds.dev`, 0.0.4 code 4, no permissions, signing certificate identical to the v0.0.3 APK. Delivered for owner playtest.

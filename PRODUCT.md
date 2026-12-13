@@ -32,6 +32,8 @@ Deliver small, polished APKs. Keep improving the bedroom and garden, and favor i
 - **Bedroom:** building blocks, stuffed animals, art supplies, musical toys, interactive wardrobe, decorative lights, toy train, pillows and blankets, opening drawers, books, toy cars and tracks.
 - **Garden:** planting seeds, growing flowers, watering plants, harvesting vegetables, sandbox play area, butterflies, bird feeders, garden decorations, picnic food, pond and fish.
 
+Dev 0.0.5 deepens play in the existing bedroom and garden. Children can pick and replenish individual apples, see what the wheelbarrow carries and tap to retrieve the latest item. The fountain, butterflies, duck and toy car respond with small visual effects. Keep the expanded rooms and their established style.
+
 ## Non-negotiables (child safety and trust)
 
 - No network access. The Android build declares **no** `INTERNET` permission.

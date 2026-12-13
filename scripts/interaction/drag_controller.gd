@@ -12,6 +12,7 @@ const HIGHLIGHT := Color(1.0, 0.85, 0.45, 0.85)
 
 class Touch:
 	var uid: int
+	var orchard_target: OrchardView.TapTarget
 	var room_start: Vector2
 	var screen: Vector2
 	var distance: float
@@ -47,12 +48,12 @@ func _bind_room() -> void:
 		return
 	_disconnect_room()
 	_commands = room.commands
-	_commands.event.connect(_stop_landings)
+	_commands.event.connect(_on_world_event)
 
 
 func _disconnect_room() -> void:
 	if _commands != null:
-		_commands.event.disconnect(_stop_landings)
+		_commands.event.disconnect(_on_world_event)
 		_commands = null
 
 
@@ -126,6 +127,8 @@ func _press(finger: int, screen: Vector2) -> void:
 	touch.screen = screen
 	touch.room_start = room.screen_to_room(screen)
 	touch.uid = pick(touch.room_start)
+	if touch.uid == 0:
+		touch.orchard_target = room.orchard.target(touch.room_start)
 	_fingers[finger] = touch
 	if touch.uid == 0 and _pan_finger == -1:
 		_pan_finger = finger
@@ -187,9 +190,17 @@ func _release(finger: int, screen: Vector2) -> void:
 		else:
 			drag_cancelled.emit(touch.uid, finger)
 		queue_redraw()
-	elif touch.uid != 0 and touch.distance < _slop() and pick(room.screen_to_room(screen)) == touch.uid:
-		room.dispatch_tap(touch.uid)
-		tapped.emit(touch.uid)
+	elif touch.distance < _slop():
+		var at: Vector2 = room.screen_to_room(screen)
+		if pick(at) != touch.uid:
+			return
+		if touch.uid != 0:
+			room.dispatch_tap(touch.uid)
+			tapped.emit(touch.uid)
+		elif touch.orchard_target != null:
+			var selection: OrchardView.TapTarget = room.orchard.target(at)
+			if selection != null and selection.uid == touch.orchard_target.uid and selection.fruit == touch.orchard_target.fruit:
+				room.orchard.tap(selection)
 
 
 func _animate_landing(view: EntityView, preview_pos: Vector2) -> void:
@@ -208,7 +219,14 @@ func _finish_landing(view: EntityView) -> void:
 	view.play_squash(0.08)
 
 
-func _stop_landings(_event: WorldEvent = null) -> void:
+func _on_world_event(event: WorldEvent) -> void:
+	if event.kind == WorldEvent.Kind.RESET or (event.kind == WorldEvent.Kind.ROOM_CHANGED and event.uid == 0):
+		cancel_all()
+	else:
+		_stop_landings()
+
+
+func _stop_landings() -> void:
 	for tween: Tween in _landings.values():
 		tween.kill()
 	for instance_id: int in _landings:

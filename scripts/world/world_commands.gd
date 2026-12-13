@@ -50,6 +50,31 @@ func spawn_seeded(def_id: StringName, room_id: StringName, pos: Vector2, props: 
 	if clean.has("state") and not String(clean["state"]) in WorldRules.state_ids(content, def_id):
 		reject(&"spawn", 0, &"bad_value", args)
 		return 0
+	var e: EntityState = _add_entity(def_id, room_id, pos, clean, seed_id)
+	_emit_spawned(e)
+	return e.uid
+
+
+func pick_apple(tree_uid: int, index: int, pos: Vector2) -> int:
+	var tree: EntityState = state.get_entity(tree_uid)
+	if tree == null or tree.def_id != AppleOrchard.TREE or tree.room_id != state.active_room:
+		return 0
+	if index < 0 or index >= AppleOrchard.REPLENISH or not WorldRules.finite(pos):
+		return 0
+	if content.get_cap(content.get_def(AppleOrchard.APPLE), DraggableCap) == null:
+		return 0
+	var mask: int = AppleOrchard.picked(tree)
+	var fruit: int = 1 << index
+	if (mask & fruit) != 0:
+		return 0
+	var apple: EntityState = _add_entity(AppleOrchard.APPLE, tree.room_id, pos, {}, &"")
+	tree.props[AppleOrchard.PICKED] = mask | fruit
+	_emit_spawned(apple)
+	emit_event(WorldEvent.Kind.STATE_CHANGED, tree.uid, {"key": AppleOrchard.PICKED, "from": mask, "value": mask | fruit})
+	return apple.uid
+
+
+func _add_entity(def_id: StringName, room_id: StringName, pos: Vector2, props: Dictionary, seed_id: StringName) -> EntityState:
 	var e := EntityState.new()
 	e.uid = state.next_uid
 	state.next_uid += 1
@@ -59,10 +84,13 @@ func spawn_seeded(def_id: StringName, room_id: StringName, pos: Vector2, props: 
 	e.room_id = room_id
 	e.pos = pos
 	e.z = state.top_z(room_id) + 1
-	e.props = clean
+	e.props = props
 	state.entities[e.uid] = e
-	emit_event(WorldEvent.Kind.SPAWNED, e.uid, {"def_id": def_id, "room_id": room_id, "seed_id": seed_id, "to_parent": 0, "slot": &""})
-	return e.uid
+	return e
+
+
+func _emit_spawned(e: EntityState) -> void:
+	emit_event(WorldEvent.Kind.SPAWNED, e.uid, {"def_id": e.def_id, "room_id": e.room_id, "seed_id": e.seed_id, "to_parent": 0, "slot": &""})
 
 
 ## Children fall to the floor: each becomes top-level in the same room, stacked above existing

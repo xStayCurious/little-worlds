@@ -8,8 +8,8 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-02 | Multi-finger simultaneous drags (up to 5) | Touch | 1 | T08 | done |
 | F-03 | Dropped items fall onto the highest surface or the floor | Touch | 1 | T08 | done |
 | F-04 | Pan a wide room by dragging the background | Touch/View | 1 | T07/T08 | done |
-| F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | in-progress |
-| F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | planned |
+| F-05 | Tap toggles object state (lamp, curtains) with feedback | Object state | 1 | T07/T08 | done (Dev 0.0.5 adds animated fountain, headlights and duck feedback) |
+| F-06 | Containers: put in, tap to peek, drag out | Containers | 1 | T12 | partial (Dev 0.0.5 layers wheelbarrow previews and supports tap retrieval) |
 | F-07 | Characters composed from data (parts and palette) | Character | 1 | T10 | done |
 | F-08 | Character poses: idle, held, sit, lie; expressions | Character | 1 | T10 | done |
 | F-09 | Sit or lie characters on furniture anchors | Object state | 1 | T08/T10 | done |
@@ -37,6 +37,6 @@ Status: `planned` (approved) · `proposed` · `in-progress` · `done` · `deferr
 | F-31 | Freely accessible activities and minigames | Sandbox | Sandbox | — | planned |
 | F-32 | Appearance-editor and dress-up layout | UI | Sandbox | — | partial (T25: appearance editor; dress-up later) |
 | F-33 | Adventure mode and progression | Adventure | — | — | deferred |
-| F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | done |
+| F-34 | Planting, watering and harvesting | Gardening | Sandbox | T22/T23 | done (Dev 0.0.5 adds apple picking and replenishment) |
 | F-35 | Throw momentum, object support and movable furniture | World | Sandbox | — | planned |
 | F-36 | Gentle character falling, carry and tray gestures | Characters | Sandbox | — | planned |

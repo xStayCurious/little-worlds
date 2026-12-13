@@ -26,9 +26,11 @@
 [ext_resource type="Texture2D" path="res://assets/core/garden/toys/wheelbarrow.svg" id="24_wheelbarrow"]
 [ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_food.svg" id="25_bowl_food"]
 [ext_resource type="Texture2D" path="res://assets/core/garden/toys/bowl_water.svg" id="26_bowl_water"]
-[ext_resource type="Resource" path="res://content/core/rooms/garden.tres" id="27_garden"]
-[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="28_room_def"]
-[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="29_def_set"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/toys/apple.svg" id="27_apple"]
+[ext_resource type="Texture2D" path="res://assets/core/garden/rooms/garden_tree_big.svg" id="28_garden_tree_big"]
+[ext_resource type="Resource" path="res://content/core/rooms/garden.tres" id="29_garden"]
+[ext_resource type="Script" path="res://scripts/content/room_def.gd" id="30_room_def"]
+[ext_resource type="Script" path="res://scripts/content/def_set.gd" id="31_def_set"]
 
 [sub_resource type="Resource" id="R1"]
 script = ExtResource("1_surface_cap")
@@ -261,7 +263,28 @@ material = &"plastic"
 pivot = Vector2(55, 51.5)
 capabilities = Array[ExtResource("5_capability")]([SubResource("R37")])
 
+[sub_resource type="Resource" id="R39"]
+script = ExtResource("16_draggable_cap")
+
+[sub_resource type="Resource" id="R40"]
+script = ExtResource("6_item_def")
+texture = ExtResource("27_apple")
+id = &"core:apple"
+tags = PackedStringArray("toy", "produce")
+material = &"soft"
+pivot = Vector2(36, 66)
+capabilities = Array[ExtResource("5_capability")]([SubResource("R39")])
+
+[sub_resource type="Resource" id="R41"]
+script = ExtResource("6_item_def")
+texture = ExtResource("28_garden_tree_big")
+id = &"core:apple_tree"
+tags = PackedStringArray("plant")
+material = &"wood"
+pivot = Vector2(0, 0)
+capabilities = Array[ExtResource("5_capability")]([])
+
 [resource]
-script = ExtResource("29_def_set")
-items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R13"), SubResource("R17"), SubResource("R18"), SubResource("R20"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R34"), SubResource("R36"), SubResource("R38")])
-rooms = Array[ExtResource("28_room_def")]([ExtResource("27_garden")])
+script = ExtResource("31_def_set")
+items = Array[ExtResource("6_item_def")]([SubResource("R5"), SubResource("R7"), SubResource("R9"), SubResource("R13"), SubResource("R17"), SubResource("R18"), SubResource("R20"), SubResource("R23"), SubResource("R25"), SubResource("R27"), SubResource("R29"), SubResource("R31"), SubResource("R34"), SubResource("R36"), SubResource("R38"), SubResource("R40"), SubResource("R41")])
+rooms = Array[ExtResource("30_room_def")]([ExtResource("29_garden")])

@@ -35,6 +35,8 @@ Status values: `Proposed` (awaiting review), `Reviewed` (historical: passed T00 
 ---
 | D-026 | Sandbox roadmap and deferred Adventure | Accepted |
 | D-027 | Room-keyed navigation and compatible dev updates | Accepted |
+| D-028 | Segmented rooms and layout migration | Accepted |
+| D-029 | A Living World interaction depth | Accepted |
 
 
 ### D-001: Pin Godot 4.7.2-stable, statically typed GDScript
@@ -175,3 +177,7 @@ Use RoomDef IDs as destination keys and RoomExit for direct connections. Keep na
 - **Decision:** Rooms are 7680×1440, drawn from `RoomDef.background_panels` (`RoomPanel` = texture + rect, back to front, must cover the room; the single `background` stays optional). `SaveCodec.SCHEMA` is 2; `_migrate_1_to_2` re-lays out saved entities as described in CONTRACTS C4 "Schema 2" and a copy of the loaded v1 file is kept as `world.pre-migration-s1.json`. C10 exits and arrivals changed (see CONTRACTS C10).
 - **Consequences:** A new seed id (`craft_table`) appears in existing saves through the normal seeding rule. The v0.0.3 default positions live in `RoomLayoutTables.OLD` and must never change.
 
+
+### D-029 · Dev 0.0.5 deepens interactions in the existing rooms
+
+Accepted by the owner on 2026-12-12. Preserve the approved room layouts and add the C13 interactions. Use existing world props and seeding with schema 2. Effects run on views. Codex integrates the runtime and Claude owns artwork and visual effects.

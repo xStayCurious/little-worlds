@@ -1,6 +1,12 @@
 # Roadmap and Backlog
 
-## Active milestone · Dev 0.0.4 (character management and expanded rooms)
+## Latest milestone · Dev 0.0.5 (A Living World)
+
+- Preserve the owner-approved 7680 × 1440 bedroom and garden, their layouts and visual aesthetic. Add depth with animated fountain water, recognizable apple trees with pickable and replenishable fruit, ambient butterflies, visible wheelbarrow contents, duck squash and toggled car headlights.
+- Codex completed T27 runtime, persistence, recovered Dev 0.0.4 QA and Android Dev delivery. Claude completed T28 art and visual effects in PRs #27 and #28. C13 records the integrated interactions. Android playtest remains pending.
+- Stop at Dev 0.0.5, code 5. Physics overhaul, new locations, adults, dress-up, pets, cooking, audio, Adventure and broad redesign remain future scope.
+
+## Previous milestone · Dev 0.0.4 (character management and expanded rooms)
 
 - Owner-approved scope and the routine choices kept apart from it: `.agents/tasks/dev-0.0.4-decisions.md`.
 - **T24** eye defect fix and rig appearance API (Claude subagent B). **T25** identity, tray, editor, integration, APK (Claude lead). **T26** both rooms at 7680 x 1440 with safe migration (Claude subagent A). Codex is unavailable (usage limit); Claude is lead orchestrator and may merge under the development policy.

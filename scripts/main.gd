@@ -22,6 +22,7 @@ func _ready() -> void:
 
 	_room.register_tap_handler(StatefulCap, _tap_state)
 	_room.register_tap_handler(ContainerCap, _return_toy)
+	_room.register_tap_handler(DraggableCap, _tap_duck)
 
 	var drag := DragController.new()
 	drag.name = "DragController"
@@ -60,7 +61,21 @@ func _tap_state(uid: int) -> bool:
 				view.play_squash(0.07)
 		return true
 	var cap: StatefulCap = WorldRules.cap_of(Content.registry, entity.def_id, StatefulCap) as StatefulCap
-	return cap != null and cap.tap_cycles and World.commands.cycle_state(uid).ok
+	if cap == null or not cap.tap_cycles or not World.commands.cycle_state(uid).ok:
+		return false
+	if entity.def_id == ItemView.FOUNTAIN:
+		var fountain: ItemView = _room.view_for(uid) as ItemView
+		if fountain != null:
+			fountain.splash()
+	return true
+
+
+func _tap_duck(uid: int) -> bool:
+	var view: EntityView = _room.view_for(uid)
+	if view == null or view.def().id != &"core:rubber_duck":
+		return false
+	view.play_rubber_squeeze()
+	return true
 
 
 func _return_toy(uid: int) -> bool:

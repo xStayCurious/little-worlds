@@ -10,6 +10,8 @@ extends Node2D
 
 const SURFACE: StringName = &"surface"
 const SQUASH_TIME: float = 0.2
+const RUBBER_SQUEEZE_TIME: float = 0.06
+const RUBBER_REBOUND_TIME: float = 0.35
 const LIFT_SCALE: float = 1.06
 const SHADOW_COLOR := Color(0.0, 0.0, 0.0, 0.25)
 
@@ -21,6 +23,11 @@ var _def: EntityDef
 var _flip: bool = false
 var _lifted: bool = false
 var _tween: Tween
+
+
+func _exit_tree() -> void:
+	_kill_tween()
+	scale = _base_scale()
 
 
 func entity() -> EntityState:
@@ -77,6 +84,17 @@ func play_squash(amount: float) -> void:
 	scale = Vector2(base.x * (1.0 + amount), base.y * (1.0 - amount * 0.5))
 	_tween = create_tween()
 	_tween.tween_property(self, "scale", base, SQUASH_TIME).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func play_rubber_squeeze() -> void:
+	if not is_inside_tree() or _lifted:
+		return
+	_kill_tween()
+	var base: Vector2 = _base_scale()
+	var squeezed: Vector2 = base * Vector2(1.24, 0.88)
+	_tween = create_tween()
+	_tween.tween_property(self, "scale", squeezed, RUBBER_SQUEEZE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "scale", base, RUBBER_REBOUND_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 ## Hit area relative to the pivot, unflipped: the def's hitbox, else the visual's rect.

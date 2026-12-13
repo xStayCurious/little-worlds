@@ -8,6 +8,9 @@ ROOM_W, ROOM_H, FLOOR_Y, BASE = 7680, 1440, 1060, 900
 LAWN_Y = 1200      # plots stand on the front lawn, inside the 16:9 view (y up to 1260)
 PACKET_Y = 1165
 SEEDS = {   # seed id -> (def, x, y) for top-level seeds
+    "apple_tree_big": ("apple_tree", 5980, 200),
+    "apple_tree_small": ("apple_tree", 1930, 380),
+    "apple_tree_far": ("apple_tree", 7370, 380),
     "sunflowers": ("sunflowers", 1230, FLOOR_Y),
     "bird_bath": ("bird_bath", 850, FLOOR_Y),
     "bench": ("bench", 5700, FLOOR_Y),

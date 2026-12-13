@@ -32,7 +32,8 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 | T24 | Eye enlargement fix and rig appearance API | done (device check pending) | Claude (subagent) | PR #23 |
 | T25 | Character slots, tray, appearance editor, Dev 0.0.4 integration | done (device check pending) | Claude (lead) | PR #25 |
 | T26 | Expanded 7680 px rooms and safe save migration | done (device check pending) | Claude (subagent) | PR #24 |
-
+| T27 | A Living World runtime, Dev 0.0.4 QA and delivery | done (Android playtest pending) | Codex (lead) | task/T27-living-world-integration |
+| T28 | A Living World art and visual effects | done (merged) | Claude | PRs #27 and #28 |
 
 ## Log (append-only, newest last)
 
@@ -66,3 +67,6 @@ Status: `ready` (dependencies done) · `waiting` (dependencies pending) · `in-p
 - 2026-12-10 · Claude (T26) · Bedroom and garden redesigned as continuous 7680 x 1440 rooms with segmented backdrops, new exits and a schema 2 save migration with a pre-migration copy; previews and migration regression tests added. Device check pending.
 - 2026-12-10 · Claude (T25) · Five persistent character slots on existing entities (Juniper 1, Theo 2, repair of bad or duplicate slots), atomic summon from any room or seat, floating character button with a five-portrait tray, drag-to-summon, random new characters, wordless appearance editor with confirmed reset; fixed a CharacterView script error for characters loaded with a stored look; Dev 0.0.4 (code 4).
 - 2026-12-10 · Claude (lead) · Dev 0.0.4 integrated at beb2eb6; signed Dev APK 0.0.4 (code 4) built from the main checkout with the v0.0.3 certificate; owner device playtest pending.
+- 2026-12-12 · Owner and Codex · Authorized Dev 0.0.5. The owner played 0.0.4 on Android and approved both expanded room dimensions. Other device checks remain unconfirmed.
+- 2026-12-12 · Codex · T28 first delivery merged as PR #27. The owner returned exclusive T28 ownership to Claude. T27 continues in a separate worktree with the prior drafts preserved and final integration pending formal handback.
+- 2026-12-12 · Codex · Integrated Claude’s final T28 refinements (PR #28), completed the wheelbarrow front layer and duck rebound, and verified T27 with strict QA and a fresh and legacy main-scene smoke. Android playtest is pending.

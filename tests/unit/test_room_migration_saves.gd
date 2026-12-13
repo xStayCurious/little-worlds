@@ -145,8 +145,14 @@ func test_new_furniture_appears_once_and_nothing_is_duplicated_or_moved_by_seedi
 				seen[key] = true
 		for uid: int in before:
 			assert_eq(state.get_entity(uid).pos, before[uid], "seeding does not move uid %d" % uid)
-		assert_eq(state.entities.size(), before.size() + 1, "only the new craft table was added")
+		assert_eq(state.entities.size(), before.size() + 4, "only the craft table and three orchard markers were added")
 		assert_not_null(_by_seed(state, &"core:bedroom", &"craft_table"))
+		for id: StringName in [&"apple_tree_small", &"apple_tree_big", &"apple_tree_far"]:
+			var tree: EntityState = _by_seed(state, &"core:garden", id)
+			assert_not_null(tree)
+			if tree != null:
+				assert_eq(tree.def_id, AppleOrchard.TREE)
+				assert_eq(AppleOrchard.picked(tree), 0)
 
 
 func test_second_encode_decode_never_repositions_anything() -> void:

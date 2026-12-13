@@ -22,6 +22,7 @@ var camera: RoomCamera
 
 var _background: Sprite2D
 var _panels: Node2D
+var orchard: OrchardView
 var _entities: Node2D
 var _views: Dictionary[int, EntityView] = {}
 var _connected: WorldCommands
@@ -33,6 +34,10 @@ func _ready() -> void:
 	_background = $Background as Sprite2D
 	_panels = $Panels as Node2D
 	_entities = $Entities as Node2D
+	orchard = OrchardView.new()
+	add_child(orchard)
+	move_child(orchard, _panels.get_index() + 1)
+	orchard.picked.connect(_animate_picked_apple)
 	drag_layer = $DragLayer as Node2D
 	camera = $Camera as RoomCamera
 	camera.set_room_size(RoomCamera.DEFAULT_ROOM_SIZE)
@@ -61,6 +66,8 @@ func build(new_room: StringName) -> void:
 	var tex_size: Vector2 = _background.texture.get_size() if _background.texture != null else Vector2.ZERO
 	_background.scale = size / tex_size if tex_size.x > 0.0 and tex_size.y > 0.0 else Vector2.ONE
 	_build_panels(def)
+	orchard.commands = commands
+	orchard.rebuild(new_room)
 	camera.set_room_size(size)
 	camera.recenter()
 	for e: EntityState in commands.state.in_room(new_room):
@@ -76,7 +83,11 @@ func _build_panels(def: RoomDef) -> void:
 		return
 	for panel: RoomPanel in def.background_panels:
 		var tex_size: Vector2 = panel.texture.get_size()
-		var sprite := Sprite2D.new()
+		var sprite: Sprite2D
+		if panel.texture.resource_path.get_file().begins_with("garden_butterfly_"):
+			sprite = ButterflyPanel.new()
+		else:
+			sprite = Sprite2D.new()
 		sprite.texture = panel.texture
 		sprite.centered = false
 		sprite.position = panel.rect.position
@@ -171,6 +182,17 @@ func room_to_screen(p: Vector2) -> Vector2:
 
 
 func _on_event(e: WorldEvent) -> void:
+	var changed: EntityState = commands.state.get_entity(e.uid)
+	if (changed != null and changed.def_id == AppleOrchard.TREE) or e.data.get("def_id") == AppleOrchard.TREE:
+		orchard.rebuild(room_id)
+	for key: String in ["from_parent", "to_parent"]:
+		var parent: EntityView = view_for(int(e.data.get(key, 0)))
+		if parent != null:
+			parent.queue_redraw()
+	if changed != null and changed.slot == WorldCommands.CONTENTS:
+		var parent: EntityView = view_for(changed.parent_uid)
+		if parent != null:
+			parent.queue_redraw()
 	match e.kind:
 		WorldEvent.Kind.SPAWNED, WorldEvent.Kind.ATTACHED, WorldEvent.Kind.DETACHED:
 			_sync_subtree(e.uid)
@@ -234,7 +256,7 @@ func _sync_subtree(uid: int) -> void:
 
 
 func _is_drawn(e: EntityState) -> bool:
-	if commands.content.get_def(e.def_id) == null or _room_of(e) != room_id:
+	if e.def_id == AppleOrchard.TREE or commands.content.get_def(e.def_id) == null or _room_of(e) != room_id:
 		return false
 	return e.parent_uid == 0 or view_for(e.parent_uid) != null
 
@@ -346,3 +368,9 @@ func _disconnect() -> void:
 	if _connected != null and _connected.event.is_connected(_on_event):
 		_connected.event.disconnect(_on_event)
 	_connected = null
+
+
+func _animate_picked_apple(uid: int) -> void:
+	var view: EntityView = view_for(uid)
+	if view != null:
+		view.play_squash(0.14)

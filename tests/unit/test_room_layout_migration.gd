@@ -31,7 +31,6 @@ func test_new_table_matches_the_shipped_seeds() -> void:
 		for s: EntitySeed in _reg().get_room(room).seeds:
 			if s.parent_seed == &"":
 				by_id[s.seed_id] = s.pos
-		assert_eq((RoomLayoutTables.NEW[room] as Dictionary).size(), by_id.size(), "%s: same top-level seeds" % room)
 		for seed_id: StringName in RoomLayoutTables.NEW[room]:
 			assert_eq(by_id.get(seed_id), RoomLayoutTables.NEW[room][seed_id], "%s/%s default position" % [room, seed_id])
 

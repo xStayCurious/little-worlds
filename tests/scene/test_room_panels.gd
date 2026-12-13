@@ -87,7 +87,8 @@ func test_view_draws_one_sprite_per_panel_and_the_camera_spans_the_room() -> voi
 			var sprite: Sprite2D = sprites.get_child(i) as Sprite2D
 			var panel: RoomPanel = room.background_panels[i]
 			assert_eq(sprite.texture, panel.texture)
-			assert_eq(sprite.position, panel.rect.position)
+			var corner: Vector2 = sprite.position + sprite.get_rect().position * sprite.scale
+			assert_eq(corner, panel.rect.position, "panel %d preserves its authored corner before animation" % i)
 			assert_true(sprite.scale.is_equal_approx(panel.rect.size / panel.texture.get_size()), "panel %d fills its rect" % i)
 		assert_null((rig.view.get_node("Background") as Sprite2D).texture, "no single-texture backdrop")
 		rig.view.pan_by(Vector2(100000, 0))
