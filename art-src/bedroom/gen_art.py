@@ -198,8 +198,10 @@ def toy_car(on: bool):
     glass = "#FFE7A3" if on else SKY
     b = []
     if on:
-        b += ['<circle cx="154" cy="54" r="14" fill="#FFD15C" fill-opacity="0.3"/>',
-              '<circle cx="17" cy="56" r="10" fill="#F27C6B" fill-opacity="0.25"/>']
+        # T28: a brighter halo and three short rays keep "lights on" readable without leaving the shared canvas.
+        b += ['<circle cx="152" cy="54" r="17" fill="#FFD15C" fill-opacity="0.35"/>', '<circle cx="152" cy="54" r="11" fill="#FFE79A" fill-opacity="0.6"/>',
+              '<circle cx="17" cy="56" r="11" fill="#F27C6B" fill-opacity="0.3"/>',
+              path("M162 41 L167 36 M164 54 L168 54 M162 67 L167 72", "none", 3.5, "#F0B93A")]
     b += [rect(8, 40, 154, 38, MINT, 16), path("M44 40 q10 -30 40 -30 q26 0 36 30 z", "#8FD6B4", 5),
           path("M56 40 q6 -20 26 -20 l0 20 z", glass, 4), path("M90 40 l0 -20 q18 0 26 20 z", glass, 4),
           rect(144, 48, 12, 12, SUN if on else CREAM, 6, 3), rect(12, 50, 10, 12, CORAL if on else "#F5B3A8", 5, 3),

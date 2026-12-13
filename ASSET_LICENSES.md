@@ -160,3 +160,4 @@ Godot engine itself is MIT-licensed. Its notice is shown in the credits (parent 
 | assets/core/toys/stacking_rings.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; T23 bedroom toy, pivot per ART_GUIDE |
 | assets/core/garden/toys/apple.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no seed; T28 apple, 72 x 72, pivot (36, 66) per C13 |
 | assets/core/toys/toy_car_on.svg | Original-Project | Claude (generated) | art-src/bedroom/gen_art.py | generated SVG, deterministic, no seed; T28 lit toy car, same canvas and pivot as toy_car.svg per C13 |
+| assets/core/garden/toys/wheelbarrow_front.svg | Original-Project | Claude (generated) | art-src/garden/gen_art.py | generated SVG, deterministic, no seed; T28 wheelbarrow tub face drawn over stored-item previews, same canvas and pivot as wheelbarrow.svg |
